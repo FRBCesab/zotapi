@@ -26,6 +26,7 @@ Suggests:
     knitr,
     quarto,
     testthat (>= 3.0.0),
+    vcr,
     withr
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
