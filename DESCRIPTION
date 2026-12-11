@@ -9,23 +9,25 @@ Authors@R: c(
       role = c("aut", "cre", "cph"),
       email = "nicolas.casajus@fondationbiodiversite.fr",
       comment = c(ORCID = "0000-0002-5537-5294")))
-Description: Provides an interface to the Zotero Web API v3 to retrieve 
-    bibliographic references and metadata, store them locally, and manipulate 
-    and explore bibliographic data offline through filtering, counting, 
-    summarizing, and information extraction. Facilitates the integration of 
+Description: Provides an interface to the Zotero Web API v3 to retrieve
+    bibliographic references and metadata, store them locally, and manipulate
+    and explore bibliographic data offline through filtering, counting,
+    summarizing, and information extraction. Facilitates the integration of
     Zotero libraries into R-based research workflows.
 URL: https://github.com/frbcesab/zotapi, https://frbcesab.github.io/zotapi
 BugReports: https://github.com/frbcesab/zotapi/issues
 License: GPL (>= 2)
-Depends: 
+Depends:
     R (>= 4.1)
+Imports:
+    utils
 Suggests:
     knitr,
     quarto,
     testthat (>= 3.0.0)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-VignetteBuilder: 
+VignetteBuilder:
     knitr,
     quarto
 Config/roxygen2/version: 8.1.2
