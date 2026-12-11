@@ -31,26 +31,21 @@ test_that(".zapi_get_api_key() uses explicit API key if provided", {
   )
 })
 
-test_that(".zapi_get_api_key() fails w/ missing API key", {
+test_that(".zapi_get_api_key() returns NULL w/ missing API key", {
   withr::local_envvar(
     ZOTERO_API_KEY = NA
   )
 
-  expect_error(
-    .zapi_get_api_key(),
-    "A valid Zotero API key must be provided"
-  )
-})
-
-test_that(".zapi_get_api_key() fails w/ empty API key", {
-  expect_error(
-    .zapi_get_api_key(""),
-    "A valid Zotero API key must be provided"
+  expect_null(
+    .zapi_get_api_key()
   )
 
-  expect_error(
-    .zapi_get_api_key("   "),
-    "A valid Zotero API key must be provided"
+  expect_null(
+    .zapi_get_api_key("")
+  )
+
+  expect_null(
+    .zapi_get_api_key("   ")
   )
 })
 
@@ -63,9 +58,8 @@ test_that(".zapi_get_api_key() fails w/ invalid API key types", {
   )
 
   for (api_key in invalid_keys) {
-    expect_error(
-      .zapi_get_api_key(api_key),
-      "A valid Zotero API key must be provided"
+    expect_null(
+      .zapi_get_api_key(api_key)
     )
   }
 })

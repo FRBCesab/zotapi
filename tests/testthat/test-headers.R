@@ -103,8 +103,7 @@ test_that(".zapi_build_http_headers() returns expected values", {
   )
 })
 
-
-test_that(".zapi_build_http_headers() includes API key when provided", {
+test_that(".zapi_build_http_headers() includes API key (arg)", {
   api_key <- "test-api-key"
 
   headers <- .zapi_build_http_headers(
@@ -119,6 +118,33 @@ test_that(".zapi_build_http_headers() includes API key when provided", {
   expect_length(headers, 4L)
 })
 
+test_that(".zapi_build_http_headers() includes API key (env. var.)", {
+  withr::local_envvar(
+    ZOTERO_API_KEY = "environment_api_key"
+  )
+
+  headers <- .zapi_build_http_headers()
+
+  expect_identical(
+    headers[["Zotero-API-Key"]],
+    "environment_api_key"
+  )
+})
+
+test_that(".zapi_build_http_headers() uses explicit API key", {
+  withr::local_envvar(
+    ZOTERO_API_KEY = "environment_api_key"
+  )
+
+  headers <- .zapi_build_http_headers(
+    api_key = "explicit_api_key"
+  )
+
+  expect_identical(
+    headers[["Zotero-API-Key"]],
+    "explicit_api_key"
+  )
+})
 
 test_that(".zapi_build_http_headers() excludes API key when omitted", {
   headers <- .zapi_build_http_headers()
@@ -128,22 +154,43 @@ test_that(".zapi_build_http_headers() excludes API key when omitted", {
   )
 
   expect_length(headers, 3L)
-})
 
-
-test_that(".zapi_build_http_headers() fails with invalid API keys", {
-  invalid_keys <- list(
-    "",
-    NA_character_,
-    c("key1", "key2"),
-    123,
-    TRUE
+  withr::local_envvar(
+    ZOTERO_API_KEY = NA
   )
 
-  for (api_key in invalid_keys) {
-    expect_error(
-      .zapi_build_http_headers(api_key),
-      "Argument 'api_key' must be NULL or a non-empty character string."
+  headers <- .zapi_build_http_headers()
+
+  expect_named(
+    headers,
+    c(
+      "Accept",
+      "Zotero-API-Version",
+      "User-Agent"
     )
-  }
+  )
+
+  expect_identical(
+    headers[["Accept"]],
+    .ZOTERO_HEADER_HTTP_ACCEPT
+  )
+
+  expect_identical(
+    headers[["Zotero-API-Version"]],
+    .ZOTERO_API_VERSION
+  )
+})
+
+test_that(".zapi_build_http_headers() excludes invalid API key", {
+  withr::local_envvar(
+    ZOTERO_API_KEY = NA
+  )
+
+  headers <- .zapi_build_http_headers(
+    api_key = ""
+  )
+
+  expect_false(
+    "Zotero-API-Key" %in% names(headers)
+  )
 })

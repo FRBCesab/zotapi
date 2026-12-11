@@ -25,33 +25,18 @@
 
 #' Build Zotero API HTTP Request Headers
 #'
-#' Constructs the HTTP headers required for requests to the Zotero Web API,
-#' including the accepted response format, API version and User-Agent.
-#' Optionally includes API key authentication.
+#' Builds the HTTP headers required for requests to the Zotero Web API. The
+#' authentication header is included only when an API key is available.
 #'
-#' @param api_key a character string. An optional Zotero API key. Must be a
-#'   non-empty character string or `NULL`.
+#' @param api_key an optional character string containing the Zotero API key.
+#'   If `NULL`, the function attempts to retrieve the key from the
+#'   `ZOTERO_API_KEY` environment variable.
 #'
 #' @return A named character vector containing the HTTP request headers.
 #'
 #' @noRd
 
 .zapi_build_http_headers <- function(api_key = NULL) {
-  # Validate API key
-  if (!is.null(api_key)) {
-    if (
-      !is.character(api_key) ||
-        length(api_key) != 1L ||
-        is.na(api_key) ||
-        !nzchar(api_key)
-    ) {
-      stop(
-        "Argument 'api_key' must be NULL or a non-empty character string.",
-        call. = FALSE
-      )
-    }
-  }
-
   # Build standard headers
   headers <- c(
     "Accept" = .ZOTERO_HEADER_HTTP_ACCEPT,
@@ -59,7 +44,10 @@
     "User-Agent" = .zapi_build_user_agent()
   )
 
-  # Add authentication header
+  # Retrieve API key when available
+  api_key <- .zapi_get_api_key(api_key)
+
+  # Add authentication header when API key is available
   if (!is.null(api_key)) {
     headers <- c(
       headers,
