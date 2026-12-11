@@ -90,3 +90,104 @@
 
   query_params
 }
+
+
+#' Build Zotero API Request URL
+#'
+#' Constructs a complete Zotero Web API request URL for a personal or group
+#' library. Automatically includes the default query parameters and allows
+#' additional parameters to be supplied or default values to be overridden.
+#'
+#' @param library_type a character string specifying the library type.
+#'   Supported values are `"user"` and `"group"`.
+#'
+#' @param library_id a character string containing the Zotero user or group
+#'   library identifier.
+#'
+#' @param endpoint a character string specifying the API endpoint relative to
+#'   the library path, such as `"items"`, `"items/top"` or `"collections"`.
+#'
+#' @param query_params an optional named list containing additional or
+#'   overriding query parameters. Defaults to `NULL`.
+#'
+#' @return A character string containing the complete, URL-encoded Zotero API
+#' request URL.
+#'
+#' @noRd
+
+.zapi_build_request_url <- function(
+  library_type,
+  library_id,
+  endpoint,
+  query_params = NULL
+) {
+  # Validate library identifier
+  if (
+    !is.character(library_id) ||
+      length(library_id) != 1L ||
+      is.na(library_id) ||
+      !nzchar(trimws(library_id)) ||
+      grepl("[/?#]", library_id)
+  ) {
+    stop(
+      paste(
+        "Argument 'library_id' must be a non-empty character string without",
+        "URL separators."
+      ),
+      call. = FALSE
+    )
+  }
+
+  # Validate endpoint
+  if (
+    !is.character(endpoint) ||
+      length(endpoint) != 1L ||
+      is.na(endpoint) ||
+      !nzchar(trimws(endpoint)) ||
+      grepl("[?#]", endpoint)
+  ) {
+    stop(
+      paste(
+        "Argument 'endpoint' must be a non-empty character string",
+        "without query or fragment components."
+      ),
+      call. = FALSE
+    )
+  }
+
+  # Normalize endpoint path
+  endpoint <- sub("^/+", "", endpoint)
+  endpoint <- sub("/+$", "", endpoint)
+
+  if (!nzchar(endpoint)) {
+    stop(
+      "Argument 'endpoint' must specify a valid API endpoint.",
+      call. = FALSE
+    )
+  }
+
+  # Get library endpoint prefix
+  library_endpoint <- .zapi_get_library_endpoint(
+    library_type
+  )
+
+  # Build base request URL
+  url <- paste0(
+    .ZOTERO_API_URL,
+    library_endpoint,
+    library_id,
+    "/",
+    endpoint
+  )
+
+  # Build query parameters
+  query_params <- .zapi_build_query_params(
+    query_params
+  )
+
+  # Add query parameters and encode URL
+  httr2::url_modify(
+    url,
+    query = query_params
+  )
+}
