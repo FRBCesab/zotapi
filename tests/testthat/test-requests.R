@@ -450,11 +450,9 @@ test_that(".zapi_perform_request() validates timeout", {
 
 test_that(".zapi_perform_request() returns a successful HTTP response", {
   vcr::use_cassette("zapi_perform_request-success", {
-    user_id <- "6788942"
-
     url <- .zapi_build_request_url(
       library_type = "user",
-      library_id = user_id,
+      library_id = Sys.getenv("ZOTERO_USER_ID"),
       endpoint = "collections"
     )
 
@@ -473,7 +471,7 @@ test_that(".zapi_perform_request() handles HTTP 404", {
   vcr::use_cassette("zapi_perform_request-404", {
     url <- .zapi_build_request_url(
       library_type = "user",
-      library_id = "6788942",
+      library_id = Sys.getenv("ZOTERO_USER_ID"),
       endpoint = "invalid_endpoint"
     )
 

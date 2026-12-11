@@ -1,18 +1,18 @@
 http_interactions:
 - request:
     method: GET
-    uri: https://api.zotero.org/users/6788942/collections?format=json&include=data&limit=100&start=0
+    uri: https://api.zotero.org/users/<ZOTERO_USER_ID>/collections?format=json&include=data&limit=100&start=0
   response:
     status: 200
     headers:
-      date: Fri, 11 Dec 2026 19:02:48 GMT
+      date: Fri, 11 Dec 2026 19:55:08 GMT
       content-type: application/json
       content-length: '328'
       server: Apache
       zotero-api-version: '3'
       zotero-schema-version: '42'
       total-results: '1'
-      link: <https://www.zotero.org/users/6788942/collections>; rel="alternate"
+      link: <https://www.zotero.org/users/<ZOTERO_USER_ID>/collections>; rel="alternate"
       last-modified-version: '363'
       strict-transport-security: max-age=31536000; includeSubDomains; preload
       content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
@@ -26,7 +26,7 @@ http_interactions:
                 "version": 174,
                 "library": {
                     "type": "user",
-                    "id": 6788942,
+                    "id": <ZOTERO_USER_ID>,
                     "name": "Nicolas Casajus",
                     "links": {
                         "alternate": {
@@ -37,7 +37,7 @@ http_interactions:
                 },
                 "links": {
                     "self": {
-                        "href": "https://api.zotero.org/users/6788942/collections/ZJEIJ9UL",
+                        "href": "https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/ZJEIJ9UL",
                         "type": "application/json"
                     },
                     "alternate": {
@@ -58,5 +58,5 @@ http_interactions:
                 }
             }
         ]
-  recorded_at: 2026-12-11 19:02:48
+  recorded_at: 2026-12-11 19:55:08
 recorded_with: VCR-vcr/2.1.0

@@ -1,11 +1,11 @@
 http_interactions:
 - request:
     method: GET
-    uri: https://api.zotero.org/users/6788942/invalid_endpoint?format=json&include=data&limit=100&start=0
+    uri: https://api.zotero.org/users/<ZOTERO_USER_ID>/invalid_endpoint?format=json&include=data&limit=100&start=0
   response:
     status: 404
     headers:
-      date: Fri, 11 Dec 2026 19:06:59 GMT
+      date: Fri, 11 Dec 2026 19:55:08 GMT
       content-type: text/html; charset=UTF-8
       content-length: '84'
       server: Apache
@@ -17,5 +17,5 @@ http_interactions:
       string: |
         <h1>Not Found</h1>
         <p>The page you requested could not be found.</p>
-  recorded_at: 2026-12-11 19:06:59
+  recorded_at: 2026-12-11 19:55:08
 recorded_with: VCR-vcr/2.1.0
