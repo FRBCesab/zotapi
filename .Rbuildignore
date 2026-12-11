@@ -1,0 +1,10 @@
+^LICENSE\.md$
+^air\.toml$
+^CONTRIBUTING\.md$
+^CODE_OF_CONDUCT\.md$
+^CITATION\.cff$
+^codemeta\.json$
+^README\.html$
+^\.github$
+^_pkgdown\.yaml$
+^docs$

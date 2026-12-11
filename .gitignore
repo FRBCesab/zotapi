@@ -1,0 +1,38 @@
+# OS-specific files ----
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Session history files ----
+.Rhistory
+.Rapp.history
+
+# Session data files ----
+.RData
+.Ruserdata
+
+# RStudio files ----
+.Rproj.user/
+*.Rproj.user/
+*.Rproj
+
+# R package build files ----
+*.tar.gz
+*.Rcheck/
+.Rcheck/
+*.Rout
+
+# pkgdown website ----
+docs/
+
+# Quarto / R Markdown cache ----
+*_cache/
+*_files/
+.quarto/
+
+# R Environment Variables ----
+.Renviron
+.env
+
+# Artifacts ----
+README.html
