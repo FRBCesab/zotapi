@@ -20,11 +20,13 @@ License: GPL (>= 2)
 Depends:
     R (>= 4.1)
 Imports:
+    httr2,
     utils
 Suggests:
     knitr,
     quarto,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    withr
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 VignetteBuilder:
