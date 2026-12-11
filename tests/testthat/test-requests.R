@@ -397,3 +397,89 @@ test_that(".zapi_build_request_url() fails w/ invalid query parameters", {
     "Argument 'query_params' must be a named list or NULL."
   )
 })
+
+
+##
+## .zapi_perform_request()
+##
+
+test_that(".zapi_perform_request() validates url", {
+  invalid_urls <- list(
+    NULL,
+    NA_character_,
+    "",
+    character(),
+    c("https://api.zotero.org", "https://example.com"),
+    123,
+    TRUE
+  )
+
+  for (url in invalid_urls) {
+    expect_error(
+      .zapi_perform_request(url = url),
+      "Argument 'url' must be a non-empty character string."
+    )
+  }
+})
+
+test_that(".zapi_perform_request() validates timeout", {
+  invalid_timeouts <- list(
+    NULL,
+    NA_real_,
+    0,
+    -1,
+    Inf,
+    -Inf,
+    NaN,
+    character(),
+    "30",
+    TRUE,
+    c(10, 20)
+  )
+
+  for (timeout in invalid_timeouts) {
+    expect_error(
+      .zapi_perform_request(
+        url = "https://api.zotero.org/users/6788942/collections",
+        timeout = timeout
+      ),
+      "Argument 'timeout' must be a positive finite number."
+    )
+  }
+})
+
+test_that(".zapi_perform_request() returns a successful HTTP response", {
+  vcr::use_cassette("zapi_perform_request-success", {
+    user_id <- "6788942"
+
+    url <- .zapi_build_request_url(
+      library_type = "user",
+      library_id = user_id,
+      endpoint = "collections"
+    )
+
+    response <- .zapi_perform_request(url = url)
+
+    expect_s3_class(response, "httr2_response")
+
+    expect_equal(
+      httr2::resp_status(response),
+      200L
+    )
+  })
+})
+
+test_that(".zapi_perform_request() handles HTTP 404", {
+  vcr::use_cassette("zapi_perform_request-404", {
+    url <- .zapi_build_request_url(
+      library_type = "user",
+      library_id = "6788942",
+      endpoint = "invalid_endpoint"
+    )
+
+    expect_error(
+      .zapi_perform_request(url = url),
+      "Not found"
+    )
+  })
+})

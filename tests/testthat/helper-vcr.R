@@ -2,13 +2,11 @@
 ## Setup VCR
 ##
 
-api_key <- Sys.getenv("ZOTERO_API_KEY", unset = "")
+filter_sensitive_data <- list(
+  "<ZOTERO_API_KEY>" = Sys.getenv("ZOTERO_API_KEY"),
+  "<ZOTERO_USER_ID>" = Sys.getenv("ZOTERO_USER_ID")
+)
 
-filter_sensitive_data <- if (nzchar(api_key)) {
-  list("<ZOTERO_API_KEY>" = api_key)
-} else {
-  list()
-}
 
 invisible(
   vcr::vcr_configure(

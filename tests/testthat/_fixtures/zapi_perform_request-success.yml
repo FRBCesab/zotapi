@@ -1,0 +1,62 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.zotero.org/users/6788942/collections?format=json&include=data&limit=100&start=0
+  response:
+    status: 200
+    headers:
+      date: Fri, 11 Dec 2026 19:02:48 GMT
+      content-type: application/json
+      content-length: '328'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '1'
+      link: <https://www.zotero.org/users/6788942/collections>; rel="alternate"
+      last-modified-version: '363'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "key": "ZJEIJ9UL",
+                "version": 174,
+                "library": {
+                    "type": "user",
+                    "id": 6788942,
+                    "name": "Nicolas Casajus",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/ncasajus",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/users/6788942/collections/ZJEIJ9UL",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/ncasajus/collections/ZJEIJ9UL",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 44
+                },
+                "data": {
+                    "key": "ZJEIJ9UL",
+                    "version": 174,
+                    "name": "Me",
+                    "parentCollection": false,
+                    "relations": {}
+                }
+            }
+        ]
+  recorded_at: 2026-12-11 19:02:48
+recorded_with: VCR-vcr/2.1.0
