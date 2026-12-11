@@ -191,3 +191,84 @@
     query = query_params
   )
 }
+
+
+#' Perform Zotero API Request
+#'
+#' Executes an HTTP GET request to the Zotero Web API. Builds the HTTP headers,
+#' configures the request timeout, and checks the HTTP response.
+#'
+#' @param url a character string containing the request URL.
+#'
+#' @param api_key an optional character string containing the Zotero API key.
+#'   If `NULL`, the function attempts to retrieve the key from the
+#'   `ZOTERO_API_KEY` environment variable.
+#'
+#' @param timeout a positive integer. Maximum time in seconds allowed for the
+#'   request. Defaults to 30 seconds.
+#'
+#' @return An HTTP response object returned by [httr2::req_perform()].
+#'
+#' @noRd
+
+.zapi_perform_request <- function(
+  url,
+  api_key = NULL,
+  timeout = 30
+) {
+  # Validate URL
+  if (
+    !is.character(url) ||
+      length(url) != 1L ||
+      is.na(url) ||
+      !nzchar(url)
+  ) {
+    stop(
+      "Argument 'url' must be a non-empty character string.",
+      call. = FALSE
+    )
+  }
+
+  # Validate timeout
+  if (
+    !is.numeric(timeout) ||
+      length(timeout) != 1L ||
+      is.na(timeout) ||
+      !is.finite(timeout) ||
+      timeout <= 0
+  ) {
+    stop(
+      "Argument 'timeout' must be a positive finite number.",
+      call. = FALSE
+    )
+  }
+
+  # Build HTTP headers
+  headers <- .zapi_build_http_headers(api_key)
+
+  # Build HTTP request
+  request <- httr2::request(url)
+
+  request <- do.call(
+    httr2::req_headers,
+    c(list(request), as.list(headers))
+  )
+
+  request <- httr2::req_timeout(
+    request,
+    seconds = timeout
+  )
+
+  # Perform HTTP request
+  request <- httr2::req_error(
+    request,
+    is_error = function(response) FALSE
+  )
+
+  response <- httr2::req_perform(request)
+
+  # Check HTTP response
+  .zapi_check_response(response)
+
+  response
+}
