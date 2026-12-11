@@ -72,6 +72,10 @@ test_that(".zapi_build_http_headers() returned a named character vector", {
 })
 
 test_that(".zapi_build_http_headers() returns the required standard headers", {
+  withr::local_envvar(
+    ZOTERO_API_KEY = ""
+  )
+
   headers <- .zapi_build_http_headers()
 
   expect_named(
@@ -147,6 +151,10 @@ test_that(".zapi_build_http_headers() uses explicit API key", {
 })
 
 test_that(".zapi_build_http_headers() excludes API key when omitted", {
+  withr::local_envvar(
+    ZOTERO_API_KEY = ""
+  )
+
   headers <- .zapi_build_http_headers()
 
   expect_false(
