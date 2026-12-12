@@ -73,3 +73,129 @@
 
   invisible(TRUE)
 }
+
+
+#' Validate Zotero Collections Response
+#'
+#' Validates the structure and consistency of a list of collections returned
+#' by the Zotero Web API.
+#'
+#' Each collection must contain a valid key, a data list with a matching key
+#' and a name, and a parent collection identifier or `FALSE` for top-level
+#' collections.
+#'
+#' Collection keys must be unique, and all parent collection identifiers
+#' must correspond to collections present in the response.
+#'
+#' @param collections a list containing the collections returned by the
+#'   Zotero API.
+#'
+#' @return Invisibly returns `TRUE` if the response structure is valid.
+#'   Otherwise, throws an error.
+#'
+#' @noRd
+
+.zapi_validate_collections <- function(collections) {
+  # Validate collection list
+  if (!is.list(collections)) {
+    stop(
+      "Unexpected Zotero API response structure for collections.",
+      call. = FALSE
+    )
+  }
+
+  # Handle empty results
+  if (length(collections) == 0L) {
+    return(invisible(TRUE))
+  }
+
+  # Validate individual collections
+  valid_collections <- vapply(
+    collections,
+    function(x) {
+      valid_basic <- is.list(x) &&
+        is.character(x$key) &&
+        length(x$key) == 1L &&
+        !is.na(x$key) &&
+        nzchar(x$key) &&
+        is.list(x$data) &&
+        is.character(x$data$key) &&
+        length(x$data$key) == 1L &&
+        !is.na(x$data$key) &&
+        nzchar(x$data$key) &&
+        identical(x$key, x$data$key) &&
+        is.character(x$data$name) &&
+        length(x$data$name) == 1L &&
+        !is.na(x$data$name) &&
+        nzchar(x$data$name)
+
+      if (!valid_basic) {
+        return(FALSE)
+      }
+
+      parent <- x$data$parentCollection
+
+      is.logical(parent) &&
+        length(parent) == 1L &&
+        identical(parent, FALSE) ||
+        (is.character(parent) &&
+          length(parent) == 1L &&
+          !is.na(parent) &&
+          nzchar(parent))
+    },
+    logical(1)
+  )
+
+  if (!all(valid_collections)) {
+    stop(
+      "Unexpected Zotero API response structure for collections.",
+      call. = FALSE
+    )
+  }
+
+  # Extract collection keys
+  collection_keys <- vapply(
+    collections,
+    function(x) x$key,
+    character(1)
+  )
+
+  # Check for duplicate collection keys
+  if (anyDuplicated(collection_keys) > 0L) {
+    stop(
+      "Duplicate collection keys found in Zotero API response.",
+      call. = FALSE
+    )
+  }
+
+  # Extract parent collection keys
+  parent_keys <- vapply(
+    collections,
+    function(x) {
+      parent <- x$data$parentCollection
+
+      if (identical(parent, FALSE)) {
+        return(NA_character_)
+      }
+
+      parent
+    },
+    character(1)
+  )
+
+  # Check that parent collections exist
+  missing_parents <- !is.na(parent_keys) &
+    !parent_keys %in% collection_keys
+
+  if (any(missing_parents)) {
+    stop(
+      paste(
+        "One or more parent collections are missing from the Zotero API",
+        "response."
+      ),
+      call. = FALSE
+    )
+  }
+
+  invisible(TRUE)
+}

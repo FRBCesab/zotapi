@@ -247,3 +247,313 @@ test_that(".zapi_validate_groups() validates every detailed group", {
     "Unexpected Zotero API response structure for groups"
   )
 })
+
+
+##
+## .zapi_validate_collections()
+##
+
+test_that(".zapi_validate_collections() accepts valid collections", {
+
+  collections <- list(
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    ),
+    list(
+      key = "BBBB2222",
+      data = list(
+        key = "BBBB2222",
+        name = "Field studies",
+        parentCollection = "AAAA1111"
+      )
+    )
+  )
+
+  expect_invisible(
+    .zapi_validate_collections(collections)
+  )
+})
+
+test_that(".zapi_validate_collections() accepts empty collections", {
+
+  expect_invisible(
+    .zapi_validate_collections(list())
+  )
+})
+
+test_that(".zapi_validate_collections() rejects invalid input types", {
+
+  invalid_inputs <- list(
+    NULL,
+    "collections",
+    123,
+    TRUE,
+    data.frame(key = "AAAA1111")
+  )
+
+  for (input in invalid_inputs) {
+    expect_error(
+      .zapi_validate_collections(input),
+      "Unexpected Zotero API response structure"
+    )
+  }
+})
+
+test_that(".zapi_validate_collections() rejects invalid structures", {
+
+  invalid_collections <- list(
+    NULL,
+    "collection",
+    123,
+    list(),
+    list(key = "AAAA1111"),
+    list(
+      key = "AAAA1111",
+      data = NULL
+    )
+  )
+
+  for (collection in invalid_collections) {
+    expect_error(
+      .zapi_validate_collections(list(collection)),
+      "Unexpected Zotero API response structure"
+    )
+  }
+})
+
+test_that(".zapi_validate_collections() rejects invalid collection keys", {
+
+  invalid_keys <- list(
+    NULL,
+    NA_character_,
+    "",
+    c("AAAA1111", "BBBB2222"),
+    123,
+    TRUE
+  )
+
+  for (key in invalid_keys) {
+
+    collection <- list(
+      key = key,
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    )
+
+    expect_error(
+      .zapi_validate_collections(list(collection)),
+      "Unexpected Zotero API response structure"
+    )
+  }
+})
+
+test_that(".zapi_validate_collections() rejects invalid data keys", {
+
+  invalid_keys <- list(
+    NULL,
+    NA_character_,
+    "",
+    c("AAAA1111", "BBBB2222"),
+    123,
+    TRUE
+  )
+
+  for (key in invalid_keys) {
+
+    collection <- list(
+      key = "AAAA1111",
+      data = list(
+        key = key,
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    )
+
+    expect_error(
+      .zapi_validate_collections(list(collection)),
+      "Unexpected Zotero API response structure"
+    )
+  }
+})
+
+test_that(".zapi_validate_collections() rejects mismatched collection keys", {
+
+  collection <- list(
+    key = "AAAA1111",
+    data = list(
+      key = "BBBB2222",
+      name = "Ecology",
+      parentCollection = FALSE
+    )
+  )
+
+  expect_error(
+    .zapi_validate_collections(list(collection)),
+    "Unexpected Zotero API response structure"
+  )
+})
+
+test_that(".zapi_validate_collections() rejects invalid collection names", {
+
+  invalid_names <- list(
+    NULL,
+    NA_character_,
+    123,
+    TRUE,
+    c("Ecology", "Climate change")
+  )
+
+  for (name in invalid_names) {
+
+    collection <- list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = name,
+        parentCollection = FALSE
+      )
+    )
+
+    expect_error(
+      .zapi_validate_collections(list(collection)),
+      "Unexpected Zotero API response structure"
+    )
+  }
+})
+
+test_that(".zapi_validate_collections() rejects invalid parent identifiers", {
+
+  invalid_parents <- list(
+    NULL,
+    NA_character_,
+    "",
+    123,
+    TRUE,
+    c("AAAA1111", "BBBB2222"),
+    NA,
+    c(TRUE, FALSE)
+  )
+
+  for (parent in invalid_parents) {
+
+    collection <- list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = parent
+      )
+    )
+
+    expect_error(
+      .zapi_validate_collections(list(collection)),
+      "Unexpected Zotero API response structure"
+    )
+  }
+})
+
+test_that(".zapi_validate_collections() rejects duplicate collection keys", {
+
+  collections <- list(
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    ),
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Climate change",
+        parentCollection = FALSE
+      )
+    )
+  )
+
+  expect_error(
+    .zapi_validate_collections(collections),
+    "Duplicate collection keys"
+  )
+})
+
+test_that(".zapi_validate_collections() rejects missing parent collections", {
+
+  collections <- list(
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Field studies",
+        parentCollection = "BBBB2222"
+      )
+    )
+  )
+
+  expect_error(
+    .zapi_validate_collections(collections),
+    "parent collections are missing"
+  )
+})
+
+test_that(".zapi_validate_collections() accepts multiple top-level coll.", {
+
+  collections <- list(
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    ),
+    list(
+      key = "BBBB2222",
+      data = list(
+        key = "BBBB2222",
+        name = "Climate change",
+        parentCollection = FALSE
+      )
+    )
+  )
+
+  expect_invisible(
+    .zapi_validate_collections(collections)
+  )
+})
+
+test_that(".zapi_validate_collections() accepts children before parents", {
+
+  collections <- list(
+    list(
+      key = "BBBB2222",
+      data = list(
+        key = "BBBB2222",
+        name = "Field studies",
+        parentCollection = "AAAA1111"
+      )
+    ),
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    )
+  )
+
+  expect_invisible(
+    .zapi_validate_collections(collections)
+  )
+})
