@@ -10,8 +10,8 @@ test_that("zapi_get_groups() retrieves basic group information", {
 
     expect_s3_class(result, "data.frame")
 
-    expect_identical(
-      names(result),
+    expect_named(
+      result,
       c("group_name", "group_id")
     )
 
@@ -39,8 +39,8 @@ test_that("zapi_get_groups() retrieves detailed group information", {
 
     expect_s3_class(result, "data.frame")
 
-    expect_identical(
-      names(result),
+    expect_named(
+      result,
       c(
         "group_name",
         "group_id",
@@ -76,8 +76,8 @@ test_that("zapi_get_groups() retrieves detailed group information", {
       all(nzchar(result$zotero_url))
     )
 
-    expect_true(
-      all(!is.na(result$num_items))
+    expect_false(
+      anyNA(result$num_items)
     )
   })
 })
@@ -90,8 +90,8 @@ test_that("zapi_get_groups() accepts numeric user IDs", {
 
     expect_s3_class(result, "data.frame")
 
-    expect_identical(
-      names(result),
+    expect_named(
+      result,
       c("group_name", "group_id")
     )
   })

@@ -264,8 +264,8 @@ test_that(".zapi_build_request_url() overrides default parameters", {
   expect_match(url, "limit=50")
   expect_match(url, "start=100")
 
-  expect_false(grepl("limit=100", url, fixed = TRUE))
-  expect_false(grepl("start=0", url, fixed = TRUE))
+  expect_no_match(url, "limit=100")
+  expect_no_match(url, "start=0")
 })
 
 test_that(".zapi_build_request_url() encodes special characters", {

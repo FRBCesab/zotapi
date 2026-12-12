@@ -151,8 +151,7 @@ test_that(".zapi_build_collection_paths() handles empty collections", {
 
   expect_identical(
     result,
-    collections |>
-      transform(collection_path = character())
+    transform(collections, collection_path = character())
   )
 })
 

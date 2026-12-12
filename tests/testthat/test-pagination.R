@@ -33,7 +33,7 @@ test_that(".zapi_get_pagination() handles missing headers", {
 
   expect_null(result$total_results)
   expect_null(result$next_url)
-  expect_identical(result$has_next, FALSE)
+  expect_false(result$has_next)
 })
 
 test_that(".zapi_get_pagination() extracts Total-Results", {
@@ -48,7 +48,7 @@ test_that(".zapi_get_pagination() extracts Total-Results", {
 
   expect_identical(result$total_results, 42L)
   expect_null(result$next_url)
-  expect_identical(result$has_next, FALSE)
+  expect_false(result$has_next)
 })
 
 test_that(".zapi_get_pagination() trims Total-Results", {
@@ -121,7 +121,7 @@ test_that(".zapi_get_pagination() extracts next URL", {
   result <- .zapi_get_pagination(response)
 
   expect_identical(result$next_url, next_url)
-  expect_identical(result$has_next, TRUE)
+  expect_true(result$has_next)
 })
 
 test_that(".zapi_get_pagination() extracts unquoted next relation", {
@@ -141,7 +141,7 @@ test_that(".zapi_get_pagination() extracts unquoted next relation", {
   result <- .zapi_get_pagination(response)
 
   expect_identical(result$next_url, next_url)
-  expect_identical(result$has_next, TRUE)
+  expect_true(result$has_next)
 })
 
 test_that(".zapi_get_pagination() ignores previous page link", {
@@ -161,7 +161,7 @@ test_that(".zapi_get_pagination() ignores previous page link", {
   result <- .zapi_get_pagination(response)
 
   expect_null(result$next_url)
-  expect_identical(result$has_next, FALSE)
+  expect_false(result$has_next)
 })
 
 test_that(".zapi_get_pagination() ignores first, last and alternate links", {
@@ -179,7 +179,7 @@ test_that(".zapi_get_pagination() ignores first, last and alternate links", {
   result <- .zapi_get_pagination(response)
 
   expect_null(result$next_url)
-  expect_identical(result$has_next, FALSE)
+  expect_false(result$has_next)
 })
 
 test_that(".zapi_get_pagination() extracts next URL among multiple links", {
@@ -207,7 +207,7 @@ test_that(".zapi_get_pagination() extracts next URL among multiple links", {
   result <- .zapi_get_pagination(response)
 
   expect_identical(result$next_url, next_url)
-  expect_identical(result$has_next, TRUE)
+  expect_true(result$has_next)
 })
 
 test_that(".zapi_get_pagination() handles empty Link header", {
@@ -221,7 +221,7 @@ test_that(".zapi_get_pagination() handles empty Link header", {
   result <- .zapi_get_pagination(response)
 
   expect_null(result$next_url)
-  expect_identical(result$has_next, FALSE)
+  expect_false(result$has_next)
 })
 
 test_that(".zapi_get_pagination() handles a single-result Zotero response", {
@@ -296,7 +296,7 @@ test_that(".zapi_get_pagination() does not infer next page", {
 
   expect_identical(result$total_results, 53L)
   expect_null(result$next_url)
-  expect_identical(result$has_next, FALSE)
+  expect_false(result$has_next)
 })
 
 test_that(".zapi_get_pagination() extracts all pagination information", {

@@ -47,8 +47,8 @@ test_that(".zapi_format_groups() returns basic group information", {
 
   expect_s3_class(result, "data.frame")
 
-  expect_identical(
-    names(result),
+  expect_named(
+    result,
     c("group_name", "group_id")
   )
 
@@ -80,8 +80,8 @@ test_that(".zapi_format_groups() returns detailed group information", {
 
   expect_s3_class(result, "data.frame")
 
-  expect_identical(
-    names(result),
+  expect_named(
+    result,
     c(
       "group_name",
       "group_id",
@@ -185,8 +185,8 @@ test_that(".zapi_format_groups() returns an empty basic data frame", {
 
   expect_s3_class(result, "data.frame")
 
-  expect_identical(
-    names(result),
+  expect_named(
+    result,
     c("group_name", "group_id")
   )
 
@@ -204,8 +204,8 @@ test_that(".zapi_format_groups() returns an empty detailed data frame", {
 
   expect_s3_class(result, "data.frame")
 
-  expect_identical(
-    names(result),
+  expect_named(
+    result,
     c(
       "group_name",
       "group_id",

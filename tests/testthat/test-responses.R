@@ -272,14 +272,12 @@ test_that(".zapi_parse_response() parses JSON booleans", {
     body = charToRaw("false")
   )
 
-  expect_identical(
-    .zapi_parse_response(response_true),
-    TRUE
+  expect_true(
+    .zapi_parse_response(response_true)
   )
 
-  expect_identical(
-    .zapi_parse_response(response_false),
-    FALSE
+  expect_false(
+    .zapi_parse_response(response_false)
   )
 })
 
@@ -324,7 +322,7 @@ test_that(".zapi_parse_response() propagates unexpected body errors", {
 
   local_mocked_bindings(
     resp_body_string = function(resp) {
-      stop("Unexpected body retrieval error")
+      stop("Unexpected body retrieval error", call. = FALSE)
     },
     .package = "httr2"
   )
