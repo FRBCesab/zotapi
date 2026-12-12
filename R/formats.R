@@ -120,3 +120,70 @@
 
   cbind(result, detailed_result)
 }
+
+
+#' Format Zotero Collections
+#'
+#' Extracts collection identifiers, names and parent collection identifiers
+#' from a list of collections returned by the Zotero Web API.
+#'
+#' Top-level collections have `NA` as their parent identifier.
+#'
+#' @param collections a list containing the collections returned by the
+#'   Zotero API.
+#'
+#' @return A data.frame containing three columns:
+#'   - `collection_key`: Zotero collection identifier.
+#'   - `collection_name`: Collection name.
+#'   - `parent_key`: Parent collection identifier, or `NA` for top-level
+#'     collections.
+#'
+#' If no collections are found, an empty data.frame with the corresponding
+#' columns is returned.
+#'
+#' @noRd
+
+.zapi_format_collections <- function(collections) {
+  # Define output structure
+  result <- data.frame(
+    collection_key = character(),
+    collection_name = character(),
+    parent_key = character(),
+    stringsAsFactors = FALSE
+  )
+
+  # Handle empty results
+  if (length(collections) == 0L) {
+    return(result)
+  }
+
+  # Extract collection information
+  result <- data.frame(
+    collection_key = vapply(
+      collections,
+      function(x) x$key,
+      character(1)
+    ),
+    collection_name = vapply(
+      collections,
+      function(x) x$data$name,
+      character(1)
+    ),
+    parent_key = vapply(
+      collections,
+      function(x) {
+        parent <- x$data$parentCollection
+
+        if (identical(parent, FALSE)) {
+          return(NA_character_)
+        }
+
+        parent
+      },
+      character(1)
+    ),
+    stringsAsFactors = FALSE
+  )
+
+  result
+}

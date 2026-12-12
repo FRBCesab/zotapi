@@ -254,7 +254,6 @@ test_that(".zapi_validate_groups() validates every detailed group", {
 ##
 
 test_that(".zapi_validate_collections() accepts valid collections", {
-
   collections <- list(
     list(
       key = "AAAA1111",
@@ -280,14 +279,12 @@ test_that(".zapi_validate_collections() accepts valid collections", {
 })
 
 test_that(".zapi_validate_collections() accepts empty collections", {
-
   expect_invisible(
     .zapi_validate_collections(list())
   )
 })
 
 test_that(".zapi_validate_collections() rejects invalid input types", {
-
   invalid_inputs <- list(
     NULL,
     "collections",
@@ -305,7 +302,6 @@ test_that(".zapi_validate_collections() rejects invalid input types", {
 })
 
 test_that(".zapi_validate_collections() rejects invalid structures", {
-
   invalid_collections <- list(
     NULL,
     "collection",
@@ -327,7 +323,6 @@ test_that(".zapi_validate_collections() rejects invalid structures", {
 })
 
 test_that(".zapi_validate_collections() rejects invalid collection keys", {
-
   invalid_keys <- list(
     NULL,
     NA_character_,
@@ -338,7 +333,6 @@ test_that(".zapi_validate_collections() rejects invalid collection keys", {
   )
 
   for (key in invalid_keys) {
-
     collection <- list(
       key = key,
       data = list(
@@ -356,7 +350,6 @@ test_that(".zapi_validate_collections() rejects invalid collection keys", {
 })
 
 test_that(".zapi_validate_collections() rejects invalid data keys", {
-
   invalid_keys <- list(
     NULL,
     NA_character_,
@@ -367,7 +360,6 @@ test_that(".zapi_validate_collections() rejects invalid data keys", {
   )
 
   for (key in invalid_keys) {
-
     collection <- list(
       key = "AAAA1111",
       data = list(
@@ -385,7 +377,6 @@ test_that(".zapi_validate_collections() rejects invalid data keys", {
 })
 
 test_that(".zapi_validate_collections() rejects mismatched collection keys", {
-
   collection <- list(
     key = "AAAA1111",
     data = list(
@@ -402,7 +393,6 @@ test_that(".zapi_validate_collections() rejects mismatched collection keys", {
 })
 
 test_that(".zapi_validate_collections() rejects invalid collection names", {
-
   invalid_names <- list(
     NULL,
     NA_character_,
@@ -412,7 +402,6 @@ test_that(".zapi_validate_collections() rejects invalid collection names", {
   )
 
   for (name in invalid_names) {
-
     collection <- list(
       key = "AAAA1111",
       data = list(
@@ -430,7 +419,6 @@ test_that(".zapi_validate_collections() rejects invalid collection names", {
 })
 
 test_that(".zapi_validate_collections() rejects invalid parent identifiers", {
-
   invalid_parents <- list(
     NULL,
     NA_character_,
@@ -443,7 +431,6 @@ test_that(".zapi_validate_collections() rejects invalid parent identifiers", {
   )
 
   for (parent in invalid_parents) {
-
     collection <- list(
       key = "AAAA1111",
       data = list(
@@ -461,7 +448,6 @@ test_that(".zapi_validate_collections() rejects invalid parent identifiers", {
 })
 
 test_that(".zapi_validate_collections() rejects duplicate collection keys", {
-
   collections <- list(
     list(
       key = "AAAA1111",
@@ -488,7 +474,6 @@ test_that(".zapi_validate_collections() rejects duplicate collection keys", {
 })
 
 test_that(".zapi_validate_collections() rejects missing parent collections", {
-
   collections <- list(
     list(
       key = "AAAA1111",
@@ -507,7 +492,6 @@ test_that(".zapi_validate_collections() rejects missing parent collections", {
 })
 
 test_that(".zapi_validate_collections() accepts multiple top-level coll.", {
-
   collections <- list(
     list(
       key = "AAAA1111",
@@ -533,7 +517,6 @@ test_that(".zapi_validate_collections() accepts multiple top-level coll.", {
 })
 
 test_that(".zapi_validate_collections() accepts children before parents", {
-
   collections <- list(
     list(
       key = "BBBB2222",
@@ -555,5 +538,190 @@ test_that(".zapi_validate_collections() accepts children before parents", {
 
   expect_invisible(
     .zapi_validate_collections(collections)
+  )
+})
+
+
+##
+## .zapi_format_collections()
+##
+
+test_that(".zapi_format_collections() formats valid collections", {
+  collections <- list(
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    ),
+    list(
+      key = "BBBB2222",
+      data = list(
+        key = "BBBB2222",
+        name = "Field studies",
+        parentCollection = "AAAA1111"
+      )
+    )
+  )
+
+  expected <- data.frame(
+    collection_key = c("AAAA1111", "BBBB2222"),
+    collection_name = c("Ecology", "Field studies"),
+    parent_key = c(NA_character_, "AAAA1111"),
+    stringsAsFactors = FALSE
+  )
+
+  result <- .zapi_format_collections(collections)
+
+  expect_identical(result, expected)
+})
+
+test_that(".zapi_format_collections() handles top-level collections", {
+  collections <- list(
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    )
+  )
+
+  result <- .zapi_format_collections(collections)
+
+  expect_identical(
+    result$parent_key,
+    NA_character_
+  )
+})
+
+test_that(".zapi_format_collections() handles nested collections", {
+  collections <- list(
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    ),
+    list(
+      key = "BBBB2222",
+      data = list(
+        key = "BBBB2222",
+        name = "Field studies",
+        parentCollection = "AAAA1111"
+      )
+    ),
+    list(
+      key = "CCCC3333",
+      data = list(
+        key = "CCCC3333",
+        name = "Sampling",
+        parentCollection = "BBBB2222"
+      )
+    )
+  )
+
+  result <- .zapi_format_collections(collections)
+
+  expect_identical(
+    result$parent_key,
+    c(NA_character_, "AAAA1111", "BBBB2222")
+  )
+})
+
+test_that(".zapi_format_collections() handles empty collections", {
+  result <- .zapi_format_collections(list())
+
+  expected <- data.frame(
+    collection_key = character(),
+    collection_name = character(),
+    parent_key = character(),
+    stringsAsFactors = FALSE
+  )
+
+  expect_identical(result, expected)
+})
+
+test_that(".zapi_format_collections() returns the expected columns", {
+  collections <- list(
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    )
+  )
+
+  result <- .zapi_format_collections(collections)
+
+  expect_named(
+    result,
+    c(
+      "collection_key",
+      "collection_name",
+      "parent_key"
+    )
+  )
+})
+
+test_that(".zapi_format_collections() returns character columns", {
+  collections <- list(
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    )
+  )
+
+  result <- .zapi_format_collections(collections)
+
+  expect_true(
+    all(vapply(result, is.character, logical(1)))
+  )
+})
+
+test_that(".zapi_format_collections() preserves input order", {
+  collections <- list(
+    list(
+      key = "CCCC3333",
+      data = list(
+        key = "CCCC3333",
+        name = "Sampling",
+        parentCollection = "BBBB2222"
+      )
+    ),
+    list(
+      key = "AAAA1111",
+      data = list(
+        key = "AAAA1111",
+        name = "Ecology",
+        parentCollection = FALSE
+      )
+    ),
+    list(
+      key = "BBBB2222",
+      data = list(
+        key = "BBBB2222",
+        name = "Field studies",
+        parentCollection = "AAAA1111"
+      )
+    )
+  )
+
+  result <- .zapi_format_collections(collections)
+
+  expect_identical(
+    result$collection_key,
+    c("CCCC3333", "AAAA1111", "BBBB2222")
   )
 })
