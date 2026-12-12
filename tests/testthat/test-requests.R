@@ -440,7 +440,7 @@ test_that(".zapi_perform_request() validates timeout", {
   for (timeout in invalid_timeouts) {
     expect_error(
       .zapi_perform_request(
-        url = "https://api.zotero.org/users/6788942/collections",
+        url = "https://api.zotero.org/users/9999999/collections",
         timeout = timeout
       ),
       "Argument 'timeout' must be a positive finite number."
