@@ -1,0 +1,271 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.zotero.org/users/<ZOTERO_USER_ID>/groups?format=json&include=data&limit=100&start=0
+  response:
+    status: 200
+    headers:
+      date: Sat, 12 Dec 2026 10:24:14 GMT
+      content-type: application/json
+      content-length: '1038'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '6'
+      link: <https://www.zotero.org/users/<ZOTERO_USER_ID>/groups>; rel="alternate"
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "id": 4784005,
+                "version": 14,
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/4784005",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/frb-cesab",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "created": "2022-09-19T13:48:35Z",
+                    "lastModified": "2026-09-21T13:47:12Z",
+                    "numItems": 754,
+                    "isAdmin": true
+                },
+                "data": {
+                    "id": 4784005,
+                    "version": 14,
+                    "name": "FRB-CESAB",
+                    "owner": <ZOTERO_USER_ID>,
+                    "type": "PublicClosed",
+                    "description": "",
+                    "url": "",
+                    "libraryEditing": "admins",
+                    "libraryReading": "all",
+                    "fileEditing": "none",
+                    "admins": [
+                        11020891,
+                        16127794
+                    ],
+                    "members": [
+                        9471050
+                    ]
+                }
+            },
+            {
+                "id": 5589070,
+                "version": 29,
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/5589070",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/ethical_citation_cesab",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "created": "2024-07-04T12:10:21Z",
+                    "lastModified": "2026-06-22T12:14:35Z",
+                    "numItems": 132,
+                    "isAdmin": true
+                },
+                "data": {
+                    "id": 5589070,
+                    "version": 29,
+                    "name": "Ethical_citation_CESAB",
+                    "owner": 3454212,
+                    "type": "PublicClosed",
+                    "description": "",
+                    "url": "",
+                    "libraryEditing": "members",
+                    "libraryReading": "members",
+                    "fileEditing": "members",
+                    "admins": [
+                        <ZOTERO_USER_ID>,
+                        6890090,
+                        9797593,
+                        11020891,
+                        13220904,
+                        14594363,
+                        14594374,
+                        14594384
+                    ],
+                    "members": [
+                        2415634,
+                        5419172,
+                        10685545,
+                        13052709
+                    ]
+                }
+            },
+            {
+                "id": 6069364,
+                "version": 13,
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6069364",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/cesab_group_project_2025",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "created": "2025-07-18T14:00:14Z",
+                    "lastModified": "2026-03-17T10:03:54Z",
+                    "numItems": 3,
+                    "isAdmin": false
+                },
+                "data": {
+                    "id": 6069364,
+                    "version": 13,
+                    "name": "CESAB group project 2025",
+                    "owner": 6749100,
+                    "type": "PublicClosed",
+                    "description": "",
+                    "url": "",
+                    "libraryEditing": "members",
+                    "libraryReading": "members",
+                    "fileEditing": "members",
+                    "members": [
+                        5419172,
+                        <ZOTERO_USER_ID>,
+                        10685545,
+                        13052709,
+                        6680700,
+                        11020891,
+                        14594363,
+                        16127794,
+                        17613612
+                    ]
+                }
+            },
+            {
+                "id": 5797624,
+                "version": 5,
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/5797624",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/cesab_group_project_2024",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "created": "2024-12-13T13:58:26Z",
+                    "lastModified": "2025-07-21T14:06:49Z",
+                    "numItems": 123,
+                    "isAdmin": false
+                },
+                "data": {
+                    "id": 5797624,
+                    "version": 5,
+                    "name": "CESAB group project 2024",
+                    "owner": 6749100,
+                    "type": "PublicClosed",
+                    "description": "",
+                    "url": "",
+                    "libraryEditing": "members",
+                    "libraryReading": "members",
+                    "fileEditing": "members",
+                    "members": [
+                        6680700,
+                        <ZOTERO_USER_ID>
+                    ]
+                }
+            },
+            {
+                "id": 4851241,
+                "version": 17,
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/4851241",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/dafnee",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "created": "2022-11-10T10:31:53Z",
+                    "lastModified": "2023-07-13T13:52:03Z",
+                    "numItems": 768,
+                    "isAdmin": true
+                },
+                "data": {
+                    "id": 4851241,
+                    "version": 17,
+                    "name": "DAFNEE",
+                    "owner": 2415634,
+                    "type": "PublicClosed",
+                    "description": "",
+                    "url": "",
+                    "libraryEditing": "members",
+                    "libraryReading": "all",
+                    "fileEditing": "members",
+                    "admins": [
+                        <ZOTERO_USER_ID>,
+                        6890090,
+                        9139788,
+                        9797593,
+                        10552672,
+                        10605641
+                    ],
+                    "members": [
+                        3454212,
+                        6382025
+                    ]
+                }
+            },
+            {
+                "id": 2542997,
+                "version": 3,
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/2542997",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/2542997",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "created": "2020-08-07T08:26:58Z",
+                    "lastModified": "2020-08-21T09:01:45Z",
+                    "numItems": 7,
+                    "isAdmin": false
+                },
+                "data": {
+                    "id": 2542997,
+                    "version": 3,
+                    "name": "CARTOGRAPHIE",
+                    "owner": 4952897,
+                    "type": "Private",
+                    "description": "",
+                    "url": "",
+                    "libraryEditing": "members",
+                    "libraryReading": "members",
+                    "fileEditing": "members",
+                    "members": [
+                        <ZOTERO_USER_ID>,
+                        5713191
+                    ]
+                }
+            }
+        ]
+  recorded_at: 2026-12-12 10:24:14
+recorded_with: VCR-vcr/2.1.0
