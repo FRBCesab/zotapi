@@ -2,3 +2,4 @@
 
 export(zapi_get_collections)
 export(zapi_get_groups)
+export(zapi_get_user)

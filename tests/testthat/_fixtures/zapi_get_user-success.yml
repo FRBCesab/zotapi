@@ -1,0 +1,40 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.zotero.org/keys/current
+  response:
+    status: 200
+    headers:
+      date: Sat, 12 Dec 2026 19:57:20 GMT
+      content-type: application/json
+      content-length: '196'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        {
+            "key": "<ZOTERO_API_KEY>",
+            "userID": <ZOTERO_USER_ID>,
+            "username": "ncasajus",
+            "displayName": "Nicolas Casajus",
+            "access": {
+                "user": {
+                    "library": true,
+                    "files": true,
+                    "notes": true
+                },
+                "groups": {
+                    "all": {
+                        "library": true,
+                        "write": false
+                    }
+                }
+            }
+        }
+  recorded_at: 2026-12-12 19:57:20
+recorded_with: VCR-vcr/2.1.0
