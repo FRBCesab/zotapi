@@ -80,11 +80,13 @@
   body <- tryCatch(
     httr2::resp_body_string(response),
     error = function(e) {
-      if (grepl("Can't retrieve empty body", conditionMessage(e))) {
+      if (
+        grepl("Can't retrieve empty body", conditionMessage(e), fixed = TRUE)
+      ) {
         return("")
       }
 
-      stop(e)
+      stop(conditionMessage(e), call. = FALSE)
     }
   )
 

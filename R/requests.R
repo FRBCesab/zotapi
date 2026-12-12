@@ -69,7 +69,7 @@
     if (
       is.null(query_names) ||
         anyNA(query_names) ||
-        any(!nzchar(trimws(query_names))) ||
+        !all(nzchar(trimws(query_names))) ||
         anyDuplicated(query_names)
     ) {
       stop(
