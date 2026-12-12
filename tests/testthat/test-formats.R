@@ -49,7 +49,7 @@ test_that(".zapi_format_groups() returns basic group information", {
 
   expect_identical(
     names(result),
-    c("group_id", "group_name")
+    c("group_name", "group_id")
   )
 
   expect_identical(
@@ -83,10 +83,9 @@ test_that(".zapi_format_groups() returns detailed group information", {
   expect_identical(
     names(result),
     c(
-      "group_id",
       "group_name",
-      "self_url",
-      "alternate_url",
+      "group_id",
+      "zotero_url",
       "last_modified",
       "num_items",
       "group_type",
@@ -99,12 +98,7 @@ test_that(".zapi_format_groups() returns detailed group information", {
   expect_identical(result$group_name, "GRPNAME")
 
   expect_identical(
-    result$self_url,
-    "https://api.zotero.org/groups/123"
-  )
-
-  expect_identical(
-    result$alternate_url,
+    result$zotero_url,
     "https://www.zotero.org/groups/GRPNAME"
   )
 
@@ -134,12 +128,12 @@ test_that(".zapi_format_groups() returns multiple basic groups", {
 
   expect_identical(
     result$group_id,
-    c("123", "1234567")
+    c("1234567", "123")
   )
 
   expect_identical(
     result$group_name,
-    c("GRPNAME", "Another group")
+    c("Another group", "GRPNAME")
   )
 })
 
@@ -167,22 +161,22 @@ test_that(".zapi_format_groups() returns multiple detailed groups", {
 
   expect_identical(
     result$group_id,
-    c("123", "1234567")
+    c("1234567", "123")
   )
 
   expect_identical(
     result$group_name,
-    c("GRPNAME", "Another group")
+    c("Another group", "GRPNAME")
   )
 
   expect_identical(
     result$num_items,
-    c(754L, 125L)
+    c(125L, 754L)
   )
 
   expect_identical(
     result$group_type,
-    c("PublicClosed", "Private")
+    c("Private", "PublicClosed")
   )
 })
 
@@ -193,7 +187,7 @@ test_that(".zapi_format_groups() returns an empty basic data frame", {
 
   expect_identical(
     names(result),
-    c("group_id", "group_name")
+    c("group_name", "group_id")
   )
 
   expect_identical(nrow(result), 0L)
@@ -213,10 +207,9 @@ test_that(".zapi_format_groups() returns an empty detailed data frame", {
   expect_identical(
     names(result),
     c(
-      "group_id",
       "group_name",
-      "self_url",
-      "alternate_url",
+      "group_id",
+      "zotero_url",
       "last_modified",
       "num_items",
       "group_type",
@@ -227,10 +220,9 @@ test_that(".zapi_format_groups() returns an empty detailed data frame", {
 
   expect_identical(nrow(result), 0L)
 
-  expect_type(result$group_id, "character")
   expect_type(result$group_name, "character")
-  expect_type(result$self_url, "character")
-  expect_type(result$alternate_url, "character")
+  expect_type(result$group_id, "character")
+  expect_type(result$zotero_url, "character")
   expect_type(result$last_modified, "character")
   expect_type(result$num_items, "integer")
   expect_type(result$group_type, "character")
@@ -265,7 +257,7 @@ test_that(".zapi_format_groups() converts num_items to integer", {
   expect_identical(result$num_items, 754L)
 })
 
-test_that(".zapi_format_groups() preserves group order", {
+test_that(".zapi_format_groups() orders by group name", {
   groups <- list(
     make_basic_group(),
     make_basic_group(),

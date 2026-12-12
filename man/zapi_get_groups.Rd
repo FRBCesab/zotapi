@@ -23,16 +23,15 @@ the user.
 
 If \code{detailed = FALSE}, the data.frame contains two columns:
 \itemize{
-\item \code{group_id}: Zotero group identifier (character string)
-\item \code{group_name}: Group name
+\item \code{group_name}: Group library name
+\item \code{group_id}: Zotero group library identifier (character string)
 }
 
 If \code{detailed = TRUE}, the data.frame contains nine columns:
 \itemize{
-\item \code{group_id}: Zotero group identifier (character string)
-\item \code{group_name}: Group name
-\item \code{self_url}: URL of the group's API endpoint
-\item \code{alternate_url}: URL of the group's Zotero webpage
+\item \code{group_name}: Group library name
+\item \code{group_id}: Zotero group library identifier (character string)
+\item \code{zotero_url}: URL of the group's Zotero webpage
 \item \code{last_modified}: Date and time of the group's last modification
 \item \code{num_items}: Number of items in the group's library
 \item \code{group_type}: Group type (e.g. PublicClosed)

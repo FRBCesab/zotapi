@@ -18,14 +18,13 @@
 #' the user.
 #'
 #' If `detailed = FALSE`, the data.frame contains two columns:
-#'   - `group_id`: Zotero group identifier (character string)
-#'   - `group_name`: Group name
+#'   - `group_name`: Group library name
+#'   - `group_id`: Zotero group library identifier (character string)
 #'
 #' If `detailed = TRUE`, the data.frame contains nine columns:
-#'   - `group_id`: Zotero group identifier (character string)
-#'   - `group_name`: Group name
-#'   - `self_url`: URL of the group's API endpoint
-#'   - `alternate_url`: URL of the group's Zotero webpage
+#'   - `group_name`: Group library name
+#'   - `group_id`: Zotero group library identifier (character string)
+#'   - `zotero_url`: URL of the group's Zotero webpage
 #'   - `last_modified`: Date and time of the group's last modification
 #'   - `num_items`: Number of items in the group's library
 #'   - `group_type`: Group type (e.g. PublicClosed)

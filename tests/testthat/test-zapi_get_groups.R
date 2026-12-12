@@ -12,7 +12,7 @@ test_that("zapi_get_groups() retrieves basic group information", {
 
     expect_identical(
       names(result),
-      c("group_id", "group_name")
+      c("group_name", "group_id")
     )
 
     expect_gt(nrow(result), 0L)
@@ -42,10 +42,9 @@ test_that("zapi_get_groups() retrieves detailed group information", {
     expect_identical(
       names(result),
       c(
-        "group_id",
         "group_name",
-        "self_url",
-        "alternate_url",
+        "group_id",
+        "zotero_url",
         "last_modified",
         "num_items",
         "group_type",
@@ -58,8 +57,7 @@ test_that("zapi_get_groups() retrieves detailed group information", {
 
     expect_type(result$group_id, "character")
     expect_type(result$group_name, "character")
-    expect_type(result$self_url, "character")
-    expect_type(result$alternate_url, "character")
+    expect_type(result$zotero_url, "character")
     expect_type(result$last_modified, "character")
     expect_type(result$num_items, "integer")
     expect_type(result$group_type, "character")
@@ -75,11 +73,7 @@ test_that("zapi_get_groups() retrieves detailed group information", {
     )
 
     expect_true(
-      all(nzchar(result$self_url))
-    )
-
-    expect_true(
-      all(nzchar(result$alternate_url))
+      all(nzchar(result$zotero_url))
     )
 
     expect_true(
@@ -98,7 +92,7 @@ test_that("zapi_get_groups() accepts numeric user IDs", {
 
     expect_identical(
       names(result),
-      c("group_id", "group_name")
+      c("group_name", "group_id")
     )
   })
 })

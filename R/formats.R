@@ -17,8 +17,7 @@
 #' If `detailed = TRUE`, the data.frame contains nine columns:
 #'   - `group_id`: Zotero group identifier (character string)
 #'   - `group_name`: Group name
-#'   - `self_url`: URL of the group's API endpoint
-#'   - `alternate_url`: URL of the group's Zotero webpage
+#'   - `zotero_url`: URL of the group's Zotero webpage
 #'   - `last_modified`: Date and time of the group's last modification
 #'   - `num_items`: Number of items in the group's library
 #'   - `group_type`: Group type (e.g. PublicClosed)
@@ -34,10 +33,9 @@
   # Define output structure
   if (detailed) {
     result <- data.frame(
-      group_id = character(),
       group_name = character(),
-      self_url = character(),
-      alternate_url = character(),
+      group_id = character(),
+      zotero_url = character(),
       last_modified = character(),
       num_items = integer(),
       group_type = character(),
@@ -47,8 +45,8 @@
     )
   } else {
     result <- data.frame(
-      group_id = character(),
       group_name = character(),
+      group_id = character(),
       stringsAsFactors = FALSE
     )
   }
@@ -60,14 +58,14 @@
 
   # Extract basic information
   result <- data.frame(
-    group_id = vapply(
-      groups,
-      function(x) as.character(x$id),
-      character(1)
-    ),
     group_name = vapply(
       groups,
       function(x) x$data$name,
+      character(1)
+    ),
+    group_id = vapply(
+      groups,
+      function(x) as.character(x$id),
       character(1)
     ),
     stringsAsFactors = FALSE
@@ -75,17 +73,13 @@
 
   # Return basic information
   if (!detailed) {
+    result <- result[order(result$group_name, na.last = TRUE), ]
     return(result)
   }
 
   # Extract detailed information
   detailed_result <- data.frame(
-    self_url = vapply(
-      groups,
-      function(x) x$links$self$href,
-      character(1)
-    ),
-    alternate_url = vapply(
+    zotero_url = vapply(
       groups,
       function(x) x$links$alternate$href,
       character(1)
@@ -118,7 +112,8 @@
     stringsAsFactors = FALSE
   )
 
-  cbind(result, detailed_result)
+  result <- cbind(result, detailed_result)
+  result[order(result$group_name, na.last = TRUE), ]
 }
 
 
