@@ -101,7 +101,7 @@
 #' @param scope a character string specifying the library type.
 #'   Supported values are `"user"` and `"group"`.
 #'
-#' @param library_id a character string containing the Zotero user or group
+#' @param identifier a character string containing the Zotero user or group
 #'   library identifier.
 #'
 #' @param endpoint a character string specifying the API endpoint relative to
@@ -117,21 +117,21 @@
 
 .zapi_build_request_url <- function(
   scope,
-  library_id,
+  identifier,
   endpoint,
   query_params = NULL
 ) {
   # Validate library identifier
   if (
-    !is.character(library_id) ||
-      length(library_id) != 1L ||
-      is.na(library_id) ||
-      !nzchar(trimws(library_id)) ||
-      grepl("[/?#]", library_id)
+    !is.character(identifier) ||
+      length(identifier) != 1L ||
+      is.na(identifier) ||
+      !nzchar(trimws(identifier)) ||
+      grepl("[/?#]", identifier)
   ) {
     stop(
       paste(
-        "Argument 'library_id' must be a non-empty character string without",
+        "Argument 'identifier' must be a non-empty character string without",
         "URL separators."
       ),
       call. = FALSE
@@ -173,7 +173,7 @@
   url <- paste0(
     .ZOTERO_API_URL,
     library_endpoint,
-    library_id,
+    identifier,
     "/",
     endpoint
   )
