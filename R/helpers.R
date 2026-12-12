@@ -18,13 +18,22 @@
   # Handle empty results
   if (nrow(collections) == 0L) {
     collections$collection_path <- character()
+    collections <- collections[,
+      c(
+        "collection_name",
+        "collection_key",
+        "parent_collection_key",
+        "collection_path"
+      )
+    ]
+
     return(collections)
   }
 
   # Extract collection information
-  collection_keys <- collections$collection_key
   collection_names <- collections$collection_name
-  parent_keys <- collections$parent_key
+  collection_keys <- collections$collection_key
+  parent_collection_keys <- collections$parent_collection_key
 
   # Initialize paths
   collection_paths <- character(length(collection_keys))
@@ -65,14 +74,14 @@
       )
 
       # Retrieve parent collection
-      parent_key <- parent_keys[[index]]
+      parent_collection_key <- parent_collection_keys[[index]]
 
       # Stop at top-level collection
-      if (is.na(parent_key)) {
+      if (is.na(parent_collection_key)) {
         break
       }
 
-      current_key <- parent_key
+      current_key <- parent_collection_key
     }
 
     # Combine path components
@@ -84,6 +93,16 @@
 
   # Add collection paths
   collections$collection_path <- collection_paths
+
+  # Order results
+  collections <- collections[,
+    c(
+      "collection_name",
+      "collection_key",
+      "parent_collection_key",
+      "collection_path"
+    )
+  ]
 
   collections[order(collections$collection_path, na.last = TRUE), ]
 }

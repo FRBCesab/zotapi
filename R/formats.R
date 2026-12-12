@@ -146,9 +146,9 @@
 .zapi_format_collections <- function(collections) {
   # Define output structure
   result <- data.frame(
-    collection_key = character(),
     collection_name = character(),
-    parent_key = character(),
+    collection_key = character(),
+    parent_collection_key = character(),
     stringsAsFactors = FALSE
   )
 
@@ -159,17 +159,17 @@
 
   # Extract collection information
   result <- data.frame(
-    collection_key = vapply(
-      collections,
-      function(x) x$key,
-      character(1)
-    ),
     collection_name = vapply(
       collections,
       function(x) x$data$name,
       character(1)
     ),
-    parent_key = vapply(
+    collection_key = vapply(
+      collections,
+      function(x) x$key,
+      character(1)
+    ),
+    parent_collection_key = vapply(
       collections,
       function(x) {
         parent <- x$data$parentCollection

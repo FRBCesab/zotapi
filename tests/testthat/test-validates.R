@@ -567,9 +567,9 @@ test_that(".zapi_format_collections() formats valid collections", {
   )
 
   expected <- data.frame(
-    collection_key = c("AAAA1111", "BBBB2222"),
     collection_name = c("Ecology", "Field studies"),
-    parent_key = c(NA_character_, "AAAA1111"),
+    collection_key = c("AAAA1111", "BBBB2222"),
+    parent_collection_key = c(NA_character_, "AAAA1111"),
     stringsAsFactors = FALSE
   )
 
@@ -593,7 +593,7 @@ test_that(".zapi_format_collections() handles top-level collections", {
   result <- .zapi_format_collections(collections)
 
   expect_identical(
-    result$parent_key,
+    result$parent_collection_key,
     NA_character_
   )
 })
@@ -629,7 +629,7 @@ test_that(".zapi_format_collections() handles nested collections", {
   result <- .zapi_format_collections(collections)
 
   expect_identical(
-    result$parent_key,
+    result$parent_collection_key,
     c(NA_character_, "AAAA1111", "BBBB2222")
   )
 })
@@ -638,9 +638,9 @@ test_that(".zapi_format_collections() handles empty collections", {
   result <- .zapi_format_collections(list())
 
   expected <- data.frame(
-    collection_key = character(),
     collection_name = character(),
-    parent_key = character(),
+    collection_key = character(),
+    parent_collection_key = character(),
     stringsAsFactors = FALSE
   )
 
@@ -664,9 +664,9 @@ test_that(".zapi_format_collections() returns the expected columns", {
   expect_named(
     result,
     c(
-      "collection_key",
       "collection_name",
-      "parent_key"
+      "collection_key",
+      "parent_collection_key"
     )
   )
 })

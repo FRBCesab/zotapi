@@ -16,10 +16,10 @@
 #'   Users can configure this variable in their `.Renviron` file.
 #'
 #' @return A data.frame containing four columns:
-#'   - `collection_key`: Zotero collection identifier.
 #'   - `collection_name`: Collection name.
-#'   - `parent_key`: Parent collection identifier, or `NA` for top-level
-#'     collections.
+#'   - `collection_key`: Zotero collection identifier.
+#'   - `parent_collection_key`: Parent collection identifier, or `NA` for
+#'     top-level collections.
 #'   - `collection_path`: Full hierarchical collection path.
 #'
 #' If no collections are found, an empty data.frame with the corresponding

@@ -15,9 +15,9 @@ test_that("zapi_get_collections() retrieves user collections", {
     expect_named(
       result,
       c(
-        "collection_key",
         "collection_name",
-        "parent_key",
+        "collection_key",
+        "parent_collection_key",
         "collection_path"
       )
     )
@@ -25,7 +25,7 @@ test_that("zapi_get_collections() retrieves user collections", {
     # Check column types
     expect_type(result$collection_key, "character")
     expect_type(result$collection_name, "character")
-    expect_type(result$parent_key, "character")
+    expect_type(result$parent_collection_key, "character")
     expect_type(result$collection_path, "character")
 
     # Check that collections were retrieved
@@ -69,7 +69,7 @@ test_that("zapi_get_collections() retrieves nested subcollections", {
     )
 
     expect_identical(
-      parent$parent_key,
+      parent$parent_collection_key,
       NA_character_
     )
 
@@ -91,7 +91,7 @@ test_that("zapi_get_collections() retrieves nested subcollections", {
     )
 
     expect_identical(
-      child_a$parent_key,
+      child_a$parent_collection_key,
       "5JMSHQJG"
     )
 
@@ -113,7 +113,7 @@ test_that("zapi_get_collections() retrieves nested subcollections", {
     )
 
     expect_identical(
-      child_b$parent_key,
+      child_b$parent_collection_key,
       "5JMSHQJG"
     )
 
@@ -143,7 +143,7 @@ test_that("zapi_get_collections() retrieves top-level collections", {
     )
 
     expect_identical(
-      collection$parent_key,
+      collection$parent_collection_key,
       NA_character_
     )
 

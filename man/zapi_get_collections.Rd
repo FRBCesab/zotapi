@@ -17,10 +17,10 @@ Users can configure this variable in their \code{.Renviron} file.}
 \value{
 A data.frame containing four columns:
 \itemize{
-\item \code{collection_key}: Zotero collection identifier.
 \item \code{collection_name}: Collection name.
-\item \code{parent_key}: Parent collection identifier, or \code{NA} for top-level
-collections.
+\item \code{collection_key}: Zotero collection identifier.
+\item \code{parent_collection_key}: Parent collection identifier, or \code{NA} for
+top-level collections.
 \item \code{collection_path}: Full hierarchical collection path.
 }
 

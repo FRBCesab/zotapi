@@ -169,7 +169,7 @@
   }
 
   # Extract parent collection keys
-  parent_keys <- vapply(
+  parent_collection_keys <- vapply(
     collections,
     function(x) {
       parent <- x$data$parentCollection
@@ -184,8 +184,8 @@
   )
 
   # Check that parent collections exist
-  missing_parents <- !is.na(parent_keys) &
-    !parent_keys %in% collection_keys
+  missing_parents <- !is.na(parent_collection_keys) &
+    !parent_collection_keys %in% collection_keys
 
   if (any(missing_parents)) {
     stop(

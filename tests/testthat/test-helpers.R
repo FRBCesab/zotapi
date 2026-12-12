@@ -6,7 +6,7 @@ test_that(".zapi_build_collection_paths() builds paths for top-level coll.", {
   collections <- data.frame(
     collection_key = c("AAAA1111", "BBBB2222"),
     collection_name = c("Ecology", "Climate change"),
-    parent_key = c(NA_character_, NA_character_),
+    parent_collection_key = c(NA_character_, NA_character_),
     stringsAsFactors = FALSE
   )
 
@@ -22,7 +22,7 @@ test_that(".zapi_build_collection_paths() builds paths for nested coll.", {
   collections <- data.frame(
     collection_key = c("AAAA1111", "BBBB2222"),
     collection_name = c("Ecology", "Field studies"),
-    parent_key = c(NA_character_, "AAAA1111"),
+    parent_collection_key = c(NA_character_, "AAAA1111"),
     stringsAsFactors = FALSE
   )
 
@@ -36,7 +36,7 @@ test_that(".zapi_build_collection_paths() builds paths for nested coll.", {
   collections <- data.frame(
     collection_key = c("AAAA1111", "BBBB2222", "CCCC3333"),
     collection_name = c("Ecology", "Field studies", "Sampling"),
-    parent_key = c(NA_character_, "AAAA1111", "BBBB2222"),
+    parent_collection_key = c(NA_character_, "AAAA1111", "BBBB2222"),
     stringsAsFactors = FALSE
   )
 
@@ -56,7 +56,7 @@ test_that(".zapi_build_collection_paths() handles children before parents", {
   collections <- data.frame(
     collection_key = c("CCCC3333", "AAAA1111", "BBBB2222"),
     collection_name = c("Sampling", "Ecology", "Field studies"),
-    parent_key = c("BBBB2222", NA_character_, "AAAA1111"),
+    parent_collection_key = c("BBBB2222", NA_character_, "AAAA1111"),
     stringsAsFactors = FALSE
   )
 
@@ -81,7 +81,7 @@ test_that(".zapi_build_collection_paths() handles independent coll. trees", {
       "Climate change",
       "Reports"
     ),
-    parent_key = c(
+    parent_collection_key = c(
       NA_character_,
       "AAAA1111",
       NA_character_,
@@ -107,7 +107,7 @@ test_that(".zapi_build_collection_paths() uses separator without spaces", {
   collections <- data.frame(
     collection_key = c("AAAA1111", "BBBB2222", "CCCC3333"),
     collection_name = c("My library", "Field work", "Sampling"),
-    parent_key = c(NA_character_, "AAAA1111", "BBBB2222"),
+    parent_collection_key = c(NA_character_, "AAAA1111", "BBBB2222"),
     stringsAsFactors = FALSE
   )
 
@@ -127,7 +127,7 @@ test_that(".zapi_build_collection_paths() preserves input order", {
   collections <- data.frame(
     collection_key = c("CCCC3333", "AAAA1111", "BBBB2222"),
     collection_name = c("Sampling", "Ecology", "Field studies"),
-    parent_key = c("BBBB2222", NA_character_, "AAAA1111"),
+    parent_collection_key = c("BBBB2222", NA_character_, "AAAA1111"),
     stringsAsFactors = FALSE
   )
 
@@ -141,9 +141,9 @@ test_that(".zapi_build_collection_paths() preserves input order", {
 
 test_that(".zapi_build_collection_paths() handles empty collections", {
   collections <- data.frame(
-    collection_key = character(),
     collection_name = character(),
-    parent_key = character(),
+    collection_key = character(),
+    parent_collection_key = character(),
     stringsAsFactors = FALSE
   )
 
@@ -158,9 +158,9 @@ test_that(".zapi_build_collection_paths() handles empty collections", {
 
 test_that(".zapi_build_collection_paths() rejects missing parent collections", {
   collections <- data.frame(
-    collection_key = "AAAA1111",
     collection_name = "Field studies",
-    parent_key = "BBBB2222",
+    collection_key = "AAAA1111",
+    parent_collection_key = "BBBB2222",
     stringsAsFactors = FALSE
   )
 
@@ -172,9 +172,9 @@ test_that(".zapi_build_collection_paths() rejects missing parent collections", {
 
 test_that(".zapi_build_collection_paths() rejects circular references", {
   collections <- data.frame(
-    collection_key = c("AAAA1111", "BBBB2222"),
     collection_name = c("Ecology", "Field studies"),
-    parent_key = c("BBBB2222", "AAAA1111"),
+    collection_key = c("AAAA1111", "BBBB2222"),
+    parent_collection_key = c("BBBB2222", "AAAA1111"),
     stringsAsFactors = FALSE
   )
 
@@ -186,9 +186,9 @@ test_that(".zapi_build_collection_paths() rejects circular references", {
 
 test_that(".zapi_build_collection_paths() rejects self-referencing coll.", {
   collections <- data.frame(
-    collection_key = "AAAA1111",
     collection_name = "Ecology",
-    parent_key = "AAAA1111",
+    collection_key = "AAAA1111",
+    parent_collection_key = "AAAA1111",
     stringsAsFactors = FALSE
   )
 
