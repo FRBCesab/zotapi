@@ -37,3 +37,76 @@
 
   stop(message, call. = FALSE)
 }
+
+
+#' Parse Zotero API Response
+#'
+#' Parses the JSON body of an HTTP response returned by the Zotero Web API into
+#' an R object.
+#'
+#' @param response an HTTP response object returned by [httr2::req_perform()].
+#'
+#' @param simplify a logical. If `TRUE`, simplifies JSON arrays and objects
+#'   into appropriate R vectors and data frames.
+#'   Defaults to `FALSE` to preserve the original JSON structure.
+#'
+#' @return An R object containing the parsed JSON response. Returns `NULL` when
+#' the response body is empty.
+#'
+#' @noRd
+
+.zapi_parse_response <- function(response, simplify = FALSE) {
+  # Validate response
+  if (!inherits(response, "httr2_response")) {
+    stop(
+      "Argument 'response' must be an httr2 response object.",
+      call. = FALSE
+    )
+  }
+
+  # Validate simplify
+  if (
+    !is.logical(simplify) ||
+      length(simplify) != 1L ||
+      is.na(simplify)
+  ) {
+    stop(
+      "Argument 'simplify' must be TRUE or FALSE.",
+      call. = FALSE
+    )
+  }
+
+  # Retrieve response body
+  body <- tryCatch(
+    httr2::resp_body_string(response),
+    error = function(e) {
+      if (grepl("Can't retrieve empty body", conditionMessage(e))) {
+        return("")
+      }
+
+      stop(e)
+    }
+  )
+
+  # Handle empty response body
+  if (!nzchar(trimws(body))) {
+    return(NULL)
+  }
+
+  # Parse JSON response
+  tryCatch(
+    jsonlite::fromJSON(
+      body,
+      simplifyVector = simplify
+    ),
+    error = function(e) {
+      stop(
+        paste(
+          "Failed to parse Zotero API JSON response:",
+          conditionMessage(e)
+        ),
+        call. = FALSE
+      )
+    }
+  )
+}
