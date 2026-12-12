@@ -3,7 +3,7 @@
 #' Returns the API endpoint prefix corresponding to the specified Zotero
 #' library type.
 #'
-#' @param library_type a character string specifying the library type.
+#' @param scope a character string specifying the library type.
 #'   Supported values are `"user"` and `"group"`.
 #'
 #' @return A character string containing the corresponding Zotero API endpoint
@@ -11,23 +11,23 @@
 #'
 #' @noRd
 
-.zapi_get_library_endpoint <- function(library_type) {
-  # Validate library type
+.zapi_get_library_endpoint <- function(scope) {
+  # Validate scope
   if (
-    !is.character(library_type) ||
-      length(library_type) != 1L ||
-      is.na(library_type) ||
-      !library_type %in% c("user", "group")
+    !is.character(scope) ||
+      length(scope) != 1L ||
+      is.na(scope) ||
+      !scope %in% c("user", "group")
   ) {
     stop(
-      "Argument 'library_type' must be either 'user' or 'group'.",
+      "Argument 'scope' must be either 'user' or 'group'.",
       call. = FALSE
     )
   }
 
   # Return library endpoint prefix
   switch(
-    library_type,
+    scope,
     user = "/users/",
     group = "/groups/"
   )
@@ -98,7 +98,7 @@
 #' library. Automatically includes the default query parameters and allows
 #' additional parameters to be supplied or default values to be overridden.
 #'
-#' @param library_type a character string specifying the library type.
+#' @param scope a character string specifying the library type.
 #'   Supported values are `"user"` and `"group"`.
 #'
 #' @param library_id a character string containing the Zotero user or group
@@ -116,7 +116,7 @@
 #' @noRd
 
 .zapi_build_request_url <- function(
-  library_type,
+  scope,
   library_id,
   endpoint,
   query_params = NULL
@@ -167,9 +167,7 @@
   }
 
   # Get library endpoint prefix
-  library_endpoint <- .zapi_get_library_endpoint(
-    library_type
-  )
+  library_endpoint <- .zapi_get_library_endpoint(scope)
 
   # Build base request URL
   url <- paste0(

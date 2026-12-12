@@ -15,7 +15,7 @@ test_that(".zapi_get_library_endpoint() returns the correct endpoint", {
 })
 
 test_that(".zapi_get_library_endpoint() fails w/ invalid library types", {
-  invalid_types <- list(
+  invalid_scopes <- list(
     NULL,
     "",
     NA_character_,
@@ -28,10 +28,10 @@ test_that(".zapi_get_library_endpoint() fails w/ invalid library types", {
     c("user", "group")
   )
 
-  for (library_type in invalid_types) {
+  for (scope in invalid_scopes) {
     expect_error(
-      .zapi_get_library_endpoint(library_type),
-      "'library_type' must be either 'user' or 'group'."
+      .zapi_get_library_endpoint(scope),
+      "Argument 'scope' must be either 'user' or 'group'."
     )
   }
 })
@@ -195,7 +195,7 @@ test_that(".zapi_build_query_params() fails w/ duplicated parameter names", {
 
 test_that(".zapi_build_request_url() builds user library request URL", {
   url <- .zapi_build_request_url(
-    library_type = "user",
+    scope = "user",
     library_id = "123456",
     endpoint = "items"
   )
@@ -211,7 +211,7 @@ test_that(".zapi_build_request_url() builds user library request URL", {
 
 test_that(".zapi_build_request_url() builds group library request URL", {
   url <- .zapi_build_request_url(
-    library_type = "group",
+    scope = "group",
     library_id = "987654",
     endpoint = "items"
   )
@@ -224,7 +224,7 @@ test_that(".zapi_build_request_url() builds group library request URL", {
 
 test_that(".zapi_build_request_url() includes default query parameters", {
   url <- .zapi_build_request_url(
-    library_type = "user",
+    scope = "user",
     library_id = "123456",
     endpoint = "items"
   )
@@ -237,7 +237,7 @@ test_that(".zapi_build_request_url() includes default query parameters", {
 
 test_that(".zapi_build_request_url() includes additional query parameters", {
   url <- .zapi_build_request_url(
-    library_type = "user",
+    scope = "user",
     library_id = "123456",
     endpoint = "items",
     query_params = list(
@@ -252,7 +252,7 @@ test_that(".zapi_build_request_url() includes additional query parameters", {
 
 test_that(".zapi_build_request_url() overrides default parameters", {
   url <- .zapi_build_request_url(
-    library_type = "user",
+    scope = "user",
     library_id = "123456",
     endpoint = "items",
     query_params = list(
@@ -270,7 +270,7 @@ test_that(".zapi_build_request_url() overrides default parameters", {
 
 test_that(".zapi_build_request_url() encodes special characters", {
   url <- .zapi_build_request_url(
-    library_type = "user",
+    scope = "user",
     library_id = "123456",
     endpoint = "items",
     query_params = list(
@@ -283,7 +283,7 @@ test_that(".zapi_build_request_url() encodes special characters", {
 
 test_that(".zapi_build_request_url() normalizes endpoint paths", {
   url <- .zapi_build_request_url(
-    library_type = "user",
+    scope = "user",
     library_id = "123456",
     endpoint = "/items/"
   )
@@ -296,7 +296,7 @@ test_that(".zapi_build_request_url() normalizes endpoint paths", {
 
 test_that(".zapi_build_request_url() supports nested endpoints", {
   url <- .zapi_build_request_url(
-    library_type = "user",
+    scope = "user",
     library_id = "123456",
     endpoint = "items/ABCD1234"
   )
@@ -310,11 +310,11 @@ test_that(".zapi_build_request_url() supports nested endpoints", {
 test_that(".zapi_build_request_url() fails w/ invalid library types", {
   expect_error(
     .zapi_build_request_url(
-      library_type = "personal",
+      scope = "personal",
       library_id = "123456",
       endpoint = "items"
     ),
-    "Argument 'library_type' must be either 'user' or 'group'."
+    "Argument 'scope' must be either 'user' or 'group'."
   )
 })
 
@@ -335,7 +335,7 @@ test_that(".zapi_build_request_url() fails w/ invalid library identifiers", {
   for (library_id in invalid_ids) {
     expect_error(
       .zapi_build_request_url(
-        library_type = "user",
+        scope = "user",
         library_id = library_id,
         endpoint = "items"
       ),
@@ -362,7 +362,7 @@ test_that(".zapi_build_request_url() fails w/ invalid endpoints", {
   for (endpoint in invalid_endpoints) {
     expect_error(
       .zapi_build_request_url(
-        library_type = "user",
+        scope = "user",
         library_id = "123456",
         endpoint = endpoint
       ),
@@ -377,7 +377,7 @@ test_that(".zapi_build_request_url() fails w/ invalid endpoints", {
 test_that(".zapi_build_request_url() fails w/ empty normalized endpoints", {
   expect_error(
     .zapi_build_request_url(
-      library_type = "user",
+      scope = "user",
       library_id = "123456",
       endpoint = "///"
     ),
@@ -389,7 +389,7 @@ test_that(".zapi_build_request_url() fails w/ empty normalized endpoints", {
 test_that(".zapi_build_request_url() fails w/ invalid query parameters", {
   expect_error(
     .zapi_build_request_url(
-      library_type = "user",
+      scope = "user",
       library_id = "123456",
       endpoint = "items",
       query_params = "limit=100"
@@ -451,7 +451,7 @@ test_that(".zapi_perform_request() validates timeout", {
 test_that(".zapi_perform_request() returns a successful HTTP response", {
   vcr::use_cassette("zapi_perform_request-success", {
     url <- .zapi_build_request_url(
-      library_type = "user",
+      scope = "user",
       library_id = Sys.getenv("ZOTERO_USER_ID"),
       endpoint = "collections"
     )
@@ -470,7 +470,7 @@ test_that(".zapi_perform_request() returns a successful HTTP response", {
 test_that(".zapi_perform_request() handles HTTP 404", {
   vcr::use_cassette("zapi_perform_request-404", {
     url <- .zapi_build_request_url(
-      library_type = "user",
+      scope = "user",
       library_id = Sys.getenv("ZOTERO_USER_ID"),
       endpoint = "invalid_endpoint"
     )
