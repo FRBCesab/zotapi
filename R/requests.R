@@ -270,3 +270,69 @@
 
   response
 }
+
+
+#' Fetch All Zotero API Results
+#'
+#' Retrieves all results from a Zotero API endpoint, automatically following
+#' pagination links until no additional pages are available.
+#'
+#' @param url a character string containing the initial request URL.
+#'
+#' @param api_key an optional character string containing the Zotero API key.
+#'
+#' @param timeout a positve integer. Maximum time in seconds allowed for each
+#'   HTTP request. Defaults to 30 seconds.
+#'
+#' @return A list containing the combined results from all requested pages.
+#'
+#' @noRd
+
+.zapi_fetch_all <- function(
+  url,
+  api_key = NULL,
+  timeout = 30
+) {
+  results <- list()
+  visited_urls <- character()
+
+  repeat {
+    # Prevent infinite pagination loops
+    if (url %in% visited_urls) {
+      stop(
+        "Pagination error: a previously requested URL was encountered.",
+        call. = FALSE
+      )
+    }
+
+    visited_urls <- c(visited_urls, url)
+
+    # Perform HTTP request
+    response <- .zapi_perform_request(
+      url = url,
+      api_key = api_key,
+      timeout = timeout
+    )
+
+    # Parse response
+    page_results <- .zapi_parse_response(response)
+
+    # Store results
+    if (!is.null(page_results)) {
+      results <- c(results, page_results)
+    }
+
+    # Retrieve pagination information
+    pagination <- .zapi_get_pagination(response)
+
+    # Stop when no additional page is available
+    if (!pagination$has_next) {
+      break
+    }
+
+    # Update URL for next page
+    url <- pagination$next_url
+  }
+
+  results
+}

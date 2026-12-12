@@ -481,3 +481,115 @@ test_that(".zapi_perform_request() handles HTTP 404", {
     )
   })
 })
+
+
+##
+## .zapi_fetch_all()
+##
+
+test_that(".zapi_fetch_all() retrieves results from a single page", {
+  vcr::use_cassette("zapi_fetch_all-single-page", {
+    url <- .zapi_build_request_url(
+      scope = "user",
+      identifier = Sys.getenv("ZOTERO_USER_ID"),
+      endpoint = "collections"
+    )
+
+    result <- .zapi_fetch_all(url = url)
+
+    expect_type(result, "list")
+    expect_gt(length(result), 0L)
+
+    expect_true(
+      all(
+        vapply(
+          result,
+          function(x) is.list(x) && !is.null(x$key),
+          logical(1)
+        )
+      )
+    )
+  })
+})
+
+test_that(".zapi_fetch_all() retrieves and combines multiple pages", {
+  vcr::use_cassette("zapi_fetch_all-multiple-pages", {
+    url <- .zapi_build_request_url(
+      scope = "user",
+      identifier = Sys.getenv("ZOTERO_USER_ID"),
+      endpoint = "collections/5JMSHQJG/items",
+      query_params = list(limit = 1)
+    )
+
+    result <- .zapi_fetch_all(url = url)
+
+    expect_type(result, "list")
+
+    # The collection must contain at least two items.
+    expect_gte(length(result), 2L)
+
+    expect_true(
+      all(
+        vapply(
+          result,
+          function(x) is.list(x) && !is.null(x$key),
+          logical(1)
+        )
+      )
+    )
+
+    # Check that all retrieved items have unique keys.
+    item_keys <- vapply(
+      result,
+      function(x) x$key,
+      character(1)
+    )
+
+    expect_identical(
+      anyDuplicated(item_keys),
+      0L
+    )
+  })
+})
+
+test_that(".zapi_fetch_all() fails when a URL is requested twice", {
+  state <- new.env(parent = emptyenv())
+  state$requested_urls <- character()
+
+  local_mocked_bindings(
+    .zapi_perform_request = function(url, api_key, timeout) {
+      state$requested_urls <- c(state$requested_urls, url)
+
+      httr2::response(status_code = 200)
+    },
+
+    .zapi_parse_response = function(response) {
+      list(list(key = "ABC"))
+    },
+
+    .zapi_get_pagination = function(response) {
+      list(
+        total_results = 10L,
+        next_url = "https://api.zotero.org/users/123/items",
+        has_next = TRUE
+      )
+    },
+
+    .package = "zotapi"
+  )
+
+  url <- "https://api.zotero.org/users/123/items"
+
+  expect_error(
+    .zapi_fetch_all(url = url),
+    "Pagination error: a previously requested URL was encountered"
+  )
+
+  # Ensure the repeated URL was never requested.
+  expect_length(state$requested_urls, 1L)
+
+  expect_identical(
+    state$requested_urls,
+    url
+  )
+})

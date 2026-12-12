@@ -1,0 +1,397 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items?format=json&include=data&limit=1&start=0
+  response:
+    status: 200
+    headers:
+      date: Sat, 12 Dec 2026 09:00:51 GMT
+      content-type: application/json
+      content-length: '892'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '3'
+      link: <https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items?limit=1&start=1>;
+        rel="next", <https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items?limit=1&start=2>;
+        rel="last", <https://www.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items>;
+        rel="alternate"
+      last-modified-version: '367'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "key": "MX9VZ8LI",
+                "version": 365,
+                "library": {
+                    "type": "user",
+                    "id": <ZOTERO_USER_ID>,
+                    "name": "Nicolas Casajus",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/ncasajus",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/users/<ZOTERO_USER_ID>/items/MX9VZ8LI",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/ncasajus/items/MX9VZ8LI",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "creatorSummary": "Casajus et al.",
+                    "parsedDate": "2025",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "MX9VZ8LI",
+                    "version": 365,
+                    "itemType": "journalArticle",
+                    "title": "forcis: An R package for accessing, handling and analysing the FORCIS database",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Sonia",
+                            "lastName": "Chaabane"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Xavier",
+                            "lastName": "Giraud"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Thibault",
+                            "lastName": "de Garidel-Thoron"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Mattia",
+                            "lastName": "Greco"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "publicationTitle": "Journal of Open Source Software",
+                    "publisher": "",
+                    "place": "",
+                    "date": "2025",
+                    "volume": "10",
+                    "issue": "114",
+                    "section": "",
+                    "partNumber": "",
+                    "partTitle": "",
+                    "pages": "9217",
+                    "series": "",
+                    "seriesTitle": "",
+                    "seriesText": "",
+                    "journalAbbreviation": "",
+                    "DOI": "10.21105/joss.09217",
+                    "citationKey": "pub-f99bc38c",
+                    "url": "",
+                    "accessDate": "",
+                    "PMID": "",
+                    "PMCID": "",
+                    "ISSN": "",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "",
+                    "language": "",
+                    "libraryCatalog": "",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [
+                        "5JMSHQJG",
+                        "ZJEIJ9UL"
+                    ],
+                    "relations": {
+                        "owl:sameAs": "http://zotero.org/groups/4784005/items/CVCVQBGU"
+                    },
+                    "dateAdded": "2025-10-13T16:01:10Z",
+                    "dateModified": "2026-07-17T20:05:49Z"
+                }
+            }
+        ]
+  recorded_at: 2026-12-12 09:00:51
+- request:
+    method: GET
+    uri: https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items?limit=1&start=1
+  response:
+    status: 200
+    headers:
+      date: Sat, 12 Dec 2026 09:00:51 GMT
+      content-type: application/json
+      content-length: '881'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '3'
+      link: <https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items?limit=1>;
+        rel="first", <https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items?limit=1>;
+        rel="prev", <https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items?limit=1&start=2>;
+        rel="next", <https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items?limit=1&start=2>;
+        rel="last", <https://www.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items>;
+        rel="alternate"
+      last-modified-version: '367'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "key": "E6NQDTGR",
+                "version": 366,
+                "library": {
+                    "type": "user",
+                    "id": <ZOTERO_USER_ID>,
+                    "name": "Nicolas Casajus",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/ncasajus",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/users/<ZOTERO_USER_ID>/items/E6NQDTGR",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/ncasajus/items/E6NQDTGR",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "creatorSummary": "Casajus et al.",
+                    "parsedDate": "2023",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "E6NQDTGR",
+                    "version": 366,
+                    "itemType": "journalArticle",
+                    "title": "chessboard: An R package for creating network connections based on chess moves",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Erica",
+                            "lastName": "Rievrs Borges"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Eric",
+                            "lastName": "Tabacchi"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Guillaume",
+                            "lastName": "Fried"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Mouquet"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "publicationTitle": "Journal of Open Source Software",
+                    "publisher": "",
+                    "place": "",
+                    "date": "2023",
+                    "volume": "8",
+                    "issue": "90",
+                    "section": "",
+                    "partNumber": "",
+                    "partTitle": "",
+                    "pages": "5753",
+                    "series": "",
+                    "seriesTitle": "",
+                    "seriesText": "",
+                    "journalAbbreviation": "",
+                    "DOI": "10.21105/joss.05753",
+                    "citationKey": "pub-b9af7927",
+                    "url": "",
+                    "accessDate": "",
+                    "PMID": "",
+                    "PMCID": "",
+                    "ISSN": "",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "",
+                    "language": "",
+                    "libraryCatalog": "",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [
+                        "5JMSHQJG",
+                        "ZJEIJ9UL"
+                    ],
+                    "relations": {
+                        "owl:sameAs": "http://zotero.org/groups/4784005/items/BREIS58M"
+                    },
+                    "dateAdded": "2024-09-23T13:31:40Z",
+                    "dateModified": "2026-07-17T20:03:22Z"
+                }
+            }
+        ]
+  recorded_at: 2026-12-12 09:00:51
+- request:
+    method: GET
+    uri: https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items?limit=1&start=2
+  response:
+    status: 200
+    headers:
+      date: Sat, 12 Dec 2026 09:00:51 GMT
+      content-type: application/json
+      content-length: '935'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '3'
+      link: <https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items?limit=1>;
+        rel="first", <https://api.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items?limit=1&start=1>;
+        rel="prev", <https://www.zotero.org/users/<ZOTERO_USER_ID>/collections/5JMSHQJG/items>;
+        rel="alternate"
+      last-modified-version: '367'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "key": "URGR7MTP",
+                "version": 367,
+                "library": {
+                    "type": "user",
+                    "id": <ZOTERO_USER_ID>,
+                    "name": "Nicolas Casajus",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/ncasajus",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/users/<ZOTERO_USER_ID>/items/URGR7MTP",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/ncasajus/items/URGR7MTP",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "creatorSummary": "Casajus et al.",
+                    "parsedDate": "2016",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "URGR7MTP",
+                    "version": 367,
+                    "itemType": "journalArticle",
+                    "title": "An objective approach to select climate scenarios when projecting species distribution under climate change",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Catherine",
+                            "lastName": "Périé"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Travis",
+                            "lastName": "Logan"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Marie-Claude",
+                            "lastName": "Lambert"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Sylvie",
+                            "lastName": "de Blois"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Dominique",
+                            "lastName": "Berteaux"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "publicationTitle": "PLOS One",
+                    "publisher": "",
+                    "place": "",
+                    "date": "2016",
+                    "volume": "11",
+                    "issue": "3",
+                    "section": "",
+                    "partNumber": "",
+                    "partTitle": "",
+                    "pages": "e0152495",
+                    "series": "",
+                    "seriesTitle": "",
+                    "seriesText": "",
+                    "journalAbbreviation": "PLoS ONE",
+                    "DOI": "10.1371/journal.pone.0152495",
+                    "citationKey": "pub-cb9f5e9d",
+                    "url": "https://dx.plos.org/10.1371/journal.pone.0152495",
+                    "accessDate": "2024-09-23T13:41:36Z",
+                    "PMID": "",
+                    "PMCID": "",
+                    "ISSN": "1932-6203",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "",
+                    "language": "en",
+                    "libraryCatalog": "DOI.org (Crossref)",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [
+                        "5JMSHQJG",
+                        "ZJEIJ9UL"
+                    ],
+                    "relations": {},
+                    "dateAdded": "2024-09-23T13:41:36Z",
+                    "dateModified": "2026-07-17T19:59:46Z"
+                }
+            }
+        ]
+  recorded_at: 2026-12-12 09:00:51
+recorded_with: VCR-vcr/2.1.0
