@@ -509,7 +509,7 @@
 #'
 #' @param items a data.frame of formatted Zotero bibliographic items,
 #'   containing a `collection_key` column. Typically the output of
-#'   [.zapi_format_items()].
+#'   .zapi_format_items().
 #'
 #' @param collections a data.frame returned by [zapi_get_collections()],
 #'   containing `collection_key`, `collection_name` and `collection_path`
