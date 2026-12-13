@@ -952,3 +952,426 @@ test_that(".zapi_format_items() does not add collection metadata columns", {
   expect_false("collection_name" %in% names(result))
   expect_false("collection_path" %in% names(result))
 })
+
+
+##
+## .zapi_append_collection_infos()
+##
+
+# Helper to construct formatted items
+make_collection_items <- function() {
+  data.frame(
+    item_key = c("ABC123", "ABC123", "DEF456", "GHI789"),
+    title = c(
+      "Article A",
+      "Article A",
+      "Book B",
+      "Report C"
+    ),
+    collection_key = c(
+      "COL001",
+      "COL002",
+      NA_character_,
+      "COL003"
+    ),
+    stringsAsFactors = FALSE
+  )
+}
+
+
+# Helper to construct collections
+make_collection_data <- function() {
+  data.frame(
+    collection_name = c(
+      "Articles",
+      "Climate",
+      "Reports"
+    ),
+    collection_key = c(
+      "COL001",
+      "COL002",
+      "COL003"
+    ),
+    parent_collection_key = c(
+      NA_character_,
+      "COL001",
+      NA_character_
+    ),
+    collection_path = c(
+      "Articles",
+      "Articles/Climate",
+      "Reports"
+    ),
+    stringsAsFactors = FALSE
+  )
+}
+
+test_that(".zapi_append_collection_infos() returns a data frame", {
+  result <- .zapi_append_collection_infos(
+    make_collection_items(),
+    make_collection_data()
+  )
+
+  expect_s3_class(result, "data.frame")
+})
+
+test_that(".zapi_append_collection_infos() appends collection columns", {
+  result <- .zapi_append_collection_infos(
+    make_collection_items(),
+    make_collection_data()
+  )
+
+  expect_true("collection_name" %in% names(result))
+  expect_true("collection_path" %in% names(result))
+})
+
+test_that(".zapi_append_collection_infos() preserves original columns", {
+  items <- make_collection_items()
+
+  result <- .zapi_append_collection_infos(
+    items,
+    make_collection_data()
+  )
+
+  expect_true(
+    all(names(items) %in% names(result))
+  )
+
+  expect_identical(
+    result$item_key,
+    items$item_key
+  )
+
+  expect_identical(
+    result$title,
+    items$title
+  )
+
+  expect_identical(
+    result$collection_key,
+    items$collection_key
+  )
+})
+
+test_that(".zapi_append_collection_infos() matches collection identifiers", {
+  result <- .zapi_append_collection_infos(
+    make_collection_items(),
+    make_collection_data()
+  )
+
+  expect_identical(
+    result$collection_name,
+    c(
+      "Articles",
+      "Climate",
+      NA_character_,
+      "Reports"
+    )
+  )
+
+  expect_identical(
+    result$collection_path,
+    c(
+      "Articles",
+      "Articles/Climate",
+      NA_character_,
+      "Reports"
+    )
+  )
+})
+
+test_that(".zapi_append_collection_infos() preserves row order", {
+  items <- make_collection_items()
+
+  result <- .zapi_append_collection_infos(
+    items,
+    make_collection_data()
+  )
+
+  expect_identical(
+    result$item_key,
+    items$item_key
+  )
+
+  expect_identical(
+    result$collection_key,
+    items$collection_key
+  )
+
+  expect_equal(
+    nrow(result),
+    nrow(items)
+  )
+})
+
+test_that(".zapi_append_collection_infos() handles missing collection keys", {
+  items <- make_collection_items()
+
+  result <- .zapi_append_collection_infos(
+    items,
+    make_collection_data()
+  )
+
+  expect_true(is.na(result$collection_name[3]))
+  expect_true(is.na(result$collection_path[3]))
+})
+
+test_that(".zapi_append_collection_infos() handles unknown collection keys", {
+  items <- data.frame(
+    item_key = "ABC123",
+    collection_key = "UNKNOWN",
+    stringsAsFactors = FALSE
+  )
+
+  result <- .zapi_append_collection_infos(
+    items,
+    make_collection_data()
+  )
+
+  expect_identical(
+    result$collection_key,
+    "UNKNOWN"
+  )
+
+  expect_true(is.na(result$collection_name))
+  expect_true(is.na(result$collection_path))
+})
+
+test_that(".zapi_append_collection_infos() handles empty items", {
+  items <- data.frame(
+    item_key = character(),
+    collection_key = character(),
+    stringsAsFactors = FALSE
+  )
+
+  result <- .zapi_append_collection_infos(
+    items,
+    make_collection_data()
+  )
+
+  expect_s3_class(result, "data.frame")
+  expect_equal(nrow(result), 0L)
+
+  expect_type(result$collection_name, "character")
+  expect_type(result$collection_path, "character")
+})
+
+test_that(".zapi_append_collection_infos() handles empty collections", {
+  items <- make_collection_items()
+
+  collections <- data.frame(
+    collection_name = character(),
+    collection_key = character(),
+    parent_collection_key = character(),
+    collection_path = character(),
+    stringsAsFactors = FALSE
+  )
+
+  result <- .zapi_append_collection_infos(
+    items,
+    collections
+  )
+
+  expect_equal(nrow(result), nrow(items))
+
+  expect_true(
+    all(is.na(result$collection_name))
+  )
+
+  expect_true(
+    all(is.na(result$collection_path))
+  )
+})
+
+test_that(".zapi_append_collection_infos() handles nested collections", {
+  items <- data.frame(
+    item_key = "ABC123",
+    collection_key = "CHILD01",
+    stringsAsFactors = FALSE
+  )
+
+  collections <- data.frame(
+    collection_name = "Child",
+    collection_key = "CHILD01",
+    parent_collection_key = "PARENT1",
+    collection_path = "Parent/Child",
+    stringsAsFactors = FALSE
+  )
+
+  result <- .zapi_append_collection_infos(
+    items,
+    collections
+  )
+
+  expect_identical(
+    result$collection_name,
+    "Child"
+  )
+
+  expect_identical(
+    result$collection_path,
+    "Parent/Child"
+  )
+})
+
+test_that(".zapi_append_collection_infos() handles identical coll. names", {
+  items <- data.frame(
+    item_key = c("ABC123", "DEF456"),
+    collection_key = c("COL001", "COL002"),
+    stringsAsFactors = FALSE
+  )
+
+  collections <- data.frame(
+    collection_name = c("Articles", "Articles"),
+    collection_key = c("COL001", "COL002"),
+    parent_collection_key = c(NA_character_, NA_character_),
+    collection_path = c(
+      "Research/Articles",
+      "Teaching/Articles"
+    ),
+    stringsAsFactors = FALSE
+  )
+
+  result <- .zapi_append_collection_infos(
+    items,
+    collections
+  )
+
+  expect_identical(
+    result$collection_name,
+    c("Articles", "Articles")
+  )
+
+  expect_identical(
+    result$collection_path,
+    c(
+      "Research/Articles",
+      "Teaching/Articles"
+    )
+  )
+})
+
+test_that(".zapi_append_collection_infos() refreshes collection columns", {
+  items <- make_collection_items()
+
+  items$collection_name <- "Old name"
+  items$collection_path <- "Old path"
+
+  result <- .zapi_append_collection_infos(
+    items,
+    make_collection_data()
+  )
+
+  expect_identical(
+    result$collection_name[1:2],
+    c("Articles", "Climate")
+  )
+
+  expect_identical(
+    result$collection_path[1:2],
+    c("Articles", "Articles/Climate")
+  )
+})
+
+test_that(".zapi_append_collection_infos() rejects invalid items", {
+  invalid_values <- list(
+    NULL,
+    TRUE,
+    123,
+    "items",
+    matrix(1:4, nrow = 2)
+  )
+
+  for (value in invalid_values) {
+    expect_error(
+      .zapi_append_collection_infos(
+        value,
+        make_collection_data()
+      ),
+      "Argument 'items' must be a data frame"
+    )
+  }
+})
+
+test_that(".zapi_append_collection_infos() rejects missing collection keys", {
+  items <- data.frame(
+    item_key = "ABC123",
+    stringsAsFactors = FALSE
+  )
+
+  expect_error(
+    .zapi_append_collection_infos(
+      items,
+      make_collection_data()
+    ),
+    "must contain a 'collection_key' column"
+  )
+})
+
+test_that(".zapi_append_collection_infos() rejects invalid collection keys", {
+  items <- data.frame(
+    item_key = "ABC123",
+    collection_key = 123,
+    stringsAsFactors = FALSE
+  )
+
+  expect_error(
+    .zapi_append_collection_infos(
+      items,
+      make_collection_data()
+    ),
+    "must be a character vector"
+  )
+})
+
+test_that(".zapi_append_collection_infos() rejects invalid collections", {
+  invalid_values <- list(
+    NULL,
+    TRUE,
+    123,
+    "collections",
+    matrix(1:4, nrow = 2)
+  )
+
+  for (value in invalid_values) {
+    expect_error(
+      .zapi_append_collection_infos(
+        make_collection_items(),
+        value
+      ),
+      "Argument 'collections' must be a data frame"
+    )
+  }
+})
+
+test_that(".zapi_append_collection_infos() rejects missing columns", {
+  collections <- data.frame(
+    collection_key = "COL001",
+    collection_name = "Articles",
+    stringsAsFactors = FALSE
+  )
+
+  expect_error(
+    .zapi_append_collection_infos(
+      make_collection_items(),
+      collections
+    ),
+    "collection_path"
+  )
+})
+
+test_that(".zapi_append_collection_infos() rejects invalid column types", {
+  collections <- make_collection_data()
+
+  collections$collection_key <- as.numeric(
+    c(1, 2, 3)
+  )
+
+  expect_error(
+    .zapi_append_collection_infos(
+      make_collection_items(),
+      collections
+    ),
+    "must be character vectors"
+  )
+})

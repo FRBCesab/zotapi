@@ -494,3 +494,110 @@
 
   output
 }
+
+
+#' Append Collection Information to Zotero Items
+#'
+#' Adds collection names and hierarchical paths to a data frame of formatted
+#' Zotero bibliographic items.
+#'
+#' Collection information is matched using collection identifiers. Items
+#' without a collection assignment, or whose collection identifier cannot be
+#' found, receive NA values.
+#'
+#' The original rows and their order are preserved.
+#'
+#' @param items a data.frame of formatted Zotero bibliographic items,
+#'   containing a `collection_key` column. Typically the output of
+#'   [.zapi_format_items()].
+#'
+#' @param collections a data.frame returned by [zapi_get_collections()],
+#'   containing `collection_key`, `collection_name` and `collection_path`
+#' columns.
+#'
+#' @return A data.frame containing the original item information with two
+#'   additional columns: `collection_name` and `collection_path`.
+#'
+#' @noRd
+
+.zapi_append_collection_infos <- function(items, collections) {
+  # Validate items
+  if (!is.data.frame(items)) {
+    stop(
+      "Argument 'items' must be a data frame.",
+      call. = FALSE
+    )
+  }
+
+  if (!"collection_key" %in% names(items)) {
+    stop(
+      "Argument 'items' must contain a 'collection_key' column.",
+      call. = FALSE
+    )
+  }
+
+  if (!is.character(items$collection_key)) {
+    stop(
+      "Column 'items$collection_key' must be a character vector.",
+      call. = FALSE
+    )
+  }
+
+  # Validate collections
+  if (!is.data.frame(collections)) {
+    stop(
+      "Argument 'collections' must be a data frame.",
+      call. = FALSE
+    )
+  }
+
+  required_columns <- c(
+    "collection_key",
+    "collection_name",
+    "collection_path"
+  )
+
+  missing_columns <- setdiff(
+    required_columns,
+    names(collections)
+  )
+
+  if (length(missing_columns) > 0L) {
+    stop(
+      sprintf(
+        "Argument 'collections' must contain the following columns: %s.",
+        paste(missing_columns, collapse = ", ")
+      ),
+      call. = FALSE
+    )
+  }
+
+  if (
+    !is.character(collections$collection_key) ||
+      !is.character(collections$collection_name) ||
+      !is.character(collections$collection_path)
+  ) {
+    stop(
+      "Columns 'collection_key', 'collection_name' and ",
+      "'collection_path' must be character vectors.",
+      call. = FALSE
+    )
+  }
+
+  # Match collection identifiers
+  collection_index <- match(
+    items$collection_key,
+    collections$collection_key
+  )
+
+  # Append collection information
+  items$collection_name <- collections$collection_name[
+    collection_index
+  ]
+
+  items$collection_path <- collections$collection_path[
+    collection_index
+  ]
+
+  items
+}
