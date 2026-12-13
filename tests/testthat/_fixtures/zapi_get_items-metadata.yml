@@ -1,0 +1,1058 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.zotero.org/groups/6798241/items?format=json&include=data&limit=100&start=0
+  response:
+    status: 200
+    headers:
+      date: Sun, 13 Dec 2026 10:23:46 GMT
+      content-type: application/json
+      content-length: '3968'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '7'
+      link: <https://www.zotero.org/groups/6798241/items>; rel="alternate"
+      last-modified-version: '26'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "key": "YLM2YQ7F",
+                "version": 26,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/items/YLM2YQ7F",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/items/YLM2YQ7F",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Casajus et al.",
+                    "parsedDate": "2016",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "YLM2YQ7F",
+                    "version": 26,
+                    "itemType": "journalArticle",
+                    "title": "An Objective Approach to Select Climate Scenarios when Projecting Species Distribution under Climate Change",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Catherine",
+                            "lastName": "Périé"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Travis",
+                            "lastName": "Logan"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Marie-Claude",
+                            "lastName": "Lambert"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Sylvie",
+                            "lastName": "De Blois"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Dominique",
+                            "lastName": "Berteaux"
+                        },
+                        {
+                            "creatorType": "editor",
+                            "firstName": "Maura (Gee) Geraldine",
+                            "lastName": "Chapman"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "publicationTitle": "PLOS ONE",
+                    "publisher": "",
+                    "place": "",
+                    "date": "2016",
+                    "volume": "11",
+                    "issue": "3",
+                    "section": "",
+                    "partNumber": "",
+                    "partTitle": "",
+                    "pages": "e0152495",
+                    "series": "",
+                    "seriesTitle": "",
+                    "seriesText": "",
+                    "journalAbbreviation": "PLoS ONE",
+                    "DOI": "10.1371/journal.pone.0152495",
+                    "citationKey": "",
+                    "url": "https://dx.plos.org/10.1371/journal.pone.0152495",
+                    "accessDate": "2026-12-13T10:13:13Z",
+                    "PMID": "",
+                    "PMCID": "",
+                    "ISSN": "1932-6203",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "",
+                    "language": "en",
+                    "libraryCatalog": "DOI.org (Crossref)",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [
+                        {
+                            "tag": "Climate change"
+                        },
+                        {
+                            "tag": "IPCC"
+                        },
+                        {
+                            "tag": "Projections"
+                        }
+                    ],
+                    "collections": [
+                        "E8Z8IBEV"
+                    ],
+                    "relations": {},
+                    "dateAdded": "2026-12-13T10:13:13Z",
+                    "dateModified": "2026-12-13T10:22:48Z"
+                }
+            },
+            {
+                "key": "FJQYX6EU",
+                "version": 21,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/items/FJQYX6EU",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/items/FJQYX6EU",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Legagneux et al.",
+                    "parsedDate": "2018",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "FJQYX6EU",
+                    "version": 21,
+                    "itemType": "journalArticle",
+                    "title": "Our house is burning: Discrepancy in climate change vs. biodiversity coverage in the media as compared to scientific literature",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Pierre",
+                            "lastName": "Legagneux"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Kevin",
+                            "lastName": "Cazelles"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Clément",
+                            "lastName": "Chevallier"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Marion",
+                            "lastName": "Chevrinais"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Lorelei",
+                            "lastName": "Guéry"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Claire",
+                            "lastName": "Jacquet"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Mikael",
+                            "lastName": "Jaffré"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Marie-José",
+                            "lastName": "Naud"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Fanny",
+                            "lastName": "Noisette"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Pascale",
+                            "lastName": "Ropars"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Steve",
+                            "lastName": "Vissault"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Philippe",
+                            "lastName": "Archambault"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Joel",
+                            "lastName": "Bêty"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Dominique",
+                            "lastName": "Berteaux"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Dominique",
+                            "lastName": "Gravel"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "publicationTitle": "Frontiers in Ecology and Evolution",
+                    "publisher": "",
+                    "place": "",
+                    "date": "2018",
+                    "volume": "5",
+                    "issue": "",
+                    "section": "",
+                    "partNumber": "",
+                    "partTitle": "",
+                    "pages": "175",
+                    "series": "",
+                    "seriesTitle": "",
+                    "seriesText": "",
+                    "journalAbbreviation": "Front. Ecol. Evol.",
+                    "DOI": "10.3389/fevo.2017.00175",
+                    "citationKey": "pub-3e196da1",
+                    "url": "http://journal.frontiersin.org/article/10.3389/fevo.2017.00175/full",
+                    "accessDate": "2024-09-23T13:38:07Z",
+                    "PMID": "",
+                    "PMCID": "",
+                    "ISSN": "2296-701X",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "Our House Is Burning",
+                    "language": "",
+                    "libraryCatalog": "DOI.org (Crossref)",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [
+                        "4GPAGJSZ",
+                        "E8Z8IBEV"
+                    ],
+                    "relations": {},
+                    "dateAdded": "2026-12-13T10:18:06Z",
+                    "dateModified": "2026-12-13T10:18:06Z"
+                }
+            },
+            {
+                "key": "9V7E6RD7",
+                "version": 19,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/items/9V7E6RD7",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/items/9V7E6RD7",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Buisson et al.",
+                    "parsedDate": "2010",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "9V7E6RD7",
+                    "version": 19,
+                    "itemType": "bookSection",
+                    "title": "Predicting the potential impacts of climate change on stream fish assemblages",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Laëtitia",
+                            "lastName": "Buisson"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Gaël",
+                            "lastName": "Grenouillet"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Sovan",
+                            "lastName": "Lek"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "bookTitle": "Community Ecology of Stream Fishes: Concepts, Approaches and Techniques",
+                    "series": "",
+                    "seriesNumber": "",
+                    "volume": "",
+                    "numberOfVolumes": "",
+                    "edition": "",
+                    "date": "2010",
+                    "publisher": "American Fisheries Society Symposium 73",
+                    "place": "",
+                    "originalDate": "",
+                    "originalPublisher": "",
+                    "originalPlace": "",
+                    "format": "",
+                    "pages": "327-346",
+                    "ISBN": "",
+                    "DOI": "",
+                    "citationKey": "pub-43643c04",
+                    "url": "https://fisheries.org/bookstore/all-titles/afs-symposia/54073p/",
+                    "accessDate": "",
+                    "ISSN": "",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "",
+                    "language": "",
+                    "libraryCatalog": "",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [
+                        "UT7PKB4I"
+                    ],
+                    "relations": {},
+                    "dateAdded": "2026-12-13T10:17:01Z",
+                    "dateModified": "2026-12-13T10:17:01Z"
+                }
+            },
+            {
+                "key": "6MISCPGL",
+                "version": 18,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/items/6MISCPGL",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/items/6MISCPGL",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Devost et al.",
+                    "parsedDate": "2019",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "6MISCPGL",
+                    "version": 18,
+                    "itemType": "preprint",
+                    "title": "FoxMask: A new automated tool for animal detection in camera trap images",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Eric",
+                            "lastName": "Devost"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Sandra",
+                            "lastName": "Lai"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Dominique",
+                            "lastName": "Berteaux"
+                        }
+                    ],
+                    "abstractNote": "SUMMARY\n          \n            \n              \n                Camera traps now represent a reliable, efficient and cost-effective technique to monitor wildlife and collect biological data in the field. However, efficiently extracting information from the massive amount of images generated is often extremely time-consuming and may now represent the most rate-limiting step in camera trap studies.\n              \n              \n                To help overcome this challenge, we developed FoxMask, a new tool performing the automatic detection of animal presence in short sequences of camera trap images. FoxMask uses background estimation and foreground segmentation algorithms to detect the presence of moving objects (most likely, animals) on images.\n              \n              \n                \n                  We analyzed a sample dataset from camera traps used to monitor activity on arctic fox\n                  Vulpes lagopus\n                  dens to test the parameter settings and the performance of the algorithm. The shape and color of arctic foxes, their background at snowmelt and during the summer growing season were highly variable, thus offering challenging testing conditions. We compared the automated animal detection performed by FoxMask to a manual review of the image series.\n                \n              \n              \n                The performance analysis indicated that the proportion of images correctly classified by FoxMask as containing an animal or not was very high (> 90%). FoxMask is thus highly efficient at reducing the workload by eliminating most false triggers (images without an animal). We provide parameter recommendations to facilitate usage and we present the cases where the algorithm performs less efficiently to stimulate further development.\n              \n              \n                FoxMask is an easy-to-use tool freely available to ecologists performing camera trap data extraction. By minimizing analytical time, computer-assisted image analysis will allow collection of increased sample sizes and testing of new biological questions.",
+                    "genre": "",
+                    "repository": "bioRxiv",
+                    "archiveID": "640037",
+                    "place": "",
+                    "date": "2019",
+                    "series": "",
+                    "seriesNumber": "",
+                    "DOI": "10.1101/640037",
+                    "citationKey": "pub-28e72718",
+                    "url": "http://biorxiv.org/lookup/doi/10.1101/640037",
+                    "accessDate": "2024-09-23T13:34:35Z",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "FoxMask",
+                    "language": "en",
+                    "libraryCatalog": "Ecology",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [
+                        "UT7PKB4I"
+                    ],
+                    "relations": {},
+                    "dateAdded": "2026-12-13T10:16:34Z",
+                    "dateModified": "2026-12-13T10:16:34Z"
+                }
+            },
+            {
+                "key": "P5CZATRM",
+                "version": 17,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/items/P5CZATRM",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/items/P5CZATRM",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Berteaux et al.",
+                    "parsedDate": "2014",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "P5CZATRM",
+                    "version": 17,
+                    "itemType": "book",
+                    "title": "Changements climatiques et biodiversité du Québec: vers un nouveau patrimoine naturel",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Dominique",
+                            "lastName": "Berteaux"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Sylvie",
+                            "lastName": "de Blois"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "series": "",
+                    "seriesNumber": "",
+                    "volume": "",
+                    "numberOfVolumes": "",
+                    "edition": "",
+                    "date": "2014",
+                    "publisher": "Presses de l'Université du Québec",
+                    "place": "Québec, Canada",
+                    "originalDate": "",
+                    "originalPublisher": "",
+                    "originalPlace": "",
+                    "format": "",
+                    "numPages": "202",
+                    "ISBN": "",
+                    "DOI": "",
+                    "citationKey": "pub-ef0a52a9",
+                    "url": "http://www.puq.ca/catalogue/livres/changements-climatiques-biodiversite-quebec-2258.html",
+                    "accessDate": "",
+                    "ISSN": "",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "",
+                    "language": "",
+                    "libraryCatalog": "",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [
+                        "4GPAGJSZ"
+                    ],
+                    "relations": {},
+                    "dateAdded": "2026-12-13T10:15:54Z",
+                    "dateModified": "2026-12-13T10:15:54Z"
+                }
+            },
+            {
+                "key": "M7JQMD3N",
+                "version": 15,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/items/M7JQMD3N",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/items/M7JQMD3N",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Casajus et al.",
+                    "parsedDate": "2025-10-13",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "M7JQMD3N",
+                    "version": 15,
+                    "itemType": "journalArticle",
+                    "title": "forcis: An R package for accessing, handling and analysing the FORCIS database",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Sonia",
+                            "lastName": "Chaabane"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Xavier",
+                            "lastName": "Giraud"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Thibault",
+                            "lastName": "De Garidel-Thoron"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Mattia",
+                            "lastName": "Greco"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "publicationTitle": "Journal of Open Source Software",
+                    "publisher": "",
+                    "place": "",
+                    "date": "2025-10-13",
+                    "volume": "10",
+                    "issue": "114",
+                    "section": "",
+                    "partNumber": "",
+                    "partTitle": "",
+                    "pages": "9217",
+                    "series": "",
+                    "seriesTitle": "",
+                    "seriesText": "",
+                    "journalAbbreviation": "JOSS",
+                    "DOI": "10.21105/joss.09217",
+                    "citationKey": "",
+                    "url": "https://joss.theoj.org/papers/10.21105/joss.09217",
+                    "accessDate": "2026-12-13T10:14:00Z",
+                    "PMID": "",
+                    "PMCID": "",
+                    "ISSN": "2475-9066",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "forcis",
+                    "language": "",
+                    "libraryCatalog": "DOI.org (Crossref)",
+                    "callNumber": "",
+                    "rights": "http://creativecommons.org/licenses/by/4.0/",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [
+                        "32TH7B5P"
+                    ],
+                    "relations": {},
+                    "dateAdded": "2026-12-13T10:14:00Z",
+                    "dateModified": "2026-12-13T10:14:00Z"
+                }
+            },
+            {
+                "key": "9SKAE5S2",
+                "version": 14,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/items/9SKAE5S2",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/items/9SKAE5S2",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Casajus et al.",
+                    "parsedDate": "2023-10-13",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "9SKAE5S2",
+                    "version": 14,
+                    "itemType": "journalArticle",
+                    "title": "chessboard: An R package for creating networkconnections based on chess moves",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Érica Rievrs",
+                            "lastName": "Borges"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Éric",
+                            "lastName": "Tabacchi"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Guillaume",
+                            "lastName": "Fried"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Mouquet"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "publicationTitle": "Journal of Open Source Software",
+                    "publisher": "",
+                    "place": "",
+                    "date": "2023-10-13",
+                    "volume": "8",
+                    "issue": "90",
+                    "section": "",
+                    "partNumber": "",
+                    "partTitle": "",
+                    "pages": "5753",
+                    "series": "",
+                    "seriesTitle": "",
+                    "seriesText": "",
+                    "journalAbbreviation": "JOSS",
+                    "DOI": "10.21105/joss.05753",
+                    "citationKey": "",
+                    "url": "https://joss.theoj.org/papers/10.21105/joss.05753",
+                    "accessDate": "2026-12-13T10:13:41Z",
+                    "PMID": "",
+                    "PMCID": "",
+                    "ISSN": "2475-9066",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "chessboard",
+                    "language": "",
+                    "libraryCatalog": "DOI.org (Crossref)",
+                    "callNumber": "",
+                    "rights": "http://creativecommons.org/licenses/by/4.0/",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [
+                        "32TH7B5P"
+                    ],
+                    "relations": {},
+                    "dateAdded": "2026-12-13T10:13:42Z",
+                    "dateModified": "2026-12-13T10:13:42Z"
+                }
+            }
+        ]
+  recorded_at: 2026-12-13 10:23:46
+- request:
+    method: GET
+    uri: https://api.zotero.org/groups/6798241/collections?format=json&include=data&limit=100&start=0
+  response:
+    status: 200
+    headers:
+      date: Sun, 13 Dec 2026 10:23:46 GMT
+      content-type: application/json
+      content-length: '563'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '5'
+      link: <https://www.zotero.org/groups/6798241/collections>; rel="alternate"
+      last-modified-version: '26'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "key": "E8Z8IBEV",
+                "version": 8,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/E8Z8IBEV",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/E8Z8IBEV",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "E8Z8IBEV",
+                    "version": 8,
+                    "name": "Climate",
+                    "parentCollection": false,
+                    "relations": {}
+                }
+            },
+            {
+                "key": "4GPAGJSZ",
+                "version": 16,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/4GPAGJSZ",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/4GPAGJSZ",
+                        "type": "text/html"
+                    },
+                    "up": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "application/json"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "4GPAGJSZ",
+                    "version": 16,
+                    "name": "General",
+                    "parentCollection": "QHEHRWWX",
+                    "relations": {}
+                }
+            },
+            {
+                "key": "UT7PKB4I",
+                "version": 4,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/UT7PKB4I",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/UT7PKB4I",
+                        "type": "text/html"
+                    },
+                    "up": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "application/json"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "UT7PKB4I",
+                    "version": 4,
+                    "name": "Terrestrial",
+                    "parentCollection": "QHEHRWWX",
+                    "relations": {}
+                }
+            },
+            {
+                "key": "32TH7B5P",
+                "version": 7,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/32TH7B5P",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/32TH7B5P",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "32TH7B5P",
+                    "version": 7,
+                    "name": "R Packages",
+                    "parentCollection": false,
+                    "relations": {}
+                }
+            },
+            {
+                "key": "QHEHRWWX",
+                "version": 2,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "numCollections": 2,
+                    "numItems": 0
+                },
+                "data": {
+                    "key": "QHEHRWWX",
+                    "version": 2,
+                    "name": "Biodiversity",
+                    "parentCollection": false,
+                    "relations": {}
+                }
+            }
+        ]
+  recorded_at: 2026-12-13 10:23:47
+recorded_with: VCR-vcr/2.1.0

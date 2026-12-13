@@ -1,0 +1,406 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.zotero.org/groups/6069364/items?format=json&include=data&limit=100&start=0
+  response:
+    status: 200
+    headers:
+      date: Sun, 13 Dec 2026 10:23:46 GMT
+      content-type: application/json
+      content-length: '1699'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '3'
+      link: <https://www.zotero.org/groups/6069364/items>; rel="alternate"
+      last-modified-version: '7'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "key": "MISPM5LI",
+                "version": 5,
+                "library": {
+                    "type": "group",
+                    "id": 6069364,
+                    "name": "CESAB group project 2025",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/cesab_group_project_2025",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6069364/items/MISPM5LI",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/cesab_group_project_2025/items/MISPM5LI",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": 14594363,
+                        "username": "michebio",
+                        "name": "",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/michebio",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "lastModifiedByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Boyack et al.",
+                    "parsedDate": "2014",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "MISPM5LI",
+                    "version": 5,
+                    "itemType": "journalArticle",
+                    "title": "Classification of individual articles from all of science by research level",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Kevin W.",
+                            "lastName": "Boyack"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Michael",
+                            "lastName": "Patek"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Lyle H.",
+                            "lastName": "Ungar"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Patrick",
+                            "lastName": "Yoon"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Richard",
+                            "lastName": "Klavans"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "publicationTitle": "Journal of Informetrics",
+                    "publisher": "",
+                    "place": "",
+                    "date": "01/2014",
+                    "volume": "8",
+                    "issue": "1",
+                    "section": "",
+                    "partNumber": "",
+                    "partTitle": "",
+                    "pages": "1-12",
+                    "series": "",
+                    "seriesTitle": "",
+                    "seriesText": "",
+                    "journalAbbreviation": "Journal of Informetrics",
+                    "DOI": "10.1016/j.joi.2013.10.005",
+                    "citationKey": "boyackClassificationIndividualArticles2014",
+                    "url": "https://linkinghub.elsevier.com/retrieve/pii/S1751157713000825",
+                    "accessDate": "2025-07-18T14:31:00Z",
+                    "PMID": "",
+                    "PMCID": "",
+                    "ISSN": "17511577",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "",
+                    "language": "en",
+                    "libraryCatalog": "DOI.org (Crossref)",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [],
+                    "relations": {},
+                    "dateAdded": "2025-07-18T14:31:00Z",
+                    "dateModified": "2025-07-18T14:31:00Z"
+                }
+            },
+            {
+                "key": "AAGKK5VY",
+                "version": 5,
+                "library": {
+                    "type": "group",
+                    "id": 6069364,
+                    "name": "CESAB group project 2025",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/cesab_group_project_2025",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6069364/items/AAGKK5VY",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/cesab_group_project_2025/items/AAGKK5VY",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": 14594363,
+                        "username": "michebio",
+                        "name": "",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/michebio",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "lastModifiedByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Sulova",
+                    "parsedDate": "2017-06-20",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "AAGKK5VY",
+                    "version": 5,
+                    "itemType": "conferencePaper",
+                    "title": "USING TEXT MINING TO CLASSIFY RESEARCH PAPERS",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Snezhana",
+                            "lastName": "Sulova"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "proceedingsTitle": "",
+                    "conferenceName": "17th International Multidisciplinary Scientific GeoConference SGEM2017",
+                    "publisher": "",
+                    "place": "",
+                    "date": "2017-06-20",
+                    "eventPlace": "",
+                    "volume": "",
+                    "issue": "",
+                    "numberOfVolumes": "",
+                    "pages": "",
+                    "series": "",
+                    "seriesNumber": "",
+                    "DOI": "10.5593/sgem2017/21/S07.083",
+                    "ISBN": "",
+                    "citationKey": "sulovaUSINGTEXTMINING2017",
+                    "url": "https://www.sgem.org/index.php/elibrary?view=publication&task=show&id=3011",
+                    "accessDate": "2025-07-18T14:30:31Z",
+                    "ISSN": "",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "",
+                    "language": "",
+                    "libraryCatalog": "DOI.org (Crossref)",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [],
+                    "relations": {},
+                    "dateAdded": "2025-07-18T14:30:32Z",
+                    "dateModified": "2025-07-18T14:30:32Z"
+                }
+            },
+            {
+                "key": "H4NTILQQ",
+                "version": 5,
+                "library": {
+                    "type": "group",
+                    "id": 6069364,
+                    "name": "CESAB group project 2025",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/cesab_group_project_2025",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6069364/items/H4NTILQQ",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/cesab_group_project_2025/items/H4NTILQQ",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": 14594363,
+                        "username": "michebio",
+                        "name": "",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/michebio",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "lastModifiedByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Akritidis and Bozanis",
+                    "parsedDate": "2013-03-18",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "H4NTILQQ",
+                    "version": 5,
+                    "itemType": "conferencePaper",
+                    "title": "A supervised machine learning classification algorithm for research articles",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Leonidas",
+                            "lastName": "Akritidis"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Panayiotis",
+                            "lastName": "Bozanis"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "proceedingsTitle": "Proceedings of the 28th Annual ACM Symposium on Applied Computing",
+                    "conferenceName": "SAC '13: SAC '13",
+                    "publisher": "ACM",
+                    "place": "Coimbra Portugal",
+                    "date": "2013-03-18",
+                    "eventPlace": "",
+                    "volume": "",
+                    "issue": "",
+                    "numberOfVolumes": "",
+                    "pages": "115-120",
+                    "series": "",
+                    "seriesNumber": "",
+                    "DOI": "10.1145/2480362.2480388",
+                    "ISBN": "978-1-4503-1656-9",
+                    "citationKey": "akritidisSupervisedMachineLearning2013",
+                    "url": "https://dl.acm.org/doi/10.1145/2480362.2480388",
+                    "accessDate": "2025-07-18T14:30:07Z",
+                    "ISSN": "",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "",
+                    "language": "en",
+                    "libraryCatalog": "DOI.org (Crossref)",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [],
+                    "relations": {},
+                    "dateAdded": "2025-07-18T14:30:07Z",
+                    "dateModified": "2025-07-18T14:30:07Z"
+                }
+            }
+        ]
+  recorded_at: 2026-12-13 10:23:46
+- request:
+    method: GET
+    uri: https://api.zotero.org/groups/6069364/collections?format=json&include=data&limit=100&start=0
+  response:
+    status: 200
+    headers:
+      date: Sun, 13 Dec 2026 10:23:46 GMT
+      content-type: application/json
+      content-length: '354'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '1'
+      link: <https://www.zotero.org/groups/6069364/collections>; rel="alternate"
+      last-modified-version: '7'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "key": "AKWK2IJD",
+                "version": 7,
+                "library": {
+                    "type": "group",
+                    "id": 6069364,
+                    "name": "CESAB group project 2025",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/cesab_group_project_2025",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6069364/collections/AKWK2IJD",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/cesab_group_project_2025/collections/AKWK2IJD",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 0
+                },
+                "data": {
+                    "key": "AKWK2IJD",
+                    "version": 7,
+                    "name": "dasub",
+                    "parentCollection": false,
+                    "relations": {},
+                    "deleted": true
+                }
+            }
+        ]
+  recorded_at: 2026-12-13 10:23:46
+recorded_with: VCR-vcr/2.1.0
