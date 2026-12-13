@@ -161,3 +161,84 @@ test_that(".zapi_check_logical() uses the supplied argument name", {
     "Argument 'detailed' must be TRUE or FALSE"
   )
 })
+
+
+##
+## .zapi_check_scope()
+##
+
+test_that(".zapi_check_scope() accepts valid scopes", {
+  expect_invisible(
+    .zapi_check_scope("user")
+  )
+
+  expect_invisible(
+    .zapi_check_scope("group")
+  )
+})
+
+test_that(".zapi_check_scope() rejects invalid types", {
+  invalid_values <- list(
+    TRUE,
+    FALSE,
+    1,
+    0,
+    list("user"),
+    data.frame(scope = "user"),
+    factor("user")
+  )
+
+  for (value in invalid_values) {
+    expect_error(
+      .zapi_check_scope(value),
+      "must be either 'user' or 'group'"
+    )
+  }
+})
+
+test_that(".zapi_check_scope() rejects missing values", {
+  expect_error(
+    .zapi_check_scope(NA_character_),
+    "must be either 'user' or 'group'"
+  )
+})
+
+test_that(".zapi_check_scope() rejects invalid lengths", {
+  invalid_values <- list(
+    character(),
+    c("user", "group"),
+    c("user", "user"),
+    c("group", "group")
+  )
+
+  for (value in invalid_values) {
+    expect_error(
+      .zapi_check_scope(value),
+      "must be either 'user' or 'group'"
+    )
+  }
+})
+
+test_that(".zapi_check_scope() rejects invalid values", {
+  invalid_values <- c(
+    "",
+    "User",
+    "Group",
+    "USER",
+    "GROUP",
+    "library",
+    "users",
+    "groups",
+    " user",
+    "group ",
+    "user ",
+    " group"
+  )
+
+  for (value in invalid_values) {
+    expect_error(
+      .zapi_check_scope(value),
+      "must be either 'user' or 'group'"
+    )
+  }
+})

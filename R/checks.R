@@ -67,3 +67,41 @@
 
   invisible(TRUE)
 }
+
+
+
+#' Check Zotero Library Scope
+#'
+#' Checks that a library scope is either `"user"` or `"group"`.
+#'
+#' @param scope a character string specifying the Zotero library scope.
+#'   Must be either `"user"` or `"group"`.
+#'
+#' @return Invisibly returns `TRUE` if the argument is valid. 
+#'   Otherwise, throws an error.
+#'
+#' @noRd
+
+.zapi_check_scope <- function(scope) {
+  # Validate type and length
+  if (
+    !is.character(scope) ||
+      length(scope) != 1L ||
+      is.na(scope)
+  ) {
+    stop(
+      "Argument 'scope' must be either 'user' or 'group'.",
+      call. = FALSE
+    )
+  }
+
+  # Validate value
+  if (!scope %in% c("user", "group")) {
+    stop(
+      "Argument 'scope' must be either 'user' or 'group'.",
+      call. = FALSE
+    )
+  }
+
+  invisible(TRUE)
+}
