@@ -5,7 +5,8 @@
 test_that("zapi_get_collections() retrieves user collections", {
   vcr::use_cassette("zapi_get_collections-user", {
     result <- zapi_get_collections(
-      user_id = Sys.getenv("ZOTERO_USER_ID")
+      user_id = Sys.getenv("ZOTERO_USER_ID"),
+      scope = "user"
     )
 
     # Check output type
@@ -53,7 +54,8 @@ test_that("zapi_get_collections() retrieves user collections", {
 test_that("zapi_get_collections() retrieves nested subcollections", {
   vcr::use_cassette("zapi_get_collections-nested", {
     result <- zapi_get_collections(
-      user_id = Sys.getenv("ZOTERO_USER_ID")
+      user_id = Sys.getenv("ZOTERO_USER_ID"),
+      scope = "user"
     )
 
     # Check parent collection
@@ -127,7 +129,8 @@ test_that("zapi_get_collections() retrieves nested subcollections", {
 test_that("zapi_get_collections() retrieves top-level collections", {
   vcr::use_cassette("zapi_get_collections-top-level", {
     result <- zapi_get_collections(
-      user_id = Sys.getenv("ZOTERO_USER_ID")
+      user_id = Sys.getenv("ZOTERO_USER_ID"),
+      scope = "user"
     )
 
     # Check the "Me" collection

@@ -4,11 +4,14 @@
 \alias{zapi_get_collections}
 \title{Retrieve Zotero Collections}
 \usage{
-zapi_get_collections(user_id, api_key = NULL)
+zapi_get_collections(user_id, scope, api_key = NULL)
 }
 \arguments{
 \item{user_id}{a character string or a numeric value. The Zotero user
 identifier (numeric ID, not username).}
+
+\item{scope}{a character string specifying the library type.
+Supported values are \code{"user"} and \code{"group"}.}
 
 \item{api_key}{(optional) a character string. The Zotero API key. If \code{NULL},
 the key is retrieved from the \code{ZOTERO_API_KEY} environment variable.
@@ -28,8 +31,8 @@ If no collections are found, an empty data.frame with the corresponding
 columns is returned.
 }
 \description{
-Retrieves all collections accessible to a Zotero user through the API,
-including nested subcollections.
+Retrieves all collections accessible through the Zotero API from either a
+user library or a group library, including nested subcollections.
 }
 \details{
 Each collection is returned with its identifier, name, parent collection

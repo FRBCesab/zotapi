@@ -1,7 +1,7 @@
 #' Retrieve Zotero Collections
 #'
-#' Retrieves all collections accessible to a Zotero user through the API,
-#' including nested subcollections.
+#' Retrieves all collections accessible through the Zotero API from either a
+#' user library or a group library, including nested subcollections.
 #'
 #' Each collection is returned with its identifier, name, parent collection
 #' identifier and full hierarchical path.
@@ -10,6 +10,9 @@
 #'
 #' @param user_id a character string or a numeric value. The Zotero user
 #'   identifier (numeric ID, not username).
+#'
+#' @param scope a character string specifying the library type.
+#'   Supported values are `"user"` and `"group"`.
 #'
 #' @param api_key (optional) a character string. The Zotero API key. If `NULL`,
 #'   the key is retrieved from the `ZOTERO_API_KEY` environment variable.
@@ -35,6 +38,7 @@
 
 zapi_get_collections <- function(
   user_id,
+  scope,
   api_key = NULL
 ) {
   # Check user ID
@@ -43,9 +47,12 @@ zapi_get_collections <- function(
   # Convert user ID to character
   user_id <- as.character(user_id)
 
+  # Check scope
+  .zapi_check_scope(scope)
+
   # Build request URL
   url <- .zapi_build_request_url(
-    scope = "user",
+    scope = scope,
     identifier = user_id,
     endpoint = "collections"
   )
