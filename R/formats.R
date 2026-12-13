@@ -327,3 +327,170 @@
     collapse = "; "
   )
 }
+
+
+#' Format Zotero Bibliographic Items
+#'
+#' Extracts and formats bibliographic metadata from items returned by the
+#' Zotero Web API.
+#'
+#' Each row represents one bibliographic item and one collection assignment.
+#' Items belonging to multiple collections are therefore represented by
+#' multiple rows.
+#'
+#' Notes and attachments are excluded.
+#'
+#' @param items a validated list of items returned by the Zotero Web API.
+#'
+#' @return A data frame containing bibliographic metadata, creators, tags and
+#'   collection identifiers. All columns are character.
+#'
+#' @noRd
+
+.zapi_format_items <- function(items) {
+  # Define output columns
+  output_fields <- c(
+    unname(.ZOTERO_ITEM_METADATA_FIELDS),
+    unname(.ZOTERO_ITEM_FIELDS),
+    unname(.ZOTERO_CREATOR_TYPES),
+    "tags",
+    "collection_key"
+  )
+
+  # Exclude notes and attachments
+  items <- items[
+    !vapply(
+      items,
+      function(item) {
+        item$data$itemType %in% c("note", "attachment")
+      },
+      logical(1)
+    )
+  ]
+
+  # Return an empty data frame with the expected structure
+  if (length(items) == 0L) {
+    output <- stats::setNames(
+      replicate(
+        length(output_fields),
+        character(),
+        simplify = FALSE
+      ),
+      output_fields
+    )
+
+    return(
+      as.data.frame(
+        output,
+        stringsAsFactors = FALSE,
+        check.names = FALSE
+      )
+    )
+  }
+
+  # Extract a scalar character field
+  get_character <- function(x, field) {
+    value <- x[[field]]
+
+    if (
+      is.null(value) ||
+        !is.character(value) ||
+        length(value) != 1L ||
+        is.na(value) ||
+        !nzchar(value)
+    ) {
+      return(NA_character_)
+    }
+
+    value
+  }
+
+  # Format individual items
+  rows <- lapply(items, function(item) {
+    data <- item$data
+
+    # Format metadata fields
+    metadata <- lapply(
+      names(.ZOTERO_ITEM_METADATA_FIELDS),
+      function(field) {
+        if (field == "key") {
+          get_character(item, field)
+        } else {
+          get_character(data, field)
+        }
+      }
+    )
+
+    names(metadata) <- unname(.ZOTERO_ITEM_METADATA_FIELDS)
+
+    # Format bibliographic fields
+    bibliographic <- lapply(
+      names(.ZOTERO_ITEM_FIELDS),
+      function(field) {
+        get_character(data, field)
+      }
+    )
+
+    names(bibliographic) <- unname(.ZOTERO_ITEM_FIELDS)
+
+    # Format creators
+    creators <- as.list(
+      .zapi_format_item_creators(data$creators)
+    )
+
+    # Format tags
+    tags <- list(
+      tags = .zapi_format_item_tags(data$tags)
+    )
+
+    # Extract collection assignments
+    collection_keys <- unlist(
+      data$collections,
+      use.names = FALSE
+    )
+
+    if (length(collection_keys) == 0L) {
+      collection_keys <- NA_character_
+    }
+
+    # Expand collection assignments
+    lapply(collection_keys, function(collection_key) {
+      collection <- list(
+        collection_key = collection_key
+      )
+
+      c(
+        metadata,
+        bibliographic,
+        creators,
+        tags,
+        collection
+      )
+    })
+  })
+
+  # Flatten item and collection assignments
+  rows <- unlist(rows, recursive = FALSE)
+
+  # Construct output columns
+  output <- lapply(output_fields, function(field) {
+    vapply(
+      rows,
+      function(row) row[[field]],
+      character(1)
+    )
+  })
+
+  names(output) <- output_fields
+
+  # Construct data frame
+  output <- as.data.frame(
+    output,
+    stringsAsFactors = FALSE,
+    check.names = FALSE
+  )
+
+  rownames(output) <- NULL
+
+  output
+}

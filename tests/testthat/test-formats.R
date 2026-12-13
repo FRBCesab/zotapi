@@ -606,3 +606,349 @@ test_that(".zapi_format_item_tags() preserves the input", {
 
   expect_identical(tags, original_tags)
 })
+
+
+##
+## .zapi_format_items()
+##
+
+# Helper to construct a minimal valid item
+make_format_item <- function(
+  key = "ABC123",
+  item_type = "journalArticle",
+  collections = list()
+) {
+  list(
+    key = key,
+    data = list(
+      key = key,
+      itemType = item_type,
+      title = "Document title",
+      date = "2024",
+      creators = list(),
+      tags = list(),
+      collections = collections,
+      dateAdded = "2024-01-01T10:00:00Z",
+      dateModified = "2024-02-01T10:00:00Z"
+    )
+  )
+}
+
+test_that(".zapi_format_items() returns a data frame", {
+  result <- .zapi_format_items(
+    list(make_format_item())
+  )
+
+  expect_s3_class(result, "data.frame")
+})
+
+test_that(".zapi_format_items() returns all expected columns", {
+  result <- .zapi_format_items(
+    list(make_format_item())
+  )
+
+  expected_fields <- c(
+    unname(.ZOTERO_ITEM_METADATA_FIELDS),
+    unname(.ZOTERO_ITEM_FIELDS),
+    unname(.ZOTERO_CREATOR_TYPES),
+    "tags",
+    "collection_key"
+  )
+
+  expect_named(result, expected_fields)
+})
+
+test_that(".zapi_format_items() returns character columns", {
+  result <- .zapi_format_items(
+    list(make_format_item())
+  )
+
+  expect_true(
+    all(vapply(result, is.character, logical(1)))
+  )
+})
+
+test_that(".zapi_format_items() formats metadata fields", {
+  result <- .zapi_format_items(
+    list(make_format_item())
+  )
+
+  expect_identical(result$item_key, "ABC123")
+  expect_identical(result$item_type, "journalArticle")
+
+  expect_identical(
+    result$date_added,
+    "2024-01-01T10:00:00Z"
+  )
+
+  expect_identical(
+    result$date_modified,
+    "2024-02-01T10:00:00Z"
+  )
+})
+
+test_that(".zapi_format_items() formats bibliographic fields", {
+  item <- make_format_item()
+
+  item$data$title <- "An example article"
+  item$data$abstractNote <- "An abstract"
+  item$data$publicationTitle <- "PLOS One"
+  item$data$DOI <- "10.1234/example"
+  item$data$numPages <- "25"
+
+  result <- .zapi_format_items(list(item))
+
+  expect_identical(result$title, "An example article")
+  expect_identical(result$abstract_note, "An abstract")
+  expect_identical(result$publication_title, "PLOS One")
+  expect_identical(result$doi, "10.1234/example")
+  expect_identical(result$num_pages, "25")
+})
+
+test_that(".zapi_format_items() returns NA for missing bibliographic fields", {
+  result <- .zapi_format_items(
+    list(make_format_item())
+  )
+
+  expect_true(is.na(result$abstract_note))
+  expect_true(is.na(result$publication_title))
+  expect_true(is.na(result$doi))
+  expect_true(is.na(result$isbn))
+})
+
+test_that(".zapi_format_items() converts empty strings to NA", {
+  item <- make_format_item()
+
+  item$data$title <- ""
+  item$data$publisher <- ""
+
+  result <- .zapi_format_items(list(item))
+
+  expect_identical(result$title, NA_character_)
+  expect_identical(result$publisher, NA_character_)
+})
+
+test_that(".zapi_format_items() formats creators", {
+  item <- make_format_item()
+
+  item$data$creators <- list(
+    list(
+      creatorType = "author",
+      firstName = "Nicolas",
+      lastName = "Casajus"
+    ),
+    list(
+      creatorType = "author",
+      firstName = "Catherine",
+      lastName = "Périé"
+    ),
+    list(
+      creatorType = "editor",
+      name = "Editorial Board"
+    )
+  )
+
+  result <- .zapi_format_items(list(item))
+
+  expect_identical(
+    result$author,
+    "Nicolas, Casajus; Catherine, Périé"
+  )
+
+  expect_identical(
+    result$editor,
+    "Editorial Board"
+  )
+
+  expect_identical(
+    result$book_author,
+    NA_character_
+  )
+})
+
+test_that(".zapi_format_items() formats tags", {
+  item <- make_format_item()
+
+  item$data$tags <- list(
+    list(tag = "IPCC"),
+    list(tag = "climate change")
+  )
+
+  result <- .zapi_format_items(list(item))
+
+  expect_identical(
+    result$tags,
+    "IPCC; climate change"
+  )
+})
+
+test_that(".zapi_format_items() returns NA when no tags exist", {
+  result <- .zapi_format_items(
+    list(make_format_item())
+  )
+
+  expect_identical(result$tags, NA_character_)
+})
+
+test_that(".zapi_format_items() handles items without collections", {
+  result <- .zapi_format_items(
+    list(make_format_item())
+  )
+
+  expect_identical(
+    result$collection_key,
+    NA_character_
+  )
+})
+
+test_that(".zapi_format_items() preserves collection assignments", {
+  item <- make_format_item(
+    collections = list("COL001", "COL002")
+  )
+
+  result <- .zapi_format_items(list(item))
+
+  expect_equal(nrow(result), 2L)
+
+  expect_identical(
+    result$collection_key,
+    c("COL001", "COL002")
+  )
+})
+
+test_that(".zapi_format_items() duplicates rows for collections", {
+  item <- make_format_item(
+    collections = list("COL001", "COL002")
+  )
+
+  item$data$title <- "An example article"
+
+  result <- .zapi_format_items(list(item))
+
+  expect_equal(nrow(result), 2L)
+
+  expect_identical(
+    result$title,
+    c("An example article", "An example article")
+  )
+
+  expect_identical(
+    result$item_key,
+    c("ABC123", "ABC123")
+  )
+})
+
+test_that(".zapi_format_items() preserves item order", {
+  items <- list(
+    make_format_item("ABC123"),
+    make_format_item("DEF456"),
+    make_format_item("GHI789")
+  )
+
+  result <- .zapi_format_items(items)
+
+  expect_identical(
+    result$item_key,
+    c("ABC123", "DEF456", "GHI789")
+  )
+})
+
+test_that(".zapi_format_items() preserves item and collection order", {
+  items <- list(
+    make_format_item(
+      "ABC123",
+      collections = list("COL001", "COL002")
+    ),
+    make_format_item(
+      "DEF456",
+      collections = list("COL003")
+    ),
+    make_format_item("GHI789")
+  )
+
+  result <- .zapi_format_items(items)
+
+  expect_identical(
+    result$item_key,
+    c("ABC123", "ABC123", "DEF456", "GHI789")
+  )
+
+  expect_identical(
+    result$collection_key,
+    c("COL001", "COL002", "COL003", NA_character_)
+  )
+})
+
+test_that(".zapi_format_items() excludes notes and attachments", {
+  items <- list(
+    make_format_item("ABC123", "journalArticle"),
+    make_format_item("DEF456", "note"),
+    make_format_item("GHI789", "attachment"),
+    make_format_item("JKL012", "book")
+  )
+
+  result <- .zapi_format_items(items)
+
+  expect_equal(nrow(result), 2L)
+
+  expect_identical(
+    result$item_key,
+    c("ABC123", "JKL012")
+  )
+})
+
+test_that(".zapi_format_items() returns an empty data frame (1)", {
+  result <- .zapi_format_items(list())
+
+  expected_fields <- c(
+    unname(.ZOTERO_ITEM_METADATA_FIELDS),
+    unname(.ZOTERO_ITEM_FIELDS),
+    unname(.ZOTERO_CREATOR_TYPES),
+    "tags",
+    "collection_key"
+  )
+
+  expect_s3_class(result, "data.frame")
+  expect_equal(nrow(result), 0L)
+  expect_named(result, expected_fields)
+
+  expect_true(
+    all(vapply(result, is.character, logical(1)))
+  )
+})
+
+test_that(".zapi_format_items() returns an empty data frame (2)", {
+  items <- list(
+    make_format_item("ABC123", "note"),
+    make_format_item("DEF456", "attachment")
+  )
+
+  result <- .zapi_format_items(items)
+
+  expect_s3_class(result, "data.frame")
+  expect_equal(nrow(result), 0L)
+})
+
+test_that(".zapi_format_items() does not add parent collections", {
+  item <- make_format_item(
+    collections = list("CHILD01")
+  )
+
+  result <- .zapi_format_items(list(item))
+
+  expect_equal(nrow(result), 1L)
+
+  expect_identical(
+    result$collection_key,
+    "CHILD01"
+  )
+})
+
+test_that(".zapi_format_items() does not add collection metadata columns", {
+  result <- .zapi_format_items(
+    list(make_format_item())
+  )
+
+  expect_false("collection_name" %in% names(result))
+  expect_false("collection_path" %in% names(result))
+})
