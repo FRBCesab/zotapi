@@ -199,3 +199,195 @@
 
   invisible(TRUE)
 }
+
+
+#' Validate Zotero Items
+#'
+#' Validates the structure and consistency of a list of items returned by
+#' the Zotero Web API.
+#'
+#' @param items a list of items returned by the Zotero Web API.
+#'
+#' @return Invisibly returns `TRUE` if the response structure is valid.
+#'   Otherwise, throws an error.
+#'
+#' @noRd
+
+.zapi_validate_items <- function(items) {
+  # Validate overall structure
+  if (!is.list(items) || is.data.frame(items)) {
+    stop(
+      "Argument 'items' must be a list.",
+      call. = FALSE
+    )
+  }
+
+  # Empty responses are valid
+  if (length(items) == 0L) {
+    return(invisible(TRUE))
+  }
+
+  # Validate individual items
+  for (i in seq_along(items)) {
+    item <- items[[i]]
+
+    # Validate item structure
+    if (
+      !is.list(item) ||
+        is.data.frame(item) ||
+        is.null(names(item))
+    ) {
+      stop(
+        sprintf("Item %d must be a named list.", i),
+        call. = FALSE
+      )
+    }
+
+    # Validate item key
+    if (
+      !"key" %in% names(item) ||
+        !is.character(item$key) ||
+        length(item$key) != 1L ||
+        is.na(item$key) ||
+        !nzchar(item$key)
+    ) {
+      stop(
+        sprintf(
+          "Item %d must contain a non-empty character 'key'.",
+          i
+        ),
+        call. = FALSE
+      )
+    }
+
+    # Validate item data
+    if (
+      !"data" %in% names(item) ||
+        !is.list(item$data) ||
+        is.data.frame(item$data) ||
+        is.null(names(item$data))
+    ) {
+      stop(
+        sprintf(
+          "Item %d must contain a named list 'data'.",
+          i
+        ),
+        call. = FALSE
+      )
+    }
+
+    data <- item$data
+
+    # Validate required character fields
+    required_character_fields <- c(
+      "key",
+      "itemType",
+      "title",
+      "date"
+    )
+
+    for (field in required_character_fields) {
+      if (
+        !field %in% names(data) ||
+          !is.character(data[[field]]) ||
+          length(data[[field]]) != 1L ||
+          is.na(data[[field]]) ||
+          (field %in% c("key", "itemType") && !nzchar(data[[field]]))
+      ) {
+        stop(
+          sprintf(
+            "Item %d must contain a valid character 'data$%s'.",
+            i,
+            field
+          ),
+          call. = FALSE
+        )
+      }
+    }
+
+    # Check identifier consistency
+    if (!identical(item$key, data$key)) {
+      stop(
+        sprintf(
+          "Item %d has inconsistent 'key' and 'data$key' values.",
+          i
+        ),
+        call. = FALSE
+      )
+    }
+
+    # Validate required creators field
+    if (
+      !"creators" %in% names(data) ||
+        !is.list(data$creators)
+    ) {
+      stop(
+        sprintf(
+          "Item %d must contain a list 'data$creators'.",
+          i
+        ),
+        call. = FALSE
+      )
+    }
+
+    # Validate optional tags
+    if ("tags" %in% names(data) && !is.null(data$tags) && !is.list(data$tags)) {
+      stop(
+        sprintf(
+          "Item %d field 'data$tags' must be a list.",
+          i
+        ),
+        call. = FALSE
+      )
+    }
+
+    # Validate optional collections
+    if ("collections" %in% names(data) && !is.null(data$collections)) {
+      collections <- data$collections
+
+      if (
+        !is.list(collections) &&
+          !is.character(collections)
+      ) {
+        stop(
+          sprintf(
+            paste(
+              "Item %d field 'data$collections' must be a list or",
+              "character vector."
+            ),
+            i
+          ),
+          call. = FALSE
+        )
+      }
+
+      if (length(collections) > 0L) {
+        valid_collections <- vapply(
+          collections,
+          function(x) {
+            is.character(x) &&
+              length(x) == 1L &&
+              !is.na(x) &&
+              nzchar(x)
+          },
+          logical(1)
+        )
+
+        if (!all(valid_collections)) {
+          stop(
+            sprintf(
+              paste(
+                "Item %d field 'data$collections' must contain",
+                "non-empty character identifiers."
+              ),
+              i
+            ),
+            call. = FALSE
+          )
+        }
+      }
+    }
+  }
+
+  invisible(TRUE)
+}

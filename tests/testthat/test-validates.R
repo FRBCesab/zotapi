@@ -725,3 +725,547 @@ test_that(".zapi_format_collections() preserves input order", {
     c("CCCC3333", "AAAA1111", "BBBB2222")
   )
 })
+
+
+
+##
+## .zapi_validate_items()
+##
+
+# Helper to construct a minimal valid item
+make_valid_item <- function() {
+  list(
+    key = "ABC123",
+    data = list(
+      key = "ABC123",
+      itemType = "journalArticle",
+      title = "Document title",
+      date = "9999",
+      creators = list(),
+      tags = list(),
+      collections = list()
+    )
+  )
+}
+
+
+test_that(".zapi_validate_items() accepts valid items", {
+  expect_invisible(
+    .zapi_validate_items(list(make_valid_item()))
+  )
+
+  expect_invisible(
+    .zapi_validate_items(list(
+      make_valid_item(),
+      make_valid_item()
+    ))
+  )
+})
+
+
+test_that(".zapi_validate_items() accepts an empty list", {
+  expect_invisible(
+    .zapi_validate_items(list())
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects invalid input types", {
+  invalid_values <- list(
+    NULL,
+    TRUE,
+    123,
+    "items",
+    data.frame(key = "ABC123"),
+    matrix(1:4, nrow = 2)
+  )
+
+  for (value in invalid_values) {
+    expect_error(
+      .zapi_validate_items(value),
+      "Argument 'items' must be a list"
+    )
+  }
+})
+
+
+test_that(".zapi_validate_items() rejects invalid item structures", {
+  invalid_items <- list(
+    NULL,
+    "invalid",
+    123,
+    data.frame(key = "ABC123"),
+    list(),
+    unname(make_valid_item())
+  )
+
+  for (item in invalid_items) {
+    expect_error(
+      .zapi_validate_items(list(item)),
+      "Item 1"
+    )
+  }
+})
+
+
+##
+## Item key
+##
+
+test_that(".zapi_validate_items() accepts valid item keys", {
+  item <- make_valid_item()
+
+  expect_invisible(
+    .zapi_validate_items(list(item))
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects missing item keys", {
+  item <- make_valid_item()
+  item$key <- NULL
+
+  expect_error(
+    .zapi_validate_items(list(item)),
+    "non-empty character 'key'"
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects invalid item keys", {
+  invalid_values <- list(
+    NA_character_,
+    "",
+    character(),
+    c("ABC123", "DEF456"),
+    123,
+    TRUE
+  )
+
+  for (value in invalid_values) {
+    item <- make_valid_item()
+    item$key <- value
+
+    expect_error(
+      .zapi_validate_items(list(item)),
+      "non-empty character 'key'"
+    )
+  }
+})
+
+
+##
+## Item data
+##
+
+test_that(".zapi_validate_items() rejects missing or invalid data", {
+  invalid_values <- list(
+    NULL,
+    "invalid",
+    123,
+    data.frame(key = "ABC123"),
+    list()
+  )
+
+  for (value in invalid_values) {
+    item <- make_valid_item()
+    item$data <- value
+
+    expect_error(
+      .zapi_validate_items(list(item)),
+      "named list 'data'"
+    )
+  }
+})
+
+
+##
+## data$key
+##
+
+test_that(".zapi_validate_items() rejects missing data keys", {
+  item <- make_valid_item()
+  item$data$key <- NULL
+
+  expect_error(
+    .zapi_validate_items(list(item)),
+    "valid character 'data\\$key'"
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects invalid data keys", {
+  invalid_values <- list(
+    NA_character_,
+    character(),
+    "",
+    c("ABC123", "DEF456"),
+    123,
+    TRUE
+  )
+
+  for (value in invalid_values) {
+    item <- make_valid_item()
+    item$data$key <- value
+
+    expect_error(
+      .zapi_validate_items(list(item)),
+      "valid character 'data\\$key'"
+    )
+  }
+})
+
+
+test_that(".zapi_validate_items() checks identifier consistency", {
+  item <- make_valid_item()
+  item$data$key <- "DEF456"
+
+  expect_error(
+    .zapi_validate_items(list(item)),
+    "inconsistent 'key' and 'data\\$key'"
+  )
+})
+
+
+##
+## data$itemType
+##
+
+test_that(".zapi_validate_items() rejects missing item types", {
+  item <- make_valid_item()
+  item$data$itemType <- NULL
+
+  expect_error(
+    .zapi_validate_items(list(item)),
+    "character 'data\\$itemType'"
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects invalid item types", {
+  invalid_values <- list(
+    NA_character_,
+    character(),
+    123,
+    TRUE
+  )
+
+  for (value in invalid_values) {
+    item <- make_valid_item()
+    item$data$itemType <- value
+
+    expect_error(
+      .zapi_validate_items(list(item)),
+      "character 'data\\$itemType'"
+    )
+  }
+})
+
+
+##
+## data$title
+##
+
+test_that(".zapi_validate_items() accepts valid titles", {
+  valid_titles <- c(
+    "An example article",
+    "A book title",
+    ""
+  )
+
+  for (title in valid_titles) {
+    item <- make_valid_item()
+    item$data$title <- title
+
+    expect_invisible(
+      .zapi_validate_items(list(item))
+    )
+  }
+})
+
+
+test_that(".zapi_validate_items() rejects missing titles", {
+  item <- make_valid_item()
+  item$data$title <- NULL
+
+  expect_error(
+    .zapi_validate_items(list(item)),
+    "character 'data\\$title'"
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects invalid titles", {
+  invalid_values <- list(
+    NA_character_,
+    123,
+    TRUE,
+    character(),
+    c("Title 1", "Title 2")
+  )
+
+  for (value in invalid_values) {
+    item <- make_valid_item()
+    item$data$title <- value
+
+    expect_error(
+      .zapi_validate_items(list(item)),
+      "character 'data\\$title'"
+    )
+  }
+})
+
+
+##
+## data$date
+##
+
+test_that(".zapi_validate_items() accepts valid dates", {
+  valid_dates <- c(
+    "2016",
+    "2016-05",
+    "2016-05-23",
+    "Spring 2016",
+    "c. 2010",
+    ""
+  )
+
+  for (date in valid_dates) {
+    item <- make_valid_item()
+    item$data$date <- date
+
+    expect_invisible(
+      .zapi_validate_items(list(item))
+    )
+  }
+})
+
+
+test_that(".zapi_validate_items() rejects missing dates", {
+  item <- make_valid_item()
+  item$data$date <- NULL
+
+  expect_error(
+    .zapi_validate_items(list(item)),
+    "character 'data\\$date'"
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects invalid dates", {
+  invalid_values <- list(
+    NA_character_,
+    2016,
+    TRUE,
+    character(),
+    c("2016", "2017")
+  )
+
+  for (value in invalid_values) {
+    item <- make_valid_item()
+    item$data$date <- value
+
+    expect_error(
+      .zapi_validate_items(list(item)),
+      "character 'data\\$date'"
+    )
+  }
+})
+
+
+##
+## data$creators
+##
+
+test_that(".zapi_validate_items() accepts valid creators", {
+  item <- make_valid_item()
+
+  item$data$creators <- list(
+    list(
+      creatorType = "author",
+      firstName = "John",
+      lastName = "Smith"
+    )
+  )
+
+  expect_invisible(
+    .zapi_validate_items(list(item))
+  )
+})
+
+
+test_that(".zapi_validate_items() accepts empty creators", {
+  item <- make_valid_item()
+  item$data$creators <- list()
+
+  expect_invisible(
+    .zapi_validate_items(list(item))
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects missing creators", {
+  item <- make_valid_item()
+  item$data$creators <- NULL
+
+  expect_error(
+    .zapi_validate_items(list(item)),
+    "list 'data\\$creators'"
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects absent creators", {
+  item <- make_valid_item()
+  item$data <- item$data[
+    names(item$data) != "creators"
+  ]
+
+  expect_error(
+    .zapi_validate_items(list(item)),
+    "list 'data\\$creators'"
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects invalid creators", {
+  invalid_values <- list(
+    "author",
+    123,
+    TRUE
+  )
+
+  for (value in invalid_values) {
+    item <- make_valid_item()
+    item$data$creators <- value
+
+    expect_error(
+      .zapi_validate_items(list(item)),
+      "list 'data\\$creators'"
+    )
+  }
+})
+
+
+##
+## data$tags
+##
+
+test_that(".zapi_validate_items() accepts optional missing tags", {
+  item <- make_valid_item()
+  item$data$tags <- NULL
+
+  expect_invisible(
+    .zapi_validate_items(list(item))
+  )
+})
+
+
+test_that(".zapi_validate_items() accepts absent tags", {
+  item <- make_valid_item()
+  item$data$tags <- NULL
+
+  item$data <- item$data[
+    names(item$data) != "tags"
+  ]
+
+  expect_invisible(
+    .zapi_validate_items(list(item))
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects invalid tags", {
+  invalid_values <- list(
+    "tag",
+    123,
+    TRUE
+  )
+
+  for (value in invalid_values) {
+    item <- make_valid_item()
+    item$data$tags <- value
+
+    expect_error(
+      .zapi_validate_items(list(item)),
+      "field 'data\\$tags' must be a list"
+    )
+  }
+})
+
+
+##
+## data$collections
+##
+
+test_that(".zapi_validate_items() accepts valid collections", {
+  item <- make_valid_item()
+
+  item$data$collections <- list(
+    "48VPHJWQ",
+    "5JMSHQJG",
+    "ZJEIJ9UL"
+  )
+
+  expect_invisible(
+    .zapi_validate_items(list(item))
+  )
+
+  item$data$collections <- character()
+
+  expect_invisible(
+    .zapi_validate_items(list(item))
+  )
+
+  item$data$collections <- c(
+    "48VPHJWQ",
+    "5JMSHQJG"
+  )
+
+  expect_invisible(
+    .zapi_validate_items(list(item))
+  )
+})
+
+
+test_that(".zapi_validate_items() accepts optional missing collections", {
+  item <- make_valid_item()
+  item$data$collections <- NULL
+
+  expect_invisible(
+    .zapi_validate_items(list(item))
+  )
+})
+
+
+test_that(".zapi_validate_items() accepts absent collections", {
+  item <- make_valid_item()
+  item$data <- item$data[
+    names(item$data) != "collections"
+  ]
+
+  expect_invisible(
+    .zapi_validate_items(list(item))
+  )
+})
+
+
+test_that(".zapi_validate_items() rejects invalid collections", {
+  invalid_values <- list(
+    123,
+    TRUE,
+    list(NA_character_),
+    list(""),
+    list(123)
+  )
+
+  for (value in invalid_values) {
+    item <- make_valid_item()
+    item$data$collections <- value
+
+    expect_error(
+      .zapi_validate_items(list(item)),
+      "field 'data\\$collections'"
+    )
+  }
+})
