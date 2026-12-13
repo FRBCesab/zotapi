@@ -1,33 +1,33 @@
 ##
-## .zapi_check_user_id()
+## .zapi_check_library_id()
 ##
 
-test_that(".zapi_check_user_id() accepts valid numeric IDs", {
+test_that(".zapi_check_library_id() accepts valid numeric IDs", {
   expect_invisible(
-    .zapi_check_user_id(9999999)
+    .zapi_check_library_id(9999999)
   )
 
   expect_invisible(
-    .zapi_check_user_id(9)
+    .zapi_check_library_id(9)
   )
 })
 
-test_that(".zapi_check_user_id() accepts valid character IDs", {
+test_that(".zapi_check_library_id() accepts valid character IDs", {
   expect_invisible(
-    .zapi_check_user_id("9999999")
+    .zapi_check_library_id("9999999")
   )
 
   expect_invisible(
-    .zapi_check_user_id("1")
+    .zapi_check_library_id("1")
   )
 
   # Leading zeros are accepted
   expect_invisible(
-    .zapi_check_user_id("00123")
+    .zapi_check_library_id("00123")
   )
 })
 
-test_that(".zapi_check_user_id() rejects invalid types", {
+test_that(".zapi_check_library_id() rejects invalid types", {
   invalid_values <- list(
     TRUE,
     FALSE,
@@ -38,13 +38,13 @@ test_that(".zapi_check_user_id() rejects invalid types", {
 
   for (value in invalid_values) {
     expect_error(
-      .zapi_check_user_id(value),
+      .zapi_check_library_id(value),
       "must be a numeric or character identifier"
     )
   }
 })
 
-test_that(".zapi_check_user_id() rejects invalid values", {
+test_that(".zapi_check_library_id() rejects invalid values", {
   invalid_values <- list(
     NA_real_,
     NA_character_,
@@ -70,15 +70,15 @@ test_that(".zapi_check_user_id() rejects invalid values", {
 
   for (value in invalid_values) {
     expect_error(
-      .zapi_check_user_id(value),
+      .zapi_check_library_id(value),
       "must be a positive numeric identifier"
     )
   }
 })
 
-test_that(".zapi_check_user_id() accepts large character IDs", {
+test_that(".zapi_check_library_id() accepts large character IDs", {
   expect_invisible(
-    .zapi_check_user_id("999999999999999999999")
+    .zapi_check_library_id("999999999999999999999")
   )
 })
 

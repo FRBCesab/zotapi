@@ -38,7 +38,7 @@ zapi_get_collections <- function(
   api_key = NULL
 ) {
   # Check user ID
-  .zapi_check_user_id(user_id)
+  .zapi_check_library_id(user_id)
 
   # Convert user ID to character
   user_id <- as.character(user_id)

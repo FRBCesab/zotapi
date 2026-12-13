@@ -1,33 +1,34 @@
-#' Check Zotero User ID
+#' Check Zotero User/Library ID
 #'
-#' Checks a Zotero user identifier and returns it as a character string.
+#' Checks a Zotero user/library identifier and returns it as a character string.
 #'
-#' @param user_id a numeric or character string. The Zotero user identifier.
+#' @param library_id a numeric or character string. The Zotero user/library
+#'   identifier.
 #'
 #' @return Invisibly returns `TRUE` if the response structure is valid.
 #'   Otherwise, throws an error.
 #'
 #' @noRd
 
-.zapi_check_user_id <- function(user_id) {
+.zapi_check_library_id <- function(library_id) {
   # Validate type
-  if (!is.numeric(user_id) && !is.character(user_id)) {
+  if (!is.numeric(library_id) && !is.character(library_id)) {
     stop(
-      "Argument 'user_id' must be a numeric or character identifier.",
+      "Argument 'library_id' must be a numeric or character identifier.",
       call. = FALSE
     )
   }
 
   # Validate value
   if (
-    length(user_id) != 1L ||
-      is.na(user_id) ||
-      !grepl("^[0-9]+$", as.character(user_id)) ||
-      !is.finite(suppressWarnings(as.numeric(user_id))) ||
-      as.numeric(user_id) <= 0
+    length(library_id) != 1L ||
+      is.na(library_id) ||
+      !grepl("^[0-9]+$", as.character(library_id)) ||
+      !is.finite(suppressWarnings(as.numeric(library_id))) ||
+      as.numeric(library_id) <= 0
   ) {
     stop(
-      "Argument 'user_id' must be a positive numeric identifier.",
+      "Argument 'library_id' must be a positive numeric identifier.",
       call. = FALSE
     )
   }

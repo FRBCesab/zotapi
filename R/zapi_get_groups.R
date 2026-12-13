@@ -54,7 +54,7 @@ zapi_get_groups <- function(
   )
 
   # Check 'user_id' arg
-  .zapi_check_user_id(user_id)
+  .zapi_check_library_id(user_id)
 
   # Convert user_id to character
   user_id <- as.character(user_id)
