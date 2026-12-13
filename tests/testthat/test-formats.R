@@ -440,7 +440,6 @@ test_that(".zapi_format_item_creators() ignores unknown creator types", {
 
   result <- .zapi_format_item_creators(creators)
 
-
   expect_identical(
     result[["author"]],
     "Jane, Doe"
@@ -494,4 +493,116 @@ test_that(".zapi_format_item_creators() preserves the input", {
     creators,
     original_creators
   )
+})
+
+
+##
+## .zapi_format_item_tags()
+##
+
+test_that(".zapi_format_item_tags() formats a single tag", {
+  tags <- list(
+    list(tag = "IPCC")
+  )
+
+  result <- .zapi_format_item_tags(tags)
+
+  expect_type(result, "character")
+  expect_length(result, 1L)
+  expect_identical(result, "IPCC")
+})
+
+test_that(".zapi_format_item_tags() concatenates multiple tags", {
+  tags <- list(
+    list(tag = "IPCC"),
+    list(tag = "climate change"),
+    list(tag = "biodiversity")
+  )
+
+  result <- .zapi_format_item_tags(tags)
+
+  expect_identical(
+    result,
+    "IPCC; climate change; biodiversity"
+  )
+})
+
+test_that(".zapi_format_item_tags() preserves tag order", {
+  tags <- list(
+    list(tag = "third"),
+    list(tag = "first"),
+    list(tag = "second")
+  )
+
+  result <- .zapi_format_item_tags(tags)
+
+  expect_identical(
+    result,
+    "third; first; second"
+  )
+})
+
+test_that(".zapi_format_item_tags() returns NA for an empty list", {
+  expect_identical(
+    .zapi_format_item_tags(list()),
+    NA_character_
+  )
+})
+
+test_that(".zapi_format_item_tags() returns NA for NULL", {
+  expect_identical(
+    .zapi_format_item_tags(NULL),
+    NA_character_
+  )
+})
+
+test_that(".zapi_format_item_tags() ignores empty tags", {
+  tags <- list(
+    list(tag = "IPCC"),
+    list(tag = ""),
+    list(tag = "biodiversity")
+  )
+
+  expect_identical(
+    .zapi_format_item_tags(tags),
+    "IPCC; biodiversity"
+  )
+})
+
+test_that(".zapi_format_item_tags() ignores missing tags", {
+  tags <- list(
+    list(tag = "IPCC"),
+    list(tag = NA_character_),
+    list(tag = "biodiversity")
+  )
+
+  expect_identical(
+    .zapi_format_item_tags(tags),
+    "IPCC; biodiversity"
+  )
+})
+
+test_that(".zapi_format_item_tags() returns NA when all tags are invalid", {
+  tags <- list(
+    list(tag = ""),
+    list(tag = NA_character_)
+  )
+
+  expect_identical(
+    .zapi_format_item_tags(tags),
+    NA_character_
+  )
+})
+
+test_that(".zapi_format_item_tags() preserves the input", {
+  tags <- list(
+    list(tag = "IPCC"),
+    list(tag = "biodiversity")
+  )
+
+  original_tags <- tags
+
+  .zapi_format_item_tags(tags)
+
+  expect_identical(tags, original_tags)
 })

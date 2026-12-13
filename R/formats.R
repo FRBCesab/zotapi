@@ -281,3 +281,49 @@
 
   result
 }
+
+
+#' Format Zotero Item Tags
+#'
+#' Extracts and concatenates tags from a Zotero bibliographic item.
+#'
+#' Multiple tags are separated using "; ".
+#'
+#' @param tags a list of tags returned by the Zotero Web API.
+#'
+#' @return A character string containing the item's tags, or `NA_character_` if
+#'   no valid tags are available.
+#'
+#' @noRd
+
+.zapi_format_item_tags <- function(tags) {
+  # Return NA when no tags are available
+  if (length(tags) == 0L) {
+    return(NA_character_)
+  }
+
+  # Extract tag names
+  tag_names <- vapply(
+    tags,
+    function(tag) {
+      tag$tag
+    },
+    character(1)
+  )
+
+  # Remove missing and empty tags
+  tag_names <- tag_names[
+    !is.na(tag_names) & nzchar(tag_names)
+  ]
+
+  # Return NA when no valid tags remain
+  if (length(tag_names) == 0L) {
+    return(NA_character_)
+  }
+
+  # Concatenate tags
+  paste(
+    tag_names,
+    collapse = "; "
+  )
+}
