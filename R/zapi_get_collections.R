@@ -8,8 +8,8 @@
 #'
 #' Collection paths use `/` as a separator without surrounding spaces.
 #'
-#' @param user_id a character string or a numeric value. The Zotero user
-#'   identifier (numeric ID, not username).
+#' @param library_id a character string or a numeric value. The Zotero user or
+#'   group library identifier.
 #'
 #' @param scope a character string specifying the library type.
 #'   Supported values are `"user"` and `"group"`.
@@ -32,20 +32,20 @@
 #'
 #' @examples
 #' \dontrun{
-#' # Replace USER_ID with your Zotero user ID.
-#' zapi_get_collections(user_id = "<USER_ID>")
+#' # Replace library_id with your Zotero user ID.
+#' zapi_get_collections(library_id = "<LIBRARY_ID>")
 #' }
 
 zapi_get_collections <- function(
-  user_id,
+  library_id,
   scope,
   api_key = NULL
 ) {
-  # Check user ID
-  .zapi_check_library_id(user_id)
+  # Check library ID
+  .zapi_check_library_id(library_id)
 
-  # Convert user ID to character
-  user_id <- as.character(user_id)
+  # Convert library ID to character
+  library_id <- as.character(library_id)
 
   # Check scope
   .zapi_check_scope(scope)
@@ -53,7 +53,7 @@ zapi_get_collections <- function(
   # Build request URL
   url <- .zapi_build_request_url(
     scope = scope,
-    identifier = user_id,
+    identifier = library_id,
     endpoint = "collections"
   )
 

@@ -4,11 +4,11 @@
 \alias{zapi_get_collections}
 \title{Retrieve Zotero Collections}
 \usage{
-zapi_get_collections(user_id, scope, api_key = NULL)
+zapi_get_collections(library_id, scope, api_key = NULL)
 }
 \arguments{
-\item{user_id}{a character string or a numeric value. The Zotero user
-identifier (numeric ID, not username).}
+\item{library_id}{a character string or a numeric value. The Zotero user or
+group library identifier.}
 
 \item{scope}{a character string specifying the library type.
 Supported values are \code{"user"} and \code{"group"}.}
@@ -42,7 +42,7 @@ Collection paths use \code{/} as a separator without surrounding spaces.
 }
 \examples{
 \dontrun{
-# Replace USER_ID with your Zotero user ID.
-zapi_get_collections(user_id = "<USER_ID>")
+# Replace library_id with your Zotero user ID.
+zapi_get_collections(library_id = "<LIBRARY_ID>")
 }
 }
