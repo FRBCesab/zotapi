@@ -285,3 +285,213 @@ test_that(".zapi_format_groups() orders by group name", {
     c("Group A", "Group B", "Group C")
   )
 })
+
+
+##
+## .zapi_format_item_creators()
+##
+
+test_that(".zapi_format_item_creators() returns all supported creator roles", {
+  result <- .zapi_format_item_creators(list())
+
+  expect_type(result, "character")
+
+  expect_named(
+    result,
+    unname(.ZOTERO_CREATOR_TYPES)
+  )
+
+  expect_length(
+    result,
+    length(.ZOTERO_CREATOR_TYPES)
+  )
+
+  expect_true(
+    all(is.na(result))
+  )
+})
+
+
+test_that(".zapi_format_item_creators() formats two-field names", {
+  creators <- list(
+    list(
+      creatorType = "author",
+      firstName = "Jane",
+      lastName = "Doe"
+    )
+  )
+
+  result <- .zapi_format_item_creators(creators)
+
+  expect_identical(
+    result[["author"]],
+    "Jane, Doe"
+  )
+})
+
+
+test_that(".zapi_format_item_creators() formats single-field names", {
+  creators <- list(
+    list(
+      creatorType = "editor",
+      name = "Editorial Board"
+    )
+  )
+
+  result <- .zapi_format_item_creators(creators)
+
+  expect_identical(
+    result[["editor"]],
+    "Editorial Board"
+  )
+})
+
+
+test_that(".zapi_format_item_creators() preserves creator order", {
+  creators <- list(
+    list(
+      creatorType = "author",
+      firstName = "Jane",
+      lastName = "Doe"
+    ),
+    list(
+      creatorType = "author",
+      firstName = "Jame",
+      lastName = "Smith"
+    ),
+    list(
+      creatorType = "author",
+      firstName = "Oscar",
+      lastName = "Wilde"
+    )
+  )
+
+  result <- .zapi_format_item_creators(creators)
+
+  expect_identical(
+    result[["author"]],
+    "Jane, Doe; Jame, Smith; Oscar, Wilde"
+  )
+})
+
+
+test_that(".zapi_format_item_creators() separates creator roles", {
+  creators <- list(
+    list(
+      creatorType = "author",
+      firstName = "Jane",
+      lastName = "Doe"
+    ),
+    list(
+      creatorType = "editor",
+      name = "Editorial Board"
+    )
+  )
+
+  result <- .zapi_format_item_creators(creators)
+
+  expect_identical(
+    result[["author"]],
+    "Jane, Doe"
+  )
+
+  expect_identical(
+    result[["editor"]],
+    "Editorial Board"
+  )
+
+  expect_true(
+    is.na(result[["book_author"]])
+  )
+})
+
+
+test_that(".zapi_format_item_creators() supports snake_case output roles", {
+  creators <- list(
+    list(
+      creatorType = "bookAuthor",
+      firstName = "Jane",
+      lastName = "Doe"
+    )
+  )
+
+  result <- .zapi_format_item_creators(creators)
+
+  expect_identical(
+    result[["book_author"]],
+    "Jane, Doe"
+  )
+})
+
+
+test_that(".zapi_format_item_creators() ignores unknown creator types", {
+  creators <- list(
+    list(
+      creatorType = "unknownRole",
+      firstName = "John",
+      lastName = "Smith"
+    ),
+    list(
+      creatorType = "author",
+      firstName = "Jane",
+      lastName = "Doe"
+    )
+  )
+
+  result <- .zapi_format_item_creators(creators)
+
+
+  expect_identical(
+    result[["author"]],
+    "Jane, Doe"
+  )
+
+  expect_false(
+    "unknownRole" %in% names(result)
+  )
+})
+
+test_that(".zapi_format_item_creators() ignores creators without names", {
+  creators <- list(
+    list(
+      creatorType = "author",
+      firstName = "",
+      lastName = ""
+    ),
+    list(
+      creatorType = "author",
+      firstName = NA_character_,
+      lastName = "Smith"
+    ),
+    list(
+      creatorType = "author",
+      name = ""
+    )
+  )
+
+  result <- .zapi_format_item_creators(creators)
+
+  expect_true(
+    is.na(result[["author"]])
+  )
+})
+
+
+test_that(".zapi_format_item_creators() preserves the input", {
+  creators <- list(
+    list(
+      creatorType = "author",
+      firstName = "Jane",
+      lastName = "Doe"
+    )
+  )
+
+  original_creators <- creators
+
+  .zapi_format_item_creators(creators)
+
+  expect_identical(
+    creators,
+    original_creators
+  )
+})

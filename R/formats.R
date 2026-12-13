@@ -182,3 +182,102 @@
 
   result
 }
+
+
+#' Format Zotero Item Creators
+#'
+#' Extracts and formats creators from a Zotero bibliographic item, separating
+#' them by creator type.
+#'
+#' Creator names are formatted as "FirstName, LastName" when both name
+#' components are available. Single-field creator names are returned directly.
+#'
+#' Multiple creators belonging to the same role are concatenated using "; " as
+#' a separator.
+#'
+#' @param creators a list of creators returned by the Zotero Web API.
+#'
+#' @return A named character vector containing one element per supported
+#' creator type. Missing creator types are represented by `NA_character_`.
+#'
+#' @noRd
+
+.zapi_format_item_creators <- function(creators) {
+  # Initialize output
+  result <- stats::setNames(
+    rep(NA_character_, length(.ZOTERO_CREATOR_TYPES)),
+    unname(.ZOTERO_CREATOR_TYPES)
+  )
+
+  # Return initialized output when there are no creators
+  if (length(creators) == 0L) {
+    return(result)
+  }
+
+  # Extract creator names
+  creator_names <- lapply(creators, function(creator) {
+    # Single-field creator
+    if (
+      !is.null(creator$name) &&
+        is.character(creator$name) &&
+        length(creator$name) == 1L &&
+        !is.na(creator$name) &&
+        nzchar(creator$name)
+    ) {
+      return(creator$name)
+    }
+
+    # Two-field creator
+    first_name <- creator$firstName
+    last_name <- creator$lastName
+
+    if (
+      is.character(first_name) &&
+        length(first_name) == 1L &&
+        !is.na(first_name) &&
+        nzchar(first_name) &&
+        is.character(last_name) &&
+        length(last_name) == 1L &&
+        !is.na(last_name) &&
+        nzchar(last_name)
+    ) {
+      return(paste(first_name, last_name, sep = ", "))
+    }
+
+    NA_character_
+  })
+
+  # Extract creator types
+  creator_types <- vapply(
+    creators,
+    function(creator) {
+      creator$creatorType
+    },
+    character(1)
+  )
+
+  # Format creators by type
+  for (creator_type in names(.ZOTERO_CREATOR_TYPES)) {
+    output_name <- .ZOTERO_CREATOR_TYPES[[creator_type]]
+
+    selected <- creator_types == creator_type
+
+    names_for_type <- unlist(
+      creator_names[selected],
+      use.names = FALSE
+    )
+
+    names_for_type <- names_for_type[
+      !is.na(names_for_type)
+    ]
+
+    if (length(names_for_type) > 0L) {
+      result[[output_name]] <- paste(
+        names_for_type,
+        collapse = "; "
+      )
+    }
+  }
+
+  result
+}

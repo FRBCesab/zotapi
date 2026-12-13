@@ -22,6 +22,7 @@ Depends:
 Imports:
     httr2,
     jsonlite,
+    stats,
     utils
 Suggests:
     knitr,
