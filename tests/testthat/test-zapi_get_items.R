@@ -262,7 +262,7 @@ test_that("zapi_get_items() preserves bibliographic metadata", {
 
     # Check creators
     expect_true(
-      all(grepl("Nicolas, Casajus", article$author))
+      all(grepl("Nicolas, Casajus", article$author, fixed = TRUE))
     )
 
     # Check tags
