@@ -105,3 +105,31 @@
 
   invisible(TRUE)
 }
+
+
+#' Check Zotero Key
+#'
+#' Checks whether a Zotero item or collection key has a valid format.
+#'
+#' @param key a character string containing a Zotero item or collection key.
+#'
+#' @return Invisibly returns `TRUE` if the key is valid.
+#'   Otherwise, throws an error.
+#'
+#' @noRd
+
+.zapi_check_key <- function(key) {
+  if (
+    !is.character(key) ||
+      length(key) != 1L ||
+      is.na(key) ||
+      !grepl("^[[:alnum:]]{8}$", key)
+  ) {
+    stop(
+      "Argument 'key' must be an eight-character alphanumeric string.",
+      call. = FALSE
+    )
+  }
+
+  invisible(TRUE)
+}

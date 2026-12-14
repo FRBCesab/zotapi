@@ -242,3 +242,36 @@ test_that(".zapi_check_scope() rejects invalid values", {
     )
   }
 })
+
+
+##
+## .zapi_check_key()
+##
+
+test_that(".zapi_check_key() accepts valid Zotero keys", {
+  expect_invisible(.zapi_check_key("YLM2YQ7F"))
+  expect_invisible(.zapi_check_key("12345678"))
+  expect_invisible(.zapi_check_key("ABCDEFGH"))
+})
+
+test_that(".zapi_check_key() rejects invalid keys", {
+  invalid_keys <- list(
+    NULL,
+    NA_character_,
+    "",
+    "ABC",
+    "ABCDEFGHI",
+    "ABCDEFG!",
+    "ABC DEF12",
+    c("YLM2YQ7F", "ABCDEFGH"),
+    12345678,
+    TRUE
+  )
+
+  for (key in invalid_keys) {
+    expect_error(
+      .zapi_check_key(key),
+      "'key' must be an eight-character alphanumeric string."
+    )
+  }
+})
