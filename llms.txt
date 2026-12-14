@@ -1,0 +1,242 @@
+# zotapi ![](reference/figures/logo.png)
+
+## Overview
+
+The goal of the R package `zotapi` is to provide a convenient R
+interface to retrieve bibliographic references and associated metadata
+from Zotero libraries through the [Zotero Web API
+v3](https://www.zotero.org/support/dev/web_api/v3/).
+
+The package interacts with Zotero through read-only API requests (GET
+only). It never modifies Zotero libraries or their contents.
+
+Beyond data retrieval, `zotapi` aims to facilitate the preparation and
+manipulation of bibliographic datasets before conducting bibliometric
+analyses.
+
+The package follows two main objectives:
+
+1.  **Retrieve bibliographic data from Zotero**. Access public and
+    private user and group libraries, retrieve bibliographic references,
+    and collect associated metadata, including creators, tags and
+    collection information.
+2.  **Prepare bibliographic data for subsequent analyses**. Provide a
+    collection of convenient functions to filter, select, normalize and
+    summarize bibliographic datasets locally in R.
+
+Only bibliographic items are retrieved; notes and attachments are
+automatically excluded.
+
+## Features
+
+### Retrieve bibliographic data from Zotero
+
+`zotapi` provides functions to retrieve information directly from Zotero
+libraries.
+
+Available functions include:
+
+- [`zapi_get_user()`](reference/zapi_get_user.md): retrieve the user
+  identifier and username associated with an API key
+- [`zapi_get_groups()`](reference/zapi_get_groups.md): retrieve Zotero
+  group libraries in which the user is an administrator or member, along
+  with their associated information
+- [`zapi_get_collections()`](reference/zapi_get_collections.md):
+  retrieve collections, including nested subcollections and their
+  hierarchical paths
+- [`zapi_get_items()`](reference/zapi_get_items.md): retrieve
+  bibliographic items from a user or group library
+- [`zapi_get_item()`](reference/zapi_get_item.md): retrieve a specific
+  bibliographic item using its Zotero item key
+- [`zapi_get_collection_items()`](reference/zapi_get_collection_items.md):
+  retrieve bibliographic items belonging to a specific collection
+
+Bibliographic items are returned as a `data.frame` with a consistent set
+of columns across item types, including:
+
+- Bibliographic metadata (title, date, DOI, journal, publisher, etc.).
+- Creators separated by role (author, editor, book author, etc.).
+- Tags associated with each item.
+- Collection identifiers, names and hierarchical paths.
+
+Some additional features include:
+
+- Read-only access to Zotero libraries (GET requests only)
+- Automatic pagination to retrieve all available results.
+- Support for both user and group libraries.
+- Support for public libraries (no authentication required) and private
+  libraries (API key required).
+- Preservation of collection identifiers and hierarchical information.
+- Handling of items assigned to multiple collections.
+
+### Prepare bibliographic data
+
+> \[!NOTE\] Bibliographic data preparation functions are currently under
+> development.
+
+Once bibliographic references have been retrieved, `zotapi` aims to
+provide convenient functions to prepare bibliographic datasets locally.
+
+This includes operations such as:
+
+- Filtering and selecting bibliographic references.
+- Counting and summarizing bibliographic information.
+- Normalizing fields (publication years, author names, journal names,
+  etc.)
+- Identifying duplicate references.
+
+These functions are intended to operate directly on the `data.frame`
+objects returned by the `zapi_get_*_item()` and `zapi_get_*_items()`
+functions.
+
+Data manipulation functions operate locally, without additional API
+requests, and are designed to be pipe-friendly.
+
+## Installation
+
+The development version of `zotapi` can be installed from GitHub:
+
+``` r
+
+## Install 'pak' if necessary
+if (!requireNamespace("pak", quietly = TRUE)) {
+  install.packages("pak")
+}
+
+## Install 'zotapi' from GitHub
+pak::pak("frbcesab/zotapi")
+```
+
+## Authentication
+
+Most `zotapi` functions do not require an API key to access public
+Zotero libraries.
+
+However, an API key is required in two situations:
+
+- Accessing private Zotero libraries.
+- Using [`zapi_get_user()`](reference/zapi_get_user.md), which retrieves
+  the user identifier and Zotero username associated with an API key.
+
+### Create a Zotero API key
+
+To create an API key:
+
+1.  Log in to your Zotero account.
+2.  Navigate to Settings → Security → Applications.
+3.  Select **Create new private key**.
+4.  Choose a name (e.g. `zotapi`).
+5.  Configure the permissions as follows¹:
+
+- *Personal Library*: Allow library access
+- *Default Group Permissions*: Read Only
+
+6.  Store your API key securely (see below).
+
+¹ Note: since `zotapi` only performs read-only GET requests, read access
+is sufficient. Write permissions are not required.
+
+### Store your API key
+
+You can store your API key in the **ZOTERO_API_KEY** environment
+variable in your `.Renviron` file.
+
+Run `usethis::edit_r_environ()` to open this file, and add the following
+line:
+
+    ZOTERO_API_KEY='your_api_key'
+
+After saving the file, restart your R session.
+
+`zotapi` will automatically retrieve the API key whenever a function
+requires authentication and `api_key = NULL`.
+
+Alternatively, you can provide the API key directly through the
+`api_key` argument of a function.
+
+## Get started
+
+### Retrieve bibliographic items
+
+To retrieve all bibliographic items from a Zotero user or group library:
+
+``` r
+
+items <- zotapi::zapi_get_items(
+  library_id = "<GROUP_LIBRARY_ID>",
+  scope = "group"
+)
+```
+
+To retrieve items from a specific collection:
+
+``` r
+
+items <- zotapi::zapi_get_collection_items(
+  library_id = "<GROUP_LIBRARY_ID>",
+  scope = "group",
+  collection_key = "<COLLECTION_KEY>"
+)
+```
+
+Both functions return a `data.frame` containing bibliographic metadata,
+creators, tags and collection information, ready for further
+manipulation.
+
+### Prepare bibliographic data
+
+> \[!NOTE\] Bibliographic data preparation functions are currently under
+> development.
+
+## Documentation
+
+> \[!NOTE\] Package vignettes providing further documentation and
+> practical examples are planned.
+
+## Contributing
+
+All types of contributions are encouraged and valued. For more
+information, check out our [Contributor
+Guidelines](https://github.com/frbcesab/zotapi/blob/main/CONTRIBUTING.md).
+
+Please note that the `zotapi` project is released with a [Contributor
+Code of
+Conduct](https://www.contributor-covenant.org/version/3/0/code_of_conduct/).
+By contributing to this project, you agree to abide by its terms.
+
+## Citation
+
+If you use `zotapi` in your research, please cite the package as follow:
+
+> Casajus N (2026) zotapi: Retrieve and Prepare Bibliographic Data from
+> Zotero Libraries. R package version 0.0.0.9000,
+> <https://github.com/frbcesab/zotapi/>.
+
+You can also run:
+
+``` r
+
+citation("zotapi")
+```
+
+# Package index
+
+## All functions
+
+- [`zapi_get_collection_items()`](zapi_get_collection_items.md) :
+  Retrieve Zotero Collection Items
+- [`zapi_get_collections()`](zapi_get_collections.md) : Retrieve Zotero
+  Collections
+- [`zapi_get_groups()`](zapi_get_groups.md) : Retrieve Zotero Groups
+- [`zapi_get_item()`](zapi_get_item.md) : Retrieve a Zotero
+  Bibliographic Item
+- [`zapi_get_items()`](zapi_get_items.md) : Retrieve Zotero
+  Bibliographic Items
+- [`zapi_get_user()`](zapi_get_user.md) : Retrieve Zotero User
+  Information
+
+# Articles
+
+### All vignettes
+
+- [Get started](zotapi.md):
