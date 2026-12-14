@@ -349,24 +349,10 @@
 
 .zapi_format_items <- function(items) {
   # Define output columns
-  output_fields <- c(
-    unname(.ZOTERO_ITEM_METADATA_FIELDS),
-    unname(.ZOTERO_ITEM_FIELDS),
-    unname(.ZOTERO_CREATOR_TYPES),
-    "tags",
-    "collection_key"
-  )
+  output_fields <- unname(.ZOTERO_ITEM_FIELDS)
 
   # Exclude notes and attachments
-  items <- items[
-    !vapply(
-      items,
-      function(item) {
-        item$data$itemType %in% c("note", "attachment")
-      },
-      logical(1)
-    )
-  ]
+  items <- .zapi_filter_items(items)
 
   # Return an empty data frame with the expected structure
   if (length(items) == 0L) {
@@ -405,13 +391,24 @@
     value
   }
 
+  # Define fields requiring specialized formatting
+  special_fields <- c(
+    "author",
+    "editor",
+    "bookAuthor",
+    "tags",
+    "dateAdded",
+    "dateModified",
+    "collectionKey"
+  )
+
   # Format individual items
   rows <- lapply(items, function(item) {
     data <- item$data
 
-    # Format metadata fields
-    metadata <- lapply(
-      names(.ZOTERO_ITEM_METADATA_FIELDS),
+    # Format standard metadata and bibliographic fields
+    fields <- lapply(
+      setdiff(names(.ZOTERO_ITEM_FIELDS), special_fields),
       function(field) {
         if (field == "key") {
           get_character(item, field)
@@ -421,17 +418,11 @@
       }
     )
 
-    names(metadata) <- unname(.ZOTERO_ITEM_METADATA_FIELDS)
-
-    # Format bibliographic fields
-    bibliographic <- lapply(
-      names(.ZOTERO_ITEM_FIELDS),
-      function(field) {
-        get_character(data, field)
-      }
+    names(fields) <- unname(
+      .ZOTERO_ITEM_FIELDS[
+        setdiff(names(.ZOTERO_ITEM_FIELDS), special_fields)
+      ]
     )
-
-    names(bibliographic) <- unname(.ZOTERO_ITEM_FIELDS)
 
     # Format creators
     creators <- as.list(
@@ -441,6 +432,12 @@
     # Format tags
     tags <- list(
       tags = .zapi_format_item_tags(data$tags)
+    )
+
+    # Format timestamps
+    timestamps <- list(
+      date_added = get_character(data, "dateAdded"),
+      date_modified = get_character(data, "dateModified")
     )
 
     # Extract collection assignments
@@ -460,10 +457,10 @@
       )
 
       c(
-        metadata,
-        bibliographic,
+        fields,
         creators,
         tags,
+        timestamps,
         collection
       )
     })
@@ -472,7 +469,7 @@
   # Flatten item and collection assignments
   rows <- unlist(rows, recursive = FALSE)
 
-  # Construct output columns
+  # Construct output columns in the defined order
   output <- lapply(output_fields, function(field) {
     vapply(
       rows,

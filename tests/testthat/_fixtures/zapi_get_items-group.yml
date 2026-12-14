@@ -5,15 +5,15 @@ http_interactions:
   response:
     status: 200
     headers:
-      date: Sun, 13 Dec 2026 10:23:43 GMT
+      date: Mon, 14 Dec 2026 14:22:38 GMT
       content-type: application/json
-      content-length: '3968'
+      content-length: '4011'
       server: Apache
       zotero-api-version: '3'
       zotero-schema-version: '42'
       total-results: '7'
       link: <https://www.zotero.org/groups/6798241/items>; rel="alternate"
-      last-modified-version: '26'
+      last-modified-version: '29'
       strict-transport-security: max-age=31536000; includeSubDomains; preload
       content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
       vary: Accept-Encoding
@@ -23,7 +23,7 @@ http_interactions:
         [
             {
                 "key": "YLM2YQ7F",
-                "version": 26,
+                "version": 27,
                 "library": {
                     "type": "group",
                     "id": 6798241,
@@ -63,7 +63,7 @@ http_interactions:
                 },
                 "data": {
                     "key": "YLM2YQ7F",
-                    "version": 26,
+                    "version": 27,
                     "itemType": "journalArticle",
                     "title": "An Objective Approach to Select Climate Scenarios when Projecting Species Distribution under Climate Change",
                     "creators": [
@@ -119,7 +119,7 @@ http_interactions:
                     "seriesText": "",
                     "journalAbbreviation": "PLoS ONE",
                     "DOI": "10.1371/journal.pone.0152495",
-                    "citationKey": "",
+                    "citationKey": "casajusObjectiveApproachSelect2016",
                     "url": "https://dx.plos.org/10.1371/journal.pone.0152495",
                     "accessDate": "2026-12-13T10:13:13Z",
                     "PMID": "",
@@ -621,7 +621,7 @@ http_interactions:
             },
             {
                 "key": "M7JQMD3N",
-                "version": 15,
+                "version": 28,
                 "library": {
                     "type": "group",
                     "id": 6798241,
@@ -661,7 +661,7 @@ http_interactions:
                 },
                 "data": {
                     "key": "M7JQMD3N",
-                    "version": 15,
+                    "version": 28,
                     "itemType": "journalArticle",
                     "title": "forcis: An R package for accessing, handling and analysing the FORCIS database",
                     "creators": [
@@ -707,7 +707,7 @@ http_interactions:
                     "seriesText": "",
                     "journalAbbreviation": "JOSS",
                     "DOI": "10.21105/joss.09217",
-                    "citationKey": "",
+                    "citationKey": "casajusForcisPackageAccessing2025",
                     "url": "https://joss.theoj.org/papers/10.21105/joss.09217",
                     "accessDate": "2026-12-13T10:14:00Z",
                     "PMID": "",
@@ -732,7 +732,7 @@ http_interactions:
             },
             {
                 "key": "9SKAE5S2",
-                "version": 14,
+                "version": 29,
                 "library": {
                     "type": "group",
                     "id": 6798241,
@@ -772,7 +772,7 @@ http_interactions:
                 },
                 "data": {
                     "key": "9SKAE5S2",
-                    "version": 14,
+                    "version": 29,
                     "itemType": "journalArticle",
                     "title": "chessboard: An R package for creating networkconnections based on chess moves",
                     "creators": [
@@ -818,7 +818,7 @@ http_interactions:
                     "seriesText": "",
                     "journalAbbreviation": "JOSS",
                     "DOI": "10.21105/joss.05753",
-                    "citationKey": "",
+                    "citationKey": "casajusChessboardPackageCreating2023",
                     "url": "https://joss.theoj.org/papers/10.21105/joss.05753",
                     "accessDate": "2026-12-13T10:13:41Z",
                     "PMID": "",
@@ -842,14 +842,14 @@ http_interactions:
                 }
             }
         ]
-  recorded_at: 2026-12-13 10:23:43
+  recorded_at: 2026-12-14 14:22:39
 - request:
     method: GET
     uri: https://api.zotero.org/groups/6798241/collections?format=json&include=data&limit=100&start=0
   response:
     status: 200
     headers:
-      date: Sun, 13 Dec 2026 10:23:43 GMT
+      date: Mon, 14 Dec 2026 14:22:39 GMT
       content-type: application/json
       content-length: '563'
       server: Apache
@@ -857,7 +857,7 @@ http_interactions:
       zotero-schema-version: '42'
       total-results: '5'
       link: <https://www.zotero.org/groups/6798241/collections>; rel="alternate"
-      last-modified-version: '26'
+      last-modified-version: '29'
       strict-transport-security: max-age=31536000; includeSubDomains; preload
       content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
       vary: Accept-Encoding
@@ -1054,5 +1054,5 @@ http_interactions:
                 }
             }
         ]
-  recorded_at: 2026-12-13 10:23:44
+  recorded_at: 2026-12-14 14:22:39
 recorded_with: VCR-vcr/2.1.0

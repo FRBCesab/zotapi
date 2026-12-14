@@ -5,7 +5,7 @@ http_interactions:
   response:
     status: 200
     headers:
-      date: Mon, 14 Dec 2026 13:10:17 GMT
+      date: Mon, 14 Dec 2026 14:22:38 GMT
       content-type: application/json
       content-length: '1006'
       server: Apache
@@ -149,14 +149,14 @@ http_interactions:
                 "dateModified": "2026-12-13T10:22:48Z"
             }
         }
-  recorded_at: 2026-12-14 13:10:17
+  recorded_at: 2026-12-14 14:22:38
 - request:
     method: GET
     uri: https://api.zotero.org/groups/6798241/collections?format=json&include=data&limit=100&start=0
   response:
     status: 200
     headers:
-      date: Mon, 14 Dec 2026 13:10:17 GMT
+      date: Mon, 14 Dec 2026 14:22:38 GMT
       content-type: application/json
       content-length: '563'
       server: Apache
@@ -361,5 +361,5 @@ http_interactions:
                 }
             }
         ]
-  recorded_at: 2026-12-14 13:10:18
+  recorded_at: 2026-12-14 14:22:38
 recorded_with: VCR-vcr/2.1.0

@@ -15,34 +15,37 @@
 
 # Zotero Item Fields
 .ZOTERO_ITEM_FIELDS <- c(
-  title = "title",
+  # Item metadata
+  key = "item_key",
+  itemType = "item_type",
   date = "date",
-  abstractNote = "abstract_note",
-  publicationTitle = "publication_title",
+  author = "author",
+  title = "title",
+  abstractNote = "abstract",
+  publicationTitle = "publication_name",
+  volume = "volume",
+  issue = "issue",
+  pages = "pages",
+  DOI = "doi",
+  url = "url",
+  editor = "editor",
+  bookAuthor = "book_author",
   bookTitle = "book_title",
   publisher = "publisher",
   place = "place",
-  volume = "volume",
-  issue = "issue",
   edition = "edition",
-  pages = "pages",
   numPages = "num_pages",
-  DOI = "doi",
-  url = "url",
+  citationKey = "citation_key",
   ISBN = "isbn",
   ISSN = "issn",
   PMID = "pmid",
   PMCID = "pmcid",
   archiveID = "archive_id",
-  citationKey = "citation_key",
-  archiveLocation = "archive_location"
-)
-
-.ZOTERO_ITEM_METADATA_FIELDS <- c(
-  key = "item_key",
-  itemType = "item_type",
+  archiveLocation = "archive_location",
+  tags = "tags",
   dateAdded = "date_added",
-  dateModified = "date_modified"
+  dateModified = "date_modified",
+  collectionKey = "collection_key"
 )
 
 # Zotero creator types and corresponding output column names

@@ -647,13 +647,7 @@ test_that(".zapi_format_items() returns all expected columns", {
     list(make_format_item())
   )
 
-  expected_fields <- c(
-    unname(.ZOTERO_ITEM_METADATA_FIELDS),
-    unname(.ZOTERO_ITEM_FIELDS),
-    unname(.ZOTERO_CREATOR_TYPES),
-    "tags",
-    "collection_key"
-  )
+  expected_fields <- unname(.ZOTERO_ITEM_FIELDS)
 
   expect_named(result, expected_fields)
 })
@@ -699,8 +693,8 @@ test_that(".zapi_format_items() formats bibliographic fields", {
   result <- .zapi_format_items(list(item))
 
   expect_identical(result$title, "An example article")
-  expect_identical(result$abstract_note, "An abstract")
-  expect_identical(result$publication_title, "PLOS One")
+  expect_identical(result$abstract, "An abstract")
+  expect_identical(result$publication_name, "PLOS One")
   expect_identical(result$doi, "10.1234/example")
   expect_identical(result$num_pages, "25")
 })
@@ -710,8 +704,8 @@ test_that(".zapi_format_items() returns NA for missing bibliographic fields", {
     list(make_format_item())
   )
 
-  expect_true(is.na(result$abstract_note))
-  expect_true(is.na(result$publication_title))
+  expect_true(is.na(result$abstract))
+  expect_true(is.na(result$publication_name))
   expect_true(is.na(result$doi))
   expect_true(is.na(result$isbn))
 })
@@ -900,13 +894,7 @@ test_that(".zapi_format_items() excludes notes and attachments", {
 test_that(".zapi_format_items() returns an empty data frame (1)", {
   result <- .zapi_format_items(list())
 
-  expected_fields <- c(
-    unname(.ZOTERO_ITEM_METADATA_FIELDS),
-    unname(.ZOTERO_ITEM_FIELDS),
-    unname(.ZOTERO_CREATOR_TYPES),
-    "tags",
-    "collection_key"
-  )
+  expected_fields <- unname(.ZOTERO_ITEM_FIELDS)
 
   expect_s3_class(result, "data.frame")
   expect_equal(nrow(result), 0L)
