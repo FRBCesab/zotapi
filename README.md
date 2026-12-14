@@ -2,9 +2,10 @@
 
 <!-- badges: start -->
 
-[![CRAN status](https://www.r-pkg.org/badges/version/zotapi)](https://CRAN.R-project.org/package=zotapi)
+![Lifecycle Maturing](https://img.shields.io/badge/Lifecycle-Maturing-007EC6)
 [![R CMD Check](https://github.com/frbcesab/zotapi/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/frbcesab/zotapi/actions/workflows/R-CMD-check.yaml)
 [![Website](https://github.com/frbcesab/zotapi/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/frbcesab/zotapi/actions/workflows/pkgdown.yaml)
+[![codecov](https://codecov.io/gh/frbcesab/zotapi/graph/badge.svg?token=pTqQ0978iE)](https://codecov.io/gh/frbcesab/zotapi)
 [![License: GPL (>= 2)](https://img.shields.io/badge/License-GPL%20%28%3E%3D%202%29-blue.svg)](https://choosealicense.com/licenses/gpl-2.0/)
 
 <!-- badges: end -->
