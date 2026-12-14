@@ -1,0 +1,365 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.zotero.org/groups/6798241/items/YLM2YQ7F?format=json&include=data&limit=100&start=0
+  response:
+    status: 200
+    headers:
+      date: Mon, 14 Dec 2026 13:10:18 GMT
+      content-type: application/json
+      content-length: '1006'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      last-modified-version: '27'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        {
+            "key": "YLM2YQ7F",
+            "version": 27,
+            "library": {
+                "type": "group",
+                "id": 6798241,
+                "name": "ZOTAPI",
+                "links": {
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241",
+                        "type": "text/html"
+                    }
+                }
+            },
+            "links": {
+                "self": {
+                    "href": "https://api.zotero.org/groups/6798241/items/YLM2YQ7F",
+                    "type": "application/json"
+                },
+                "alternate": {
+                    "href": "https://www.zotero.org/groups/6798241/items/YLM2YQ7F",
+                    "type": "text/html"
+                }
+            },
+            "meta": {
+                "createdByUser": {
+                    "id": <ZOTERO_USER_ID>,
+                    "username": "ncasajus",
+                    "name": "Nicolas Casajus",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/ncasajus",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "creatorSummary": "Casajus et al.",
+                "parsedDate": "2016",
+                "numChildren": 0
+            },
+            "data": {
+                "key": "YLM2YQ7F",
+                "version": 27,
+                "itemType": "journalArticle",
+                "title": "An Objective Approach to Select Climate Scenarios when Projecting Species Distribution under Climate Change",
+                "creators": [
+                    {
+                        "creatorType": "author",
+                        "firstName": "Nicolas",
+                        "lastName": "Casajus"
+                    },
+                    {
+                        "creatorType": "author",
+                        "firstName": "Catherine",
+                        "lastName": "Périé"
+                    },
+                    {
+                        "creatorType": "author",
+                        "firstName": "Travis",
+                        "lastName": "Logan"
+                    },
+                    {
+                        "creatorType": "author",
+                        "firstName": "Marie-Claude",
+                        "lastName": "Lambert"
+                    },
+                    {
+                        "creatorType": "author",
+                        "firstName": "Sylvie",
+                        "lastName": "De Blois"
+                    },
+                    {
+                        "creatorType": "author",
+                        "firstName": "Dominique",
+                        "lastName": "Berteaux"
+                    },
+                    {
+                        "creatorType": "editor",
+                        "firstName": "Maura (Gee) Geraldine",
+                        "lastName": "Chapman"
+                    }
+                ],
+                "abstractNote": "",
+                "publicationTitle": "PLOS ONE",
+                "publisher": "",
+                "place": "",
+                "date": "2016",
+                "volume": "11",
+                "issue": "3",
+                "section": "",
+                "partNumber": "",
+                "partTitle": "",
+                "pages": "e0152495",
+                "series": "",
+                "seriesTitle": "",
+                "seriesText": "",
+                "journalAbbreviation": "PLoS ONE",
+                "DOI": "10.1371/journal.pone.0152495",
+                "citationKey": "casajusObjectiveApproachSelect2016",
+                "url": "https://dx.plos.org/10.1371/journal.pone.0152495",
+                "accessDate": "2026-12-13T10:13:13Z",
+                "PMID": "",
+                "PMCID": "",
+                "ISSN": "1932-6203",
+                "archive": "",
+                "archiveLocation": "",
+                "shortTitle": "",
+                "language": "en",
+                "libraryCatalog": "DOI.org (Crossref)",
+                "callNumber": "",
+                "rights": "",
+                "extra": "",
+                "tags": [
+                    {
+                        "tag": "Climate change"
+                    },
+                    {
+                        "tag": "IPCC"
+                    },
+                    {
+                        "tag": "Projections"
+                    }
+                ],
+                "collections": [
+                    "E8Z8IBEV"
+                ],
+                "relations": {},
+                "dateAdded": "2026-12-13T10:13:13Z",
+                "dateModified": "2026-12-13T10:22:48Z"
+            }
+        }
+  recorded_at: 2026-12-14 13:10:19
+- request:
+    method: GET
+    uri: https://api.zotero.org/groups/6798241/collections?format=json&include=data&limit=100&start=0
+  response:
+    status: 200
+    headers:
+      date: Mon, 14 Dec 2026 13:10:19 GMT
+      content-type: application/json
+      content-length: '563'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '5'
+      link: <https://www.zotero.org/groups/6798241/collections>; rel="alternate"
+      last-modified-version: '29'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "key": "E8Z8IBEV",
+                "version": 8,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/E8Z8IBEV",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/E8Z8IBEV",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "E8Z8IBEV",
+                    "version": 8,
+                    "name": "Climate",
+                    "parentCollection": false,
+                    "relations": {}
+                }
+            },
+            {
+                "key": "4GPAGJSZ",
+                "version": 16,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/4GPAGJSZ",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/4GPAGJSZ",
+                        "type": "text/html"
+                    },
+                    "up": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "application/json"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "4GPAGJSZ",
+                    "version": 16,
+                    "name": "General",
+                    "parentCollection": "QHEHRWWX",
+                    "relations": {}
+                }
+            },
+            {
+                "key": "UT7PKB4I",
+                "version": 4,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/UT7PKB4I",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/UT7PKB4I",
+                        "type": "text/html"
+                    },
+                    "up": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "application/json"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "UT7PKB4I",
+                    "version": 4,
+                    "name": "Terrestrial",
+                    "parentCollection": "QHEHRWWX",
+                    "relations": {}
+                }
+            },
+            {
+                "key": "32TH7B5P",
+                "version": 7,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/32TH7B5P",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/32TH7B5P",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "32TH7B5P",
+                    "version": 7,
+                    "name": "R Packages",
+                    "parentCollection": false,
+                    "relations": {}
+                }
+            },
+            {
+                "key": "QHEHRWWX",
+                "version": 2,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "numCollections": 2,
+                    "numItems": 0
+                },
+                "data": {
+                    "key": "QHEHRWWX",
+                    "version": 2,
+                    "name": "Biodiversity",
+                    "parentCollection": false,
+                    "relations": {}
+                }
+            }
+        ]
+  recorded_at: 2026-12-14 13:10:19
+recorded_with: VCR-vcr/2.1.0
