@@ -1,0 +1,504 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.zotero.org/groups/6798241/collections/4GPAGJSZ/items?format=json&include=data&limit=100&start=0
+  response:
+    status: 200
+    headers:
+      date: Mon, 14 Dec 2026 13:43:22 GMT
+      content-type: application/json
+      content-length: '1521'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '2'
+      link: <https://www.zotero.org/groups/6798241/collections/4GPAGJSZ/items>; rel="alternate"
+      last-modified-version: '29'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "key": "FJQYX6EU",
+                "version": 21,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/items/FJQYX6EU",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/items/FJQYX6EU",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Legagneux et al.",
+                    "parsedDate": "2018",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "FJQYX6EU",
+                    "version": 21,
+                    "itemType": "journalArticle",
+                    "title": "Our house is burning: Discrepancy in climate change vs. biodiversity coverage in the media as compared to scientific literature",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Pierre",
+                            "lastName": "Legagneux"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Kevin",
+                            "lastName": "Cazelles"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Clément",
+                            "lastName": "Chevallier"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Marion",
+                            "lastName": "Chevrinais"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Lorelei",
+                            "lastName": "Guéry"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Claire",
+                            "lastName": "Jacquet"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Mikael",
+                            "lastName": "Jaffré"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Marie-José",
+                            "lastName": "Naud"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Fanny",
+                            "lastName": "Noisette"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Pascale",
+                            "lastName": "Ropars"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Steve",
+                            "lastName": "Vissault"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Philippe",
+                            "lastName": "Archambault"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Joel",
+                            "lastName": "Bêty"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Dominique",
+                            "lastName": "Berteaux"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Dominique",
+                            "lastName": "Gravel"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "publicationTitle": "Frontiers in Ecology and Evolution",
+                    "publisher": "",
+                    "place": "",
+                    "date": "2018",
+                    "volume": "5",
+                    "issue": "",
+                    "section": "",
+                    "partNumber": "",
+                    "partTitle": "",
+                    "pages": "175",
+                    "series": "",
+                    "seriesTitle": "",
+                    "seriesText": "",
+                    "journalAbbreviation": "Front. Ecol. Evol.",
+                    "DOI": "10.3389/fevo.2017.00175",
+                    "citationKey": "pub-3e196da1",
+                    "url": "http://journal.frontiersin.org/article/10.3389/fevo.2017.00175/full",
+                    "accessDate": "2024-09-23T13:38:07Z",
+                    "PMID": "",
+                    "PMCID": "",
+                    "ISSN": "2296-701X",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "Our House Is Burning",
+                    "language": "",
+                    "libraryCatalog": "DOI.org (Crossref)",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [
+                        "4GPAGJSZ",
+                        "E8Z8IBEV"
+                    ],
+                    "relations": {},
+                    "dateAdded": "2026-12-13T10:18:06Z",
+                    "dateModified": "2026-12-13T10:18:06Z"
+                }
+            },
+            {
+                "key": "P5CZATRM",
+                "version": 17,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/items/P5CZATRM",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/items/P5CZATRM",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "createdByUser": {
+                        "id": <ZOTERO_USER_ID>,
+                        "username": "ncasajus",
+                        "name": "Nicolas Casajus",
+                        "links": {
+                            "alternate": {
+                                "href": "https://www.zotero.org/ncasajus",
+                                "type": "text/html"
+                            }
+                        }
+                    },
+                    "creatorSummary": "Berteaux et al.",
+                    "parsedDate": "2014",
+                    "numChildren": 0
+                },
+                "data": {
+                    "key": "P5CZATRM",
+                    "version": 17,
+                    "itemType": "book",
+                    "title": "Changements climatiques et biodiversité du Québec: vers un nouveau patrimoine naturel",
+                    "creators": [
+                        {
+                            "creatorType": "author",
+                            "firstName": "Dominique",
+                            "lastName": "Berteaux"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Nicolas",
+                            "lastName": "Casajus"
+                        },
+                        {
+                            "creatorType": "author",
+                            "firstName": "Sylvie",
+                            "lastName": "de Blois"
+                        }
+                    ],
+                    "abstractNote": "",
+                    "series": "",
+                    "seriesNumber": "",
+                    "volume": "",
+                    "numberOfVolumes": "",
+                    "edition": "",
+                    "date": "2014",
+                    "publisher": "Presses de l'Université du Québec",
+                    "place": "Québec, Canada",
+                    "originalDate": "",
+                    "originalPublisher": "",
+                    "originalPlace": "",
+                    "format": "",
+                    "numPages": "202",
+                    "ISBN": "",
+                    "DOI": "",
+                    "citationKey": "pub-ef0a52a9",
+                    "url": "http://www.puq.ca/catalogue/livres/changements-climatiques-biodiversite-quebec-2258.html",
+                    "accessDate": "",
+                    "ISSN": "",
+                    "archive": "",
+                    "archiveLocation": "",
+                    "shortTitle": "",
+                    "language": "",
+                    "libraryCatalog": "",
+                    "callNumber": "",
+                    "rights": "",
+                    "extra": "",
+                    "tags": [],
+                    "collections": [
+                        "4GPAGJSZ"
+                    ],
+                    "relations": {},
+                    "dateAdded": "2026-12-13T10:15:54Z",
+                    "dateModified": "2026-12-13T10:15:54Z"
+                }
+            }
+        ]
+  recorded_at: 2026-12-14 13:43:22
+- request:
+    method: GET
+    uri: https://api.zotero.org/groups/6798241/collections?format=json&include=data&limit=100&start=0
+  response:
+    status: 200
+    headers:
+      date: Mon, 14 Dec 2026 13:43:22 GMT
+      content-type: application/json
+      content-length: '563'
+      server: Apache
+      zotero-api-version: '3'
+      zotero-schema-version: '42'
+      total-results: '5'
+      link: <https://www.zotero.org/groups/6798241/collections>; rel="alternate"
+      last-modified-version: '29'
+      strict-transport-security: max-age=31536000; includeSubDomains; preload
+      content-security-policy: sandbox; default-src 'none'; style-src 'unsafe-inline'
+      vary: Accept-Encoding
+      content-encoding: gzip
+    body:
+      string: |-
+        [
+            {
+                "key": "E8Z8IBEV",
+                "version": 8,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/E8Z8IBEV",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/E8Z8IBEV",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "E8Z8IBEV",
+                    "version": 8,
+                    "name": "Climate",
+                    "parentCollection": false,
+                    "relations": {}
+                }
+            },
+            {
+                "key": "4GPAGJSZ",
+                "version": 16,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/4GPAGJSZ",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/4GPAGJSZ",
+                        "type": "text/html"
+                    },
+                    "up": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "application/json"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "4GPAGJSZ",
+                    "version": 16,
+                    "name": "General",
+                    "parentCollection": "QHEHRWWX",
+                    "relations": {}
+                }
+            },
+            {
+                "key": "UT7PKB4I",
+                "version": 4,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/UT7PKB4I",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/UT7PKB4I",
+                        "type": "text/html"
+                    },
+                    "up": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "application/json"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "UT7PKB4I",
+                    "version": 4,
+                    "name": "Terrestrial",
+                    "parentCollection": "QHEHRWWX",
+                    "relations": {}
+                }
+            },
+            {
+                "key": "32TH7B5P",
+                "version": 7,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/32TH7B5P",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/32TH7B5P",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "numCollections": 0,
+                    "numItems": 2
+                },
+                "data": {
+                    "key": "32TH7B5P",
+                    "version": 7,
+                    "name": "R Packages",
+                    "parentCollection": false,
+                    "relations": {}
+                }
+            },
+            {
+                "key": "QHEHRWWX",
+                "version": 2,
+                "library": {
+                    "type": "group",
+                    "id": 6798241,
+                    "name": "ZOTAPI",
+                    "links": {
+                        "alternate": {
+                            "href": "https://www.zotero.org/groups/6798241",
+                            "type": "text/html"
+                        }
+                    }
+                },
+                "links": {
+                    "self": {
+                        "href": "https://api.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "application/json"
+                    },
+                    "alternate": {
+                        "href": "https://www.zotero.org/groups/6798241/collections/QHEHRWWX",
+                        "type": "text/html"
+                    }
+                },
+                "meta": {
+                    "numCollections": 2,
+                    "numItems": 0
+                },
+                "data": {
+                    "key": "QHEHRWWX",
+                    "version": 2,
+                    "name": "Biodiversity",
+                    "parentCollection": false,
+                    "relations": {}
+                }
+            }
+        ]
+  recorded_at: 2026-12-14 13:43:22
+recorded_with: VCR-vcr/2.1.0
