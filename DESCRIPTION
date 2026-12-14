@@ -1,6 +1,6 @@
 Package: zotapi
 Type: Package
-Title: An R Interface to Zotero Libraries
+Title: Retrieve and Prepare Bibliographic Data from Zotero Libraries
 Version: 0.0.0.9000
 Authors@R: c(
     person(
@@ -10,10 +10,11 @@ Authors@R: c(
       email = "nicolas.casajus@fondationbiodiversite.fr",
       comment = c(ORCID = "0000-0002-5537-5294")))
 Description: Provides an interface to the Zotero Web API v3 to retrieve
-    bibliographic references and metadata, store them locally, and manipulate
-    and explore bibliographic data offline through filtering, counting,
-    summarizing, and information extraction. Facilitates the integration of
-    Zotero libraries into R-based research workflows.
+    bibliographic references and associated metadata from user and group
+    libraries. Also provides tools to prepare bibliographic datasets locally
+    through filtering, counting, summarizing, normalizing, and information
+    extraction. Facilitates the integration of Zotero libraries into
+    R-based research workflows.
 URL: https://github.com/frbcesab/zotapi, https://frbcesab.github.io/zotapi
 BugReports: https://github.com/frbcesab/zotapi/issues
 License: GPL (>= 2)
