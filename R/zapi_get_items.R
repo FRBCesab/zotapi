@@ -64,12 +64,7 @@ zapi_get_items <- function(
   )
 
   # Exclude notes and attachments
-  items <- Filter(
-    function(x) {
-      !x$data$itemType %in% c("note", "attachment")
-    },
-    items
-  )
+  items <- .zapi_filter_items(items)
 
   # Validate response structure
   .zapi_validate_items(items)
