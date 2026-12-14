@@ -8,3 +8,4 @@
 ^\.github$
 ^_pkgdown\.yaml$
 ^docs$
+^_pkgdown\.yml$
