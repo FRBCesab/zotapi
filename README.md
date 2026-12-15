@@ -118,8 +118,9 @@ libraries.
 However, an API key is required in two situations:
 
 - Accessing private Zotero libraries.
-- Using `zapi_get_user()`, which retrieves the user identifier and Zotero
-  username associated with an API key.
+- Using [`zapi_get_user()`](https://frbcesab.github.io/zotapi/reference/zapi_get_user.html),
+  which retrieves the user identifier and Zotero username associated with an
+  API key.
 
 ### Create a Zotero API key
 
@@ -144,7 +145,8 @@ is sufficient. Write permissions are not required.
 You can store your API key in the **ZOTERO_API_KEY** environment variable in
 your `.Renviron` file.
 
-Run `usethis::edit_r_environ()` to open this file, and add the following line:
+Run [`usethis::edit_r_environ()`](https://usethis.r-lib.org/reference/edit.html)
+to open this file, and add the following line:
 
 ```
 ZOTERO_API_KEY='your_api_key'
