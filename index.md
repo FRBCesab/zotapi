@@ -18,10 +18,10 @@ The package follows two main objectives:
 
 1.  **Retrieve bibliographic data from Zotero**. Access public and
     private user and group libraries, retrieve bibliographic references,
-    and collect associated metadata, including creators, tags and
-    collection information.
+    and collect associated metadata, including tags and collection
+    information.
 2.  **Prepare bibliographic data for subsequent analyses**. Provide a
-    collection of convenient functions to filter, select, normalize and
+    collection of convenient functions to normalize, filter, select and
     summarize bibliographic datasets locally in R.
 
 Only bibliographic items are retrieved; notes and attachments are
@@ -36,32 +36,31 @@ libraries.
 
 Available functions include:
 
-- [`zapi_get_user()`](reference/zapi_get_user.md): retrieve the user
-  identifier and username associated with an API key
-- [`zapi_get_groups()`](reference/zapi_get_groups.md): retrieve Zotero
-  group libraries in which the user is an administrator or member, along
-  with their associated information
-- [`zapi_get_collections()`](reference/zapi_get_collections.md):
+- [`zapi_get_user()`](https://frbcesab.github.io/zotapi/reference/zapi_get_user.html):
+  retrieve the user identifier and username associated with an API key
+- [`zapi_get_groups()`](https://frbcesab.github.io/zotapi/reference/zapi_get_groups.html):
+  retrieve Zotero group libraries in which the user is an administrator
+  or member, along with their associated information
+- [`zapi_get_collections()`](https://frbcesab.github.io/zotapi/reference/zapi_get_collections.html):
   retrieve collections, including nested subcollections and their
   hierarchical paths
-- [`zapi_get_items()`](reference/zapi_get_items.md): retrieve
-  bibliographic items from a user or group library
-- [`zapi_get_item()`](reference/zapi_get_item.md): retrieve a specific
-  bibliographic item using its Zotero item key
-- [`zapi_get_collection_items()`](reference/zapi_get_collection_items.md):
+- [`zapi_get_items()`](https://frbcesab.github.io/zotapi/reference/zapi_get_items.html):
+  retrieve bibliographic items from a user or group library
+- [`zapi_get_collection_items()`](https://frbcesab.github.io/zotapi/reference/zapi_get_collection_items.html):
   retrieve bibliographic items belonging to a specific collection
+- [`zapi_get_item()`](https://frbcesab.github.io/zotapi/reference/zapi_get_item.html):
+  retrieve a specific bibliographic item using its Zotero item key
 
 Bibliographic items are returned as a `data.frame` with a consistent set
 of columns across item types, including:
 
-- Bibliographic metadata (title, date, DOI, journal, publisher, etc.).
-- Creators separated by role (author, editor, book author, etc.).
+- Bibliographic metadata (title, date, author, DOI, journal, book
+  author, publisher, etc.).
 - Tags associated with each item.
 - Collection identifiers, names and hierarchical paths.
 
 Some additional features include:
 
-- Read-only access to Zotero libraries (GET requests only)
 - Automatic pagination to retrieve all available results.
 - Support for both user and group libraries.
 - Support for public libraries (no authentication required) and private
@@ -79,15 +78,15 @@ provide convenient functions to prepare bibliographic datasets locally.
 
 This includes operations such as:
 
-- Filtering and selecting bibliographic references.
-- Counting and summarizing bibliographic information.
 - Normalizing fields (publication years, author names, journal names,
   etc.)
+- Filtering and selecting bibliographic references.
 - Identifying duplicate references.
+- Counting and summarizing bibliographic information.
 
 These functions are intended to operate directly on the `data.frame`
-objects returned by the `zapi_get_*_item()` and `zapi_get_*_items()`
-functions.
+objects returned by the [`zapi_get_item()`](reference/zapi_get_item.md)
+and `zapi_get_*_items()` functions.
 
 Data manipulation functions operate locally, without additional API
 requests, and are designed to be pipe-friendly.
@@ -133,8 +132,8 @@ To create an API key:
 
 6.  Store your API key securely (see below).
 
-¹ Note: since `zotapi` only performs read-only GET requests, read access
-is sufficient. Write permissions are not required.
+¹ Since `zotapi` only performs read-only GET requests, read access is
+sufficient. Write permissions are not required.
 
 ### Store your API key
 
