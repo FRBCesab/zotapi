@@ -12,6 +12,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Retrieve and Prepare Bibliographic Data from Zotero Libraries">
 <meta name="description" content="Provides an interface to the Zotero Web API v3 to retrieve bibliographic references and associated metadata from user and group libraries. Also provides tools to prepare bibliographic datasets locally through filtering, counting, summarizing, normalizing, and information extraction. Facilitates the integration of Zotero libraries into R-based research workflows.">
 <meta property="og:description" content="Provides an interface to the Zotero Web API v3 to retrieve bibliographic references and associated metadata from user and group libraries. Also provides tools to prepare bibliographic datasets locally through filtering, counting, summarizing, normalizing, and information extraction. Facilitates the integration of Zotero libraries into R-based research workflows.">
+<meta property="og:image" content="/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -47,8 +48,10 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="zotapi-">zotapi <img src="reference/figures/logo.png" align="right" style="float:right; height:120px;"><a class="anchor" aria-label="anchor" href="#zotapi-"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.png" class="logo" alt=""><h1 id="zotapi-">zotapi <a class="anchor" aria-label="anchor" href="#zotapi-"></a>
+</h1>
+</div>
 <!-- badges: start -->
 
 <!-- badges: end -->
@@ -142,7 +145,7 @@
 <p>However, an API key is required in two situations:</p>
 <ul>
 <li>Accessing private Zotero libraries.</li>
-<li>Using <code><a href="reference/zapi_get_user.html">zapi_get_user()</a></code>, which retrieves the user identifier and Zotero username associated with an API key.</li>
+<li>Using <a href="https://frbcesab.github.io/zotapi/reference/zapi_get_user.html" class="external-link"><code>zapi_get_user()</code></a>, which retrieves the user identifier and Zotero username associated with an API key.</li>
 </ul>
 <div class="section level3">
 <h3 id="create-a-zotero-api-key">Create a Zotero API key<a class="anchor" aria-label="anchor" href="#create-a-zotero-api-key"></a>
@@ -170,7 +173,7 @@
 <h3 id="store-your-api-key">Store your API key<a class="anchor" aria-label="anchor" href="#store-your-api-key"></a>
 </h3>
 <p>You can store your API key in the <strong>ZOTERO_API_KEY</strong> environment variable in your <code>.Renviron</code> file.</p>
-<p>Run <code>usethis::edit_r_environ()</code> to open this file, and add the following line:</p>
+<p>Run <a href="https://usethis.r-lib.org/reference/edit.html" class="external-link"><code>usethis::edit_r_environ()</code></a> to open this file, and add the following line:</p>
 <pre><code><span><span class="va">ZOTERO_API_KEY</span><span class="op">=</span><span class="st">'your_api_key'</span></span></code></pre>
 <p>After saving the file, restart your R session.</p>
 <p><code>zotapi</code> will automatically retrieve the API key whenever a function requires authentication and <code>api_key = NULL</code>.</p>
